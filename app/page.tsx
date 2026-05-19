@@ -1,37 +1,65 @@
 'use client'
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Carousel from "../components/Carousel";
 import ProjectReel from "../components/ProjectReel";
 
 const expertiseAreas = [
-  "Conceptual Design",
-  "Drafting",
-  "Interior Design",
-  "3D Visualization",
+  {
+    id: "01",
+    title: "Conceptual Design",
+    label: "Vision",
+    description:
+      "We shape the project's first strong idea, aligning spatial intent, function, and identity before design development begins.",
+    accent: "from-(--primary-green)/35 via-white/12 to-transparent",
+  },
+  {
+    id: "02",
+    title: "Drafting",
+    label: "Precision",
+    description:
+      "Clear technical drawings translate design thinking into buildable direction, helping consultants and contractors move with confidence.",
+    accent: "from-(--primary-blue)/35 via-white/12 to-transparent",
+  },
+  {
+    id: "03",
+    title: "Interior Design",
+    label: "Experience",
+    description:
+      "Material, lighting, and spatial decisions are curated together so interiors feel intentional, memorable, and deeply human.",
+    accent: "from-white/20 via-(--primary-green)/10 to-transparent",
+  },
+  {
+    id: "04",
+    title: "3D Visualization",
+    label: "Clarity",
+    description:
+      "High-quality visualizations let you test atmosphere, scale, and design decisions early, long before construction starts.",
+    accent: "from-(--primary-blue)/25 via-white/10 to-transparent",
+  },
 ];
 
 export default function Home() {
+  const [activeExpertise, setActiveExpertise] = useState<string | null>(null);
+
   return (
     <div className="flex flex-col pb-20">
       <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden px-6 py-12 text-(--white) md:px-16 md:py-20">
         <Carousel />
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-black/20" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-8 items-center">
           <div className="items-center">
            
-            <h1 className="mt-5 text-4xl font-bold tracking-tight md:text-7xl">
+            <h1 className="mt-5 text-2xl font-bold tracking-tight md:text-7xl">
               <span className="text-(--primary-green)">Think Different.</span>{" "}
               <span className="text-(--primary-blue)">Think Creative.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-sm leading-7 text-white/80 md:text-base">
-              ROVEB designs spaces that feel clear, lasting, and deeply connected to the people who use them.
-            </p>
           </div>
 
-          <div className="flex flex-col gap-4 sm:flex-row">
+          <div className="flex gap-4 sm:flex-row">
             <Link
               href="/projects"
               className="px-8 py-3 text-center border border-(--primary-green) font-medium transition hover:bg-(--primary-green) hover:text-black"
@@ -48,7 +76,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-(--primary-black) px-6 py-16 text-(--white) md:px-16 md:py-20">
+      <section className="bg-(--primary-black)  px-6 py-16 text-(--white) md:px-16 md:py-42">
         <div className="mx-auto max-w-7xl">
           <h2 className="max-w-6xl text-2xl font-bold md:text-5xl">
             DESIGNING ARCHITECTURE THAT CREATES LASTING IMPACT.
@@ -61,12 +89,12 @@ export default function Home() {
 
       <section className="text-white">
         <div className="relative min-h-[720px] border-white/10">
-          <Image
+          {/* <Image
             src="/collage.png"
             alt="background collage of projects"
             fill
             className="object-cover"
-          />
+          /> */}
           <div className="absolute inset-0 bg-black/55" />
 
           <div className="relative z-20 mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-14">
@@ -79,15 +107,84 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+            <div className="mt-10 grid grid-cols-1 items-start gap-6 md:grid-cols-2 xl:grid-cols-4">
               {expertiseAreas.map((area) => (
                 <article
-                  key={area}
-                  className="min-h-32 rounded-md border border-(--primary-green)/45 bg-white/10 p-6 backdrop-blur-[2px] transition duration-300 hover:bg-white/15"
+                  key={area.id}
+                  onMouseEnter={() => setActiveExpertise(area.id)}
+                  onMouseLeave={() => setActiveExpertise((current) => (current === area.id ? null : current))}
+                  className={`group relative self-start overflow-hidden rounded-[2rem] border p-6 backdrop-blur-[2px] transition-all duration-300 ${
+                    activeExpertise === area.id
+                      ? "min-h-[26rem] border-white/30 bg-white text-black shadow-[0_24px_80px_rgba(0,0,0,0.32)]"
+                      : "min-h-[20rem] border-(--primary-green)/45 bg-white/10 text-white hover:border-white/25 hover:bg-white/15"
+                  }`}
                 >
-                  <h3 className="text-2xl font-semibold leading-tight md:text-3xl">
-                    {area}
-                  </h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveExpertise((current) => (current === area.id ? null : area.id))
+                    }
+                    aria-expanded={activeExpertise === area.id}
+                    className="absolute inset-0 z-20 cursor-pointer md:hidden"
+                  >
+                    <span className="sr-only">Toggle {area.title} details</span>
+                  </button>
+
+                  <div
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-br transition-opacity duration-300 ${area.accent} ${
+                      activeExpertise === area.id ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+
+                  <div className="relative z-10 flex h-full flex-col justify-between">
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="text-6xl leading-none md:text-7xl">
+                        {area.id}.
+                      </span>
+                      <span
+                        className={`rounded-full border px-3 py-1 text-[0.65rem] uppercase tracking-[0.28em] transition-colors ${
+                          activeExpertise === area.id
+                            ? "border-black/10 bg-black/5 text-black/70"
+                            : "border-white/15 bg-white/5 text-white/60"
+                        }`}
+                      >
+                        {area.label}
+                      </span>
+                    </div>
+
+                    <div
+                      className={`transition-all duration-300 ${
+                        activeExpertise === area.id ? "space-y-5" : "space-y-3"
+                      }`}
+                    >
+                      <div
+                        className={`overflow-hidden rounded-[1.5rem] bg-black/90 transition-all duration-300 ${
+                          activeExpertise === area.id
+                            ? "h-40 opacity-100"
+                            : "h-0 opacity-0"
+                        }`}
+                      >
+                        <div className="flex h-full items-end bg-[radial-gradient(circle_at_70%_30%,rgba(255,255,255,0.9),rgba(255,255,255,0.05)_28%,transparent_42%),linear-gradient(135deg,rgba(255,255,255,0.14),rgba(255,255,255,0)_50%),linear-gradient(180deg,#1b1b1b_0%,#050505_100%)] p-5">
+                          <div className="h-16 w-16 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm" />
+                        </div>
+                      </div>
+
+                      <div>
+                        <h3 className="text-3xl font-semibold leading-tight md:mt-20 md:text-4xl group-hover:mt-0">
+                          {area.title}
+                        </h3>
+                        <p
+                          className={`mt-4 max-w-sm text-sm leading-relaxed md:text-base ${
+                            activeExpertise === area.id
+                              ? "max-h-40 opacity-100 text-black/65"
+                              : "max-h-0 opacity-0 text-white/0"
+                          } overflow-hidden transition-all duration-300`}
+                        >
+                          {area.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
                 </article>
               ))}
             </div>
@@ -132,31 +229,34 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden px-6 py-16 md:px-16 md:py-24">
+      <section className="relative isolate overflow-hidden px-6 py-16 md:px-12 md:py-15">
         <Image
           src="/banner.png"
           alt="banner image for call to action"
           fill
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute inset-0 bg-black/50" />
 
-        <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-6 text-white md:flex-row md:items-end md:justify-between">
-          <div className="max-w-3xl">
-            <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
-              Start your project
-            </p>
-            <h2 className="mt-3 text-3xl font-bold uppercase md:text-5xl">
-              Start Your Project Today
+        <div className="relative w-full z-20 items-center text-center flex flex-col gap-6 text-white md:flex-row ">
+          <div className="w-full items-center">
+
+            <h2 className="mt-3 text-3xl font-bold uppercase md:text-5xl text-center">
+              Start My Project.
             </h2>
+            <p className="text-sm text-gray-300">
+              Every standout projects starts with a simple conversation. <br /> Tell us your vision, and we will reach out personally to execute!
+            </p>
+
+            <Link
+            href="/contact"
+            className="inline-flex w-fit items-center justify-center border border-(--primary-blue) px-6 py-4 text-sm uppercase tracking-[0.28em] text-(--primary-blue) transition hover:bg-(--primary-blue) hover:text-black mt-5"
+          >
+            Contact Us
+          </Link>
           </div>
 
-          <Link
-            href="/contact"
-            className="inline-flex w-fit items-center justify-center border border-(--primary-blue) px-6 py-4 text-sm uppercase tracking-[0.28em] text-(--primary-blue) transition hover:bg-(--primary-blue) hover:text-black"
-          >
-            Contact ROVEB
-          </Link>
+          
         </div>
       </section>
     </div>
