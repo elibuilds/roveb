@@ -74,27 +74,7 @@ const processSteps = [
 export default function ProcessPage() {
   return (
     <div className="bg-black text-white">
-      <section className="relative overflow-hidden border-b border-white/10 px-6 py-20 md:px-16 md:py-28">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(67,161,255,0.16),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(142,255,113,0.14),transparent_28%)]" />
-
-        <div className="relative mx-auto max-w-7xl">
-          <p className="text-xs uppercase tracking-[0.4em] text-(--primary-blue)">
-            Process Of Work
-          </p>
-          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(300px,0.88fr)] lg:items-end">
-            <div>
-              <h1 className="max-w-5xl text-3xl font-bold uppercase leading-none md:text-5xl lg:text-6xl">
-                How ROVEB takes a project from pre-design to construction.
-              </h1>
-            </div>
-            <p className="max-w-xl text-sm leading-7 text-white/72 md:text-base">
-              Our process combines listening, site understanding, technical
-              rigor, approvals, and construction support into one coordinated
-              workflow.
-            </p>
-          </div>
-        </div>
-      </section>
+      
 
       <ProcessTimeline steps={processSteps} />
 

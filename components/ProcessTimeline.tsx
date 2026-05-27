@@ -54,13 +54,14 @@ export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
             A clear path from first conversation to completed construction.
           </h2>
           <p className="mt-5 text-sm leading-7 text-white/68 md:text-base">
-            The active stage enlarges as its details come into view so the process stays easy to scan on both desktop and mobile.
+            Browse the stages from the side, then read the full detail of each
+            step as the process unfolds.
           </p>
         </div>
 
-        <div className="sticky top-[4.5rem] z-20 mt-10 border-y border-white/10 bg-black/90 py-4 backdrop-blur-md">
-          <div className="overflow-x-auto">
-            <div className="flex min-w-max gap-3 pr-6">
+        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(260px,0.78fr)_minmax(0,1.22fr)] lg:gap-14">
+          <aside className="hidden md:flex lg:sticky lg:top-28 lg:self-start">
+            <div className="flex flex-col gap-2 border-l border-white/10 pl-4 md:pl-6">
               {steps.map((step) => {
                 const isActive = step.id === activeId;
 
@@ -73,74 +74,101 @@ export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
                         .querySelector<HTMLElement>(`[data-process-step="${step.id}"]`)
                         ?.scrollIntoView({ behavior: "smooth", block: "start" })
                     }
-                    className={`flex origin-center items-center gap-3 border px-4 py-3 text-left transition duration-300 ${
+                    className={`text-left uppercase leading-none transition duration-300 ${
                       isActive
-                        ? "scale-110 border-(--primary-green) bg-(--primary-green)/10 text-white shadow-[0_0_0_1px_rgba(142,255,113,0.14)]"
-                        : "border-white/10 bg-white/[0.02] text-white/70 hover:border-white/25"
+                        ? "text-white"
+                        : "text-white/22 hover:text-white/52"
                     }`}
                   >
                     <span
-                      className={`inline-flex h-10 w-10 items-center justify-center rounded-full border text-xs uppercase tracking-[0.2em] ${
-                        isActive
-                          ? "border-(--primary-green) text-(--primary-green)"
-                          : "border-white/15 text-white/45"
+                      className={`block text-[0.68rem] tracking-[0.34em] transition ${
+                        isActive ? "text-(--primary-green)" : "text-white/28"
                       }`}
                     >
                       {step.step}
                     </span>
-                    <span className="text-sm uppercase tracking-[0.2em] md:text-base">
+                    <span className="mt-2 block text-3xl font-semibold md:text-4xl xl:text-[3.35rem]">
                       {step.title}
                     </span>
                   </button>
                 );
               })}
             </div>
-          </div>
-        </div>
+          </aside>
 
-        <div className="mt-10 grid gap-6">
-          {steps.map((step) => {
-            const isActive = step.id === activeId;
+          <div className="space-y-6">
+            {steps.map((step) => {
+              const isActive = step.id === activeId;
 
-            return (
-              <article
-                key={step.id}
-                data-process-step={step.id}
-                className={`min-h-[58vh] border p-6 transition duration-300 md:p-8 ${
-                  isActive
-                    ? "border-(--primary-green) bg-white/[0.05] shadow-[0_0_0_1px_rgba(142,255,113,0.08)]"
-                    : "border-white/10 bg-white/[0.02]"
-                }`}
-              >
-                <div className="max-w-4xl">
-                  <p
-                    className={`text-xs uppercase tracking-[0.3em] ${
-                      isActive ? "text-(--primary-green)" : "text-white/42"
-                    }`}
-                  >
-                    Stage {step.step}
-                  </p>
-                  <h3 className="mt-4 text-2xl font-semibold uppercase md:text-4xl">
-                    {step.title}
-                  </h3>
-                  <p className="mt-5 text-sm leading-7 text-white/72 md:text-base">
-                    {step.summary}
-                  </p>
-                </div>
-
-                <div className="mt-8 grid gap-4 md:grid-cols-2">
-                  {step.bullets.map((bullet, index) => (
-                    <div
-                      key={`${step.id}-${index}`}
-                      className="border border-white/10 bg-black/30 p-4"
-                    >
-                      <p className="text-sm leading-7 text-white/70">{bullet}</p>
+              return (
+                <article
+                  key={step.id}
+                  data-process-step={step.id}
+                  className={`rounded-[2rem] border p-7 transition duration-300 md:p-10 ${
+                    isActive
+                      ? "border-white/20 bg-white/85 text-black shadow-[0_28px_80px_rgba(0,0,0,0.28)]"
+                      : "border-white/10 bg-white/[0.03] text-white"
+                  }`}
+                >
+                  <div className="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(220px,0.85fr)] lg:items-start">
+                    <div>
+                      <p
+                        className={`text-xs uppercase tracking-[0.34em] ${
+                          isActive ? "text-black/45" : "text-(--primary-green)"
+                        }`}
+                      >
+                        Stage {step.step}
+                      </p>
+                      <h3 className="mt-4 text-3xl font-semibold uppercase md:text-5xl">
+                        {step.title}
+                      </h3>
+                      <p
+                        className={`mt-5 text-sm leading-7 md:text-base ${
+                          isActive ? "text-black/68" : "text-white/72"
+                        }`}
+                      >
+                        {step.summary}
+                      </p>
                     </div>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
+
+                    <div
+                      className={`rounded-[1.75rem] border p-6 ${
+                        isActive
+                          ? "border-black/10 bg-black/[0.04]"
+                          : "border-white/10 bg-black/30"
+                      }`}
+                    >
+                      <p
+                        className={`text-xs uppercase tracking-[0.32em] ${
+                          isActive ? "text-black/40" : "text-white/42"
+                        }`}
+                      >
+                        What Happens Here
+                      </p>
+                      <div className="mt-5 space-y-4">
+                        {step.bullets.map((bullet, index) => (
+                          <div
+                            key={`${step.id}-${index}`}
+                            className={`border-t pt-4 ${
+                              isActive ? "border-black/10" : "border-white/10"
+                            }`}
+                          >
+                            <p
+                              className={`text-sm leading-7 ${
+                                isActive ? "text-black/68" : "text-white/68"
+                              }`}
+                            >
+                              {bullet}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

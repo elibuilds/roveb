@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Carousel from "../components/Carousel";
 import ProjectReel from "../components/ProjectReel";
+import { partners } from "../lib/partners";
 
 const expertiseAreas = [
   {
@@ -45,7 +46,7 @@ export default function Home() {
   const [activeExpertise, setActiveExpertise] = useState<string | null>(null);
 
   return (
-    <div className="flex flex-col pb-20">
+    <div className="flex flex-col">
       <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden px-6 py-12 text-(--white) md:px-16 md:py-20">
         <Carousel />
         <div className="absolute z-50 inset-0 bg-black/45 md:bg-black/60" />
@@ -99,7 +100,7 @@ export default function Home() {
 
           <div className="relative z-20 mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-14">
             <div className="mt-4 text-center">
-              <h2 className="text-3xl font-bold uppercase md:text-5xl">
+              <h2 className="text-3xl font-bold  md:text-5xl">
                 Our Core <span className="text-(--primary-green)">Expertise</span>
               </h2>
               <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-white/80 md:text-base">
@@ -194,13 +195,16 @@ export default function Home() {
 
       <section className="bg-black px-6 py-18 text-white md:px-16">
         <div className="mx-auto max-w-7xl">
-          <h2 className="text-center text-2xl font-semibold md:text-4xl">
-            Spaces designed to last, inspire, and connect
+          <h2 className=" text-2xl text-center font-bold md:text-5xl">
+            View Our <span className="text-(--primary-blue)">Projects</span>
           </h2>
+          <p className="text-center text-md md:text-md mt-2 text-neutral-400">
+            Spaces designed to last, inspire, and connect
+          </p>
 
           <ProjectReel />
 
-          <div className="mt-10 flex justify-end">
+          <div className="mt-2 flex justify-end">
             <Link
               href="/projects"
               className="border border-(--primary-green) px-4 py-2 text-sm font-medium transition hover:bg-(--primary-green) hover:text-black"
@@ -211,25 +215,58 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-6 py-30 md:px-16 md:py-24">
+      <section className="px-6 py-30 md:px-16 md:py-40">
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 text-center">
-            <h2 className="text-2xl uppercase text-white md:text-3xl">
+            <h2 className="text-2xl text-white fotn-bold md:text-5xl">
               Explore Our <span className="text-(--primary-blue)">Partners</span>
             </h2>
           </div>
           <div className="grid grid-cols-1 gap-6 text-white md:grid-cols-2">
-            <div className="min-h-52 border border-(--primary-blue) bg-white/[0.02] p-8 text-2xl">
-              Rovebuild
-            </div>
-            <div className="min-h-52 border border-(--primary-blue) bg-white/[0.02] p-8 text-2xl">
-              Roveblur
-            </div>
+            {partners.map((partner) => (
+              <Link
+                key={partner.slug}
+                href={partner.href}
+                className="group overflow-hidden rounded-[2rem] border border-white/10 bg-black transition duration-300 hover:-translate-y-1 hover:border-(--primary-blue)/55"
+              >
+                <div className="flex h-full flex-col justify-between p-6 md:min-h-50 md:p-8">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.34em] text-(--primary-blue)">
+                      {partner.eyebrow}
+                    </p>
+                    <div className="mt-8 rounded-[1.75rem] border border-white/8 bg-black/90 p-6 md:p-4">
+                    <div className="relative mx-auto aspect-20/8 overflow-hidden">
+                      <Image
+                        src={partner.logo}
+                        alt={`${partner.shortName} logo`}
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                  </div>
+                    <h3 className="mt-4 text-3xl font-semibold uppercase md:text-4xl">
+                      {partner.shortName}
+                    </h3>
+                    <p className="mt-2 text-sm uppercase tracking-[0.24em] text-(--primary-green)">
+                      {partner.since}
+                    </p>
+                    <p className="mt-5 max-w-md text-sm leading-7 text-white/70 md:text-base">
+                      {partner.summary}
+                    </p>
+                    <span className="mt-8 inline-flex items-center border border-white/15 px-4 py-2 text-xs uppercase tracking-[0.28em] text-white/78 transition group-hover:border-(--primary-blue) group-hover:text-white">
+                      Explore Partner
+                    </span>
+                  </div>
+
+                  
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden px-6 py-16 md:px-12 md:py-16 my-20">
+      <section className="relative  overflow-hidden px-6 py-16 md:px-12 rounded-b-xl ">
         <Image
           src="/banner.png"
           alt="banner image for call to action"
@@ -241,16 +278,17 @@ export default function Home() {
         <div className="relative w-full z-20 items-center text-center flex flex-col gap-4 md:flex-row ">
           <div className="w-full items-center ">
 
-            <h2 className="mt-3 text-3xl font-bold uppercase md:text-5xl text-center">
-              Start My Project.
+            <h2 className="mt-3 text-2xl font-bold uppercase md:text-5xl text-center">
+              Ready To Start A Project?
             </h2>
-            <p className="text-sm md:text-md  text-gray-200">
-              Every standout projects starts with a simple conversation. <br /> Tell us your vision, and we will reach out personally to execute!
+            <p className=" text-sm md:text-md text-center text-gray-200 text-wrap">
+              Every standout projects starts with a simple conversation. <br className="hidden md:flex" />
+              Tell us your vision, and we will reach out personally to execute!
             </p>
 
             <Link
             href="/contact"
-            className="inline-flex w-fit items-center justify-center border border-(--primary-green) px-6 py-4 text-sm uppercase tracking-[0.28em] text-(--primary-green) transition hover:bg-(--primary-blue) hover:text-black mt-5"
+            className="inline-flex w-fit items-center justify-center border border-(--primary-green) px-6 py-4 text-sm uppercase tracking-[0.28em] text-(--primary-green) transition hover:bg-(--primary-green) hover:text-black mt-5"
           >
             Contact Us
           </Link>
