@@ -282,7 +282,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative  overflow-hidden px-6 py-16 md:px-12 rounded-b-xl ">
+      <section className="relative  overflow-hidden px-6 py-16 md:px-12  ">
         <Image
           src="/banner.png"
           alt="banner image for call to action"

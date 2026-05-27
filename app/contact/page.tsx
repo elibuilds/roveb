@@ -70,25 +70,6 @@ export default function Contact() {
 
   return (
     <div className="bg-black text-white">
-      <section className="relative overflow-hidden border-b border-white/10 px-6 py-20 md:px-16 md:py-28">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(142,255,113,0.14),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(67,161,255,0.18),transparent_30%)]" />
-
-        <ScrollReveal className="relative mx-auto max-w-7xl">
-          <p className="text-xs uppercase tracking-[0.4em] text-(--primary-blue)">
-            Contact ROVEB
-          </p>
-          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)] lg:items-end">
-            <div>
-              <h1 className="max-w-5xl text-3xl font-bold uppercase leading-none md:text-5xl lg:text-6xl">
-                <WordReveal text="Tell us what you are building and we will help shape the right next step." />
-              </h1>
-            </div>
-            <p className="max-w-xl text-sm leading-7 text-white/72 md:text-base">
-              Use the form for consultations, quotes, architecture, interiors, visualization, or construction support.
-            </p>
-          </div>
-        </ScrollReveal>
-      </section>
 
       <section className="px-6 py-14 md:px-16 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(280px,0.72fr)_minmax(0,1.28fr)]">
@@ -123,22 +104,6 @@ export default function Contact() {
               </ul>
             </ScrollReveal>
 
-            <ScrollReveal className="border border-white/10 p-6 md:p-8" delay={0.16}>
-              <p className="text-xs uppercase tracking-[0.34em] text-(--primary-blue)">
-                What Happens Next
-              </p>
-              <div className="mt-5 grid gap-5">
-                {processSteps.map((step, index) => (
-                  <div key={step} className="grid grid-cols-[auto_1fr] gap-4">
-                    <span className="text-xs uppercase tracking-[0.28em] text-(--primary-green)">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <p className="text-sm leading-7 text-white/68">{step}</p>
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
-
             <ScrollReveal className="border border-white/10 p-6 md:p-8" delay={0.24}>
               <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
                 Prefer Email?
@@ -147,10 +112,10 @@ export default function Contact() {
                 If you already have a written brief, drawings, or references prepared, you can also reach out directly and we will guide you from there.
               </p>
               <Link
-                href="mailto:hello@roveb.com"
-                className="mt-6 inline-flex border border-(--primary-green) px-5 py-3 text-sm uppercase tracking-[0.28em] text-(--primary-green) transition hover:bg-(--primary-green) hover:text-black"
+                href="mailto:support@rovebs.com"
+                className="mt-6 inline-flex border border-(--primary-green) px-5 py-3 text-sm  tracking-[0.28em] text-(--primary-green) transition hover:bg-(--primary-green) hover:text-black"
               >
-                hello@roveb.com
+                support@rovebs.com
               </Link>
             </ScrollReveal>
           </div>
@@ -243,11 +208,7 @@ export default function Contact() {
                 {status === "submitting" ? "Sending..." : "Send Message"}
               </button>
             </form>
-
-            <p className="mt-5 text-xs leading-6 text-white/48">
-              The first submission to this inbox may require a one-time activation confirmation from FormSubmit before messages begin forwarding automatically.
-            </p>
-
+            
             {status === "success" ? (
               <p className="mt-4 border border-(--primary-green)/40 bg-(--primary-green)/10 px-4 py-3 text-sm text-(--primary-green)">
                 Your message has been sent. We will be in touch soon.
@@ -262,6 +223,7 @@ export default function Contact() {
           </ScrollReveal>
         </div>
       </section>
+
     </div>
   );
 }
