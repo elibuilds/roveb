@@ -1,5 +1,7 @@
 import Link from "next/link";
 import ProcessTimeline from "../../components/ProcessTimeline";
+import ScrollReveal from "../../components/ScrollReveal";
+import WordReveal from "../../components/WordReveal";
 
 const processSteps = [
   {
@@ -79,13 +81,13 @@ export default function ProcessPage() {
       <ProcessTimeline steps={processSteps} />
 
       <section className="px-6 pb-18 md:px-16 md:pb-24">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 border border-white/10 bg-white/[0.03] p-8 md:flex-row md:items-center md:justify-between md:p-10">
+        <ScrollReveal className="mx-auto flex max-w-7xl flex-col gap-6 border border-white/10 bg-white/[0.03] p-8 md:flex-row md:items-center md:justify-between md:p-10">
           <div className="max-w-3xl">
             <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
               Ready To Begin
             </p>
             <h2 className="mt-3 text-2xl font-semibold uppercase md:text-4xl">
-              Share your project and we will guide you into the right next step.
+              <WordReveal text="Share your project and we will guide you into the right next step." />
             </h2>
           </div>
 
@@ -103,7 +105,7 @@ export default function ProcessPage() {
               About The Studio
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

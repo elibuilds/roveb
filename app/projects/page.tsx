@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import ScrollReveal from "../../components/ScrollReveal";
+import WordReveal from "../../components/WordReveal";
 import { projects } from "../../lib/projects";
 
 export default function Projects() {
@@ -17,24 +19,25 @@ export default function Projects() {
           <div className="absolute inset-0 bg-linear-to-b from-black/65 via-black/85 to-black" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl">
+        <ScrollReveal className="relative mx-auto max-w-7xl">
           <p className="text-xs uppercase tracking-[0.4em] text-(--primary-blue)">
             Selected Works
           </p>
           <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(280px,0.7fr)] lg:items-end">
             <div>
               <h1 className="max-w-5xl text-2xl font-bold uppercase leading-none md:text-3xl lg:text-5xl">
-                A refined look into architecture, interiors, and spatial storytelling.
+                <WordReveal text="A refined look into architecture, interiors, and spatial storytelling." />
               </h1>
             </div>
     
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section className="px-6 py-16 md:px-16 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => (
+            <ScrollReveal key={project.slug} delay={index * 0.06}>
             <Link
               key={project.slug}
               href={`/projects/${project.slug}`}
@@ -66,6 +69,7 @@ export default function Projects() {
                 </div>
               </div>
             </Link>
+            </ScrollReveal>
           ))}
         </div>
       </section>

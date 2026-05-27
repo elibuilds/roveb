@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState } from "react";
+import ScrollReveal from "./ScrollReveal";
+import WordReveal from "./WordReveal";
 
 type ProcessStep = {
   id: string;
@@ -51,7 +53,7 @@ export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
             Procedure Of Work
           </p>
           <h2 className="mt-4 text-3xl font-semibold uppercase md:text-5xl">
-            A clear path from first conversation to completed construction.
+            <WordReveal text="A clear path from first conversation to completed construction." />
           </h2>
           <p className="mt-5 text-sm leading-7 text-white/68 md:text-base">
             Browse the stages from the side, then read the full detail of each
@@ -101,71 +103,75 @@ export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
               const isActive = step.id === activeId;
 
               return (
-                <article
+                <ScrollReveal
                   key={step.id}
-                  data-process-step={step.id}
-                  className={`rounded-[2rem] border p-7 transition duration-300 md:p-10 ${
-                    isActive
-                      ? "border-white/20 bg-white/85 text-black shadow-[0_28px_80px_rgba(0,0,0,0.28)]"
-                      : "border-white/10 bg-white/[0.03] text-white"
-                  }`}
+                  delay={0.06}
                 >
-                  <div className="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(220px,0.85fr)] lg:items-start">
-                    <div>
-                      <p
-                        className={`text-xs uppercase tracking-[0.34em] ${
-                          isActive ? "text-black/45" : "text-(--primary-green)"
-                        }`}
-                      >
-                        Stage {step.step}
-                      </p>
-                      <h3 className="mt-4 text-3xl font-semibold uppercase md:text-5xl">
-                        {step.title}
-                      </h3>
-                      <p
-                        className={`mt-5 text-sm leading-7 md:text-base ${
-                          isActive ? "text-black/68" : "text-white/72"
-                        }`}
-                      >
-                        {step.summary}
-                      </p>
-                    </div>
+                  <article
+                    data-process-step={step.id}
+                    className={`rounded-[2rem] border p-7 transition duration-300 md:p-10 ${
+                      isActive
+                        ? "border-white/20 bg-white/85 text-black shadow-[0_28px_80px_rgba(0,0,0,0.28)]"
+                        : "border-white/10 bg-white/[0.03] text-white"
+                    }`}
+                  >
+                    <div className="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(220px,0.85fr)] lg:items-start">
+                      <div>
+                        <p
+                          className={`text-xs uppercase tracking-[0.34em] ${
+                            isActive ? "text-black/45" : "text-(--primary-green)"
+                          }`}
+                        >
+                          Stage {step.step}
+                        </p>
+                        <h3 className="mt-4 text-3xl font-semibold uppercase md:text-5xl">
+                          <WordReveal text={step.title} />
+                        </h3>
+                        <p
+                          className={`mt-5 text-sm leading-7 md:text-base ${
+                            isActive ? "text-black/68" : "text-white/72"
+                          }`}
+                        >
+                          {step.summary}
+                        </p>
+                      </div>
 
-                    <div
-                      className={`rounded-[1.75rem] border p-6 ${
-                        isActive
-                          ? "border-black/10 bg-black/[0.04]"
-                          : "border-white/10 bg-black/30"
-                      }`}
-                    >
-                      <p
-                        className={`text-xs uppercase tracking-[0.32em] ${
-                          isActive ? "text-black/40" : "text-white/42"
+                      <div
+                        className={`rounded-[1.75rem] border p-6 ${
+                          isActive
+                            ? "border-black/10 bg-black/[0.04]"
+                            : "border-white/10 bg-black/30"
                         }`}
                       >
-                        What Happens Here
-                      </p>
-                      <div className="mt-5 space-y-4">
-                        {step.bullets.map((bullet, index) => (
-                          <div
-                            key={`${step.id}-${index}`}
-                            className={`border-t pt-4 ${
-                              isActive ? "border-black/10" : "border-white/10"
-                            }`}
-                          >
-                            <p
-                              className={`text-sm leading-7 ${
-                                isActive ? "text-black/68" : "text-white/68"
+                        <p
+                          className={`text-xs uppercase tracking-[0.32em] ${
+                            isActive ? "text-black/40" : "text-white/42"
+                          }`}
+                        >
+                          What Happens Here
+                        </p>
+                        <div className="mt-5 space-y-4">
+                          {step.bullets.map((bullet, index) => (
+                            <div
+                              key={`${step.id}-${index}`}
+                              className={`border-t pt-4 ${
+                                isActive ? "border-black/10" : "border-white/10"
                               }`}
                             >
-                              {bullet}
-                            </p>
-                          </div>
-                        ))}
+                              <p
+                                className={`text-sm leading-7 ${
+                                  isActive ? "text-black/68" : "text-white/68"
+                                }`}
+                              >
+                                {bullet}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </article>
+                  </article>
+                </ScrollReveal>
               );
             })}
           </div>

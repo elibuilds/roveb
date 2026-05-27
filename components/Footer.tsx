@@ -15,10 +15,8 @@ const partnerLinks = [
 ];
 
 const socialLinks = [
-  { href: "https://instagram.com", label: "Instagram" },
-  { href: "https://facebook.com", label: "Facebook" },
+  { href: "https://www.instagram.com/rovebc?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==", label: "Instagram" },
   { href: "https://linkedin.com", label: "LinkedIn" },
-  { href: "https://tiktok.com", label: "TikTok" },
 ];
 
 export default function Footer() {

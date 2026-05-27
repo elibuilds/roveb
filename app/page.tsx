@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Carousel from "../components/Carousel";
 import ProjectReel from "../components/ProjectReel";
+import ScrollReveal from "../components/ScrollReveal";
+import WordReveal from "../components/WordReveal";
 import { partners } from "../lib/partners";
 
 const expertiseAreas = [
@@ -52,15 +54,21 @@ export default function Home() {
         <div className="absolute z-50 inset-0 bg-black/45 md:bg-black/60" />
 
         <div className="relative z-60 mx-auto flex w-full max-w-7xl flex-col gap-8 items-center">
-          <div className="items-center">
-           
+          <ScrollReveal className="items-center" y={36}>
             <h1 className="mt-5 text-2xl font-bold tracking-tight md:text-7xl text-shadow-xs text-shadow-black">
-              <span className="text-(--primary-green)">Think Different.</span>{" "}
-              <span className="text-(--primary-blue)">Think Creative.</span>
+              <WordReveal
+                text="Think Different."
+                className="text-(--primary-green)"
+              />{" "}
+              <WordReveal
+                text="Think Creative."
+                className="text-(--primary-blue)"
+                delay={0.2}
+              />
             </h1>
-          </div>
+          </ScrollReveal>
 
-          <div className="flex gap-4 sm:flex-row">
+          <ScrollReveal className="flex gap-4 sm:flex-row" delay={0.15}>
             <Link
               href="/projects"
               className="px-8 py-3 text-center border border-(--primary-green) font-medium transition hover:bg-(--primary-green) hover:text-black"
@@ -73,19 +81,19 @@ export default function Home() {
             >
               Work With Us
             </Link>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       <section className="bg-(--primary-black)  px-6 py-16 text-(--white) md:px-16 md:py-42">
-        <div className="mx-auto max-w-7xl">
+        <ScrollReveal className="mx-auto max-w-7xl">
           <h2 className="max-w-6xl text-2xl font-bold md:text-5xl">
-            DESIGNING ARCHITECTURE THAT CREATES LASTING IMPACT.
+            <WordReveal text="DESIGNING ARCHITECTURE THAT CREATES LASTING IMPACT." />
           </h2>
           <p className="mt-4 max-w-4xl text-md text-neutral-300 md:text-lg">
             At ROVEB, we share a singular goal: creating buildings that transform communities and enhance the lives of the people who use them every day. Whether providing critical services or expanding the frontiers of knowledge, our work is designed to leave a legacy.
           </p>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section className="text-white">
@@ -99,19 +107,22 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/55" />
 
           <div className="relative z-20 mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-14">
-            <div className="mt-4 text-center">
-              <h2 className="text-3xl font-bold  md:text-5xl">
-                Our Core <span className="text-(--primary-green)">Expertise</span>
+          <ScrollReveal className="mt-4 text-center">
+            <h2 className="text-3xl font-bold  md:text-5xl">
+                <WordReveal text="Our Core" /> <span className="text-(--primary-green)"><WordReveal text="Expertise" delay={0.12} /></span>
               </h2>
               <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-white/80 md:text-base">
                 Our approach integrates multiple essential roles to bring your vision to life.
               </p>
-            </div>
+            </ScrollReveal>
 
             <div className="mt-10 grid grid-cols-1 items-start gap-6 md:grid-cols-2 xl:grid-cols-4">
               {expertiseAreas.map((area) => (
-                <article
+                <ScrollReveal
                   key={area.id}
+                  delay={Number(area.id) * 0.06}
+                >
+                <article
                   onMouseEnter={() => setActiveExpertise(area.id)}
                   onMouseLeave={() => setActiveExpertise((current) => (current === area.id ? null : current))}
                   className={`group relative self-start overflow-hidden rounded-[2rem] border p-6 backdrop-blur-[2px] transition-all duration-300 ${
@@ -187,6 +198,7 @@ export default function Home() {
                     </div>
                   </div>
                 </article>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -195,35 +207,38 @@ export default function Home() {
 
       <section className="bg-black px-6 py-18 text-white md:px-16">
         <div className="mx-auto max-w-7xl">
+          <ScrollReveal>
           <h2 className=" text-2xl text-center font-bold md:text-5xl">
-            View Our <span className="text-(--primary-blue)">Projects</span>
+            <WordReveal text="View Our" /> <span className="text-(--primary-blue)"><WordReveal text="Projects" delay={0.12} /></span>
           </h2>
           <p className="text-center text-md md:text-md mt-2 text-neutral-400">
             Spaces designed to last, inspire, and connect
           </p>
+          </ScrollReveal>
 
           <ProjectReel />
 
-          <div className="mt-2 flex justify-end">
+          <ScrollReveal className="mt-2 flex justify-end" delay={0.12}>
             <Link
               href="/projects"
               className="border border-(--primary-green) px-4 py-2 text-sm font-medium transition hover:bg-(--primary-green) hover:text-black"
             >
               View all projects
             </Link>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       <section className="px-6 py-30 md:px-16 md:py-40">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-6 text-center">
+          <ScrollReveal className="mb-6 text-center">
             <h2 className="text-2xl text-white fotn-bold md:text-5xl">
-              Explore Our <span className="text-(--primary-blue)">Partners</span>
+              <WordReveal text="Explore Our" /> <span className="text-(--primary-blue)"><WordReveal text="Partners" delay={0.12} /></span>
             </h2>
-          </div>
+          </ScrollReveal>
           <div className="grid grid-cols-1 gap-6 text-white md:grid-cols-2">
-            {partners.map((partner) => (
+            {partners.map((partner, index) => (
+              <ScrollReveal key={partner.slug} delay={index * 0.08}>
               <Link
                 key={partner.slug}
                 href={partner.href}
@@ -261,6 +276,7 @@ export default function Home() {
                   
                 </div>
               </Link>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -275,11 +291,11 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-black/25" />
 
-        <div className="relative w-full z-20 items-center text-center flex flex-col gap-4 md:flex-row ">
+        <ScrollReveal className="relative w-full z-20 items-center text-center flex flex-col gap-4 md:flex-row ">
           <div className="w-full items-center ">
 
             <h2 className="mt-3 text-2xl font-bold uppercase md:text-5xl text-center">
-              Ready To Start A Project?
+              <WordReveal text="Ready To Start A Project?" />
             </h2>
             <p className=" text-sm md:text-md text-center text-gray-200 text-wrap">
               Every standout projects starts with a simple conversation. <br className="hidden md:flex" />
@@ -295,7 +311,7 @@ export default function Home() {
           </div>
 
           
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

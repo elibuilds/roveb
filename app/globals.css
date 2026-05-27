@@ -5,7 +5,6 @@
   --primary-black: #000000;
   --primary-green: #8eff71;
   --primary-blue: #43a1ff;
-
 }
 
 @theme inline {
@@ -29,4 +28,8 @@ body {
   background: var(--primary-black);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+html {
+  scroll-behavior: smooth;
 }
