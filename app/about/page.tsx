@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "../../components/ScrollReveal";
 import WordReveal from "../../components/WordReveal";
-import { partners } from "../../lib/partners";
 import { projects } from "../../lib/projects";
+import Image from "next/image";
+
 
 const manifestoLines = [
   "From its inception in 2017, ROVEB has pursued one singular goal: creating lasting impact through design.",
@@ -41,22 +41,31 @@ const capabilities = [
 const studioStats = [
   { value: "2017", label: "Studio foundation" },
   { value: `${projects.length}+`, label: "Featured projects" },
-  { value: `${partners.length}`, label: "Integrated partner studios" },
+  { value: "03", label: "Core design services" },
+];
+
+const teamMembers = [
+  {
+    name: "Kingdom Gbevor",
+    role: "Architectual Technologist / Visual Artist",
+    image: "/profile.png",
+    linkedin: "https://linkedin.com",
+  },
 ];
 
 export default function About() {
   return (
     <div className="bg-black text-white">
       <section className="relative overflow-hidden border-b border-white/10 px-6 py-18 md:px-16 md:py-24">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(142,255,113,0.14),transparent_28%),radial-gradient(circle_at_80%_20%,rgba(67,161,255,0.16),transparent_30%),linear-gradient(180deg,rgba(255,255,255,0.03),transparent_28%)]" />
 
         <div className="relative mx-auto grid">
           <ScrollReveal>
             <p className="text-xs uppercase tracking-[0.4em] text-(--primary-green)">
               About ROVEB
             </p>
-            <h1 className="mt-6 text-4xl font-bold uppercase leading-[0.92] md:text-6xl lg:text-7xl">
-              <WordReveal text="Built for people who want architecture with clarity, character, and follow-through." />
+            <h1 className="mt-6 text-4xl font-bold uppercase leading-17 md:text-5xl lg:text-6xl">
+              <WordReveal text="Shaping the Future Through Design,
+                  Impactful Architecture, and Timeless Spaces." />
             </h1>
             <p className="mt-6 max-w-2xl text-sm leading-7 text-white/72 md:text-base">
                We are a team of designers and technologists who constantly
@@ -237,49 +246,50 @@ export default function About() {
       </section>
 
       <section className="px-6 py-16 md:px-16 md:py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-7xl flex flex-col gap-5 lg:flex-row lg:items-center">
           <ScrollReveal className="mb-10 max-w-3xl">
             <p className="text-xs uppercase tracking-[0.36em] text-(--primary-green)">
-              Studio Network
+              Meet The Team
             </p>
             <h2 className="mt-4 text-2xl font-semibold uppercase md:text-4xl">
-              <WordReveal text="A network of alliances that helps us deliver solutions no matter the complexity." />
+              <WordReveal text="The designers and technologists behind every ROVEB project." />
             </h2>
           </ScrollReveal>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            {partners
-              .slice()
-              .reverse()
-              .map((partner, index) => (
-              <ScrollReveal key={partner.slug} delay={index * 0.08}>
-                <article className="group overflow-hidden border border-white/10 bg-white/[0.03] transition duration-300 hover:border-(--primary-blue)/50">
-                  <div className="grid gap-6 p-6 md:grid-cols-[140px_minmax(0,1fr)] md:p-8">
-                    <div className="relative mx-auto aspect-square w-full max-w-[140px] overflow-hidden rounded-full border border-white/10 bg-white">
-                      <Image
-                        src={partner.logo}
-                        alt={`${partner.shortName} logo`}
-                        fill
-                        className="object-contain p-4"
-                      />
+          <div className="relative">
+            {teamMembers.map((member, index) => (
+              <ScrollReveal key={`${member.name}-${index}`} delay={index * 0.08}>
+                <article className="h-150 flex flex-col gap-5 border border-white/10 bg-white/[0.03] p-5 md:p-6 ">
+                  <div className="h-150 items-center justify-center border border-dashed border-white/20 bg-black/20 px-6 text-center">
+                    <Image
+                      src={member.image}
+                      alt={`${member.name} profile`}
+                      fill
+                      className=""
+                    />
+                  </div>
+
+                  
+
+                  <div className="z-50 flex flex-col gap-4 md:flex-row md:items-end md:justify-between bg-linear-to-t from-black/90 via-black/50 to-transparent">
+                    <div>
+                      
+                      <h3 className="mt-2 text-2xl font-semibold uppercase md:text-3xl">
+                        {member.name}
+                      </h3>
+                      <p className="text-xs tracking-[0.1em] uppercase text-(--primary-blue)">
+                        {member.role}
+                      </p>
                     </div>
 
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.28em] text-(--primary-blue)">
-                        {partner.eyebrow}
-                      </p>
-                      <h3 className="mt-4 text-3xl font-semibold uppercase">
-                        {partner.shortName}
-                      </h3>
-                      <p className="mt-2 text-sm uppercase tracking-[0.24em] text-(--primary-green)">
-                        {partner.since}
-                      </p>
-                      <p className="mt-4 text-sm leading-7 text-white/70 md:text-base">
-                        {partner.slug === "roveblur"
-                          ? "3D visualization and animation support that helps communicate architectural ideas with clarity and atmosphere."
-                          : "Construction management support that helps carry the project through delivery with coordination, control, and finishing awareness."}
-                      </p>
-                    </div>
+                    <Link
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex w-fit border border-(--primary-green) px-4 py-2 text-xs uppercase tracking-[0.24em] text-(--primary-green) transition hover:bg-(--primary-green) hover:text-black"
+                    >
+                      LinkedIn
+                    </Link>
                   </div>
                 </article>
               </ScrollReveal>
