@@ -2,6 +2,8 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
+import ScrollReveal from "../../components/ScrollReveal";
+import WordReveal from "../../components/WordReveal";
 
 const contactHighlights = [
   {
@@ -71,43 +73,45 @@ export default function Contact() {
       <section className="relative overflow-hidden border-b border-white/10 px-6 py-20 md:px-16 md:py-28">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(142,255,113,0.14),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(67,161,255,0.18),transparent_30%)]" />
 
-        <div className="relative mx-auto max-w-7xl">
+        <ScrollReveal className="relative mx-auto max-w-7xl">
           <p className="text-xs uppercase tracking-[0.4em] text-(--primary-blue)">
             Contact ROVEB
           </p>
           <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)] lg:items-end">
             <div>
               <h1 className="max-w-5xl text-3xl font-bold uppercase leading-none md:text-5xl lg:text-6xl">
-                Tell us what you are building and we will help shape the right next step.
+                <WordReveal text="Tell us what you are building and we will help shape the right next step." />
               </h1>
             </div>
             <p className="max-w-xl text-sm leading-7 text-white/72 md:text-base">
               Use the form for consultations, quotes, architecture, interiors, visualization, or construction support.
             </p>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section className="px-6 py-14 md:px-16 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(280px,0.72fr)_minmax(0,1.28fr)]">
           <div className="space-y-10">
-            <div className="border border-white/10 p-6 md:p-8">
+            <ScrollReveal className="border border-white/10 p-6 md:p-8">
               <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
                 Why Clients Reach Out
               </p>
               <div className="mt-5 grid gap-5">
-                {contactHighlights.map((item) => (
-                  <div key={item.label} className="border border-white/10 bg-white/[0.02] p-4">
+                {contactHighlights.map((item, index) => (
+                  <ScrollReveal key={item.label} delay={index * 0.08}>
+                  <div className="border border-white/10 bg-white/[0.02] p-4">
                     <p className="text-xs uppercase tracking-[0.28em] text-(--primary-blue)">
                       {item.label}
                     </p>
                     <p className="mt-3 text-sm leading-7 text-white/68">{item.copy}</p>
                   </div>
+                  </ScrollReveal>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div className="border border-white/10 p-6 md:p-8">
+            <ScrollReveal className="border border-white/10 p-6 md:p-8" delay={0.08}>
               <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
                 What To Include
               </p>
@@ -117,9 +121,9 @@ export default function Contact() {
                 <li>Your ideal timeline or target start date</li>
                 <li>Any budget expectations or scope range</li>
               </ul>
-            </div>
+            </ScrollReveal>
 
-            <div className="border border-white/10 p-6 md:p-8">
+            <ScrollReveal className="border border-white/10 p-6 md:p-8" delay={0.16}>
               <p className="text-xs uppercase tracking-[0.34em] text-(--primary-blue)">
                 What Happens Next
               </p>
@@ -133,9 +137,9 @@ export default function Contact() {
                   </div>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div className="border border-white/10 p-6 md:p-8">
+            <ScrollReveal className="border border-white/10 p-6 md:p-8" delay={0.24}>
               <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
                 Prefer Email?
               </p>
@@ -148,16 +152,16 @@ export default function Contact() {
               >
                 hello@roveb.com
               </Link>
-            </div>
+            </ScrollReveal>
           </div>
 
-          <div className="border border-white/10 bg-white/[0.03] p-6 md:p-8 lg:p-10">
+          <ScrollReveal className="border border-white/10 bg-white/[0.03] p-6 md:p-8 lg:p-10">
             <div className="mb-8 flex flex-col gap-3 border-b border-white/10 pb-6">
               <p className="text-xs uppercase tracking-[0.34em] text-(--primary-blue)">
                 Inquiry Form
               </p>
               <h2 className="text-3xl uppercase md:text-4xl">
-                Tell us about the project.
+                <WordReveal text="Tell us about the project." />
               </h2>
               <p className="max-w-2xl text-sm leading-7 text-white/66">
                 This form uses FormSubmit, a free email forwarding service, so inquiries can go straight to the studio inbox without needing custom backend work.
@@ -255,7 +259,7 @@ export default function Contact() {
                 We could not send the message right now. Please try again or email hello@roveb.com directly.
               </p>
             ) : null}
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>

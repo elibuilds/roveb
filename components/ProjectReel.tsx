@@ -34,29 +34,29 @@ export default function ProjectReel() {
         scale: 1,
         opacity: 1,
         width: "min(100%, 44rem)",
-        height: "78%",
+        height: "85%",
         zIndex: 20,
       };
     }
 
     if (offset === 1) {
       return {
-        x: "118%",
+        x: "130%",
         scale: 0.82,
         opacity: 0.78,
         width: "min(46%, 18rem)",
-        height: "56%",
+        height: "64%",
         zIndex: 10,
       };
     }
 
     if (offset === totalProjects - 1) {
       return {
-        x: "-118%",
+        x: "-130%",
         scale: 0.82,
         opacity: 0.78,
         width: "min(46%, 18rem)",
-        height: "56%",
+        height: "64%",
         zIndex: 10,
       };
     }
@@ -72,7 +72,7 @@ export default function ProjectReel() {
   };
 
   return (
-    <div className="relative mt-12 h-[320px] overflow-hidden md:mt-16 md:h-[460px]">
+    <div className="relative mt-12 h-[320px] overflow-hidden md:mt-12 md:h-[460px]">
       {showcaseProjects.map((project, index) => {
         const position = getProjectPosition(index);
         const isActive = index === activeProject;

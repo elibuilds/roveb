@@ -12,31 +12,52 @@ const images = [
 ];
 
 const Carousel = () => {
+  const carouselRef = useRef<HTMLDivElement | null>(null);
   const currentIndex = useRef(0);
   const isAnimating = useRef(false);
 
   useEffect(() => {
-    const slides = gsap.utils.toArray<HTMLElement>('.slide');
+    if (!carouselRef.current) return;
 
-    // Position all slides side-by-side from the start
+    const slides = gsap.utils.toArray<HTMLElement>(
+      carouselRef.current.querySelectorAll('.slide')
+    );
+
+    if (slides.length === 0) return;
+
     gsap.set(slides, {
-      xPercent: (i) => i * 100,
       position: 'absolute',
       top: 0,
       left: 0,
       width: '100%',
       height: '100%',
+      x: 0,
+      xPercent: 0,
+      y: 0,
+      clearProps: 'transform',
+      autoAlpha: 0,
+      zIndex: 0,
     });
+    gsap.set(slides[0], { autoAlpha: 1 });
 
     const slideNext = () => {
       if (isAnimating.current) return;
       isAnimating.current = true;
 
+      const current = currentIndex.current;
       const next = (currentIndex.current + 1) % slides.length;
 
-      // Slide wrapper moves left by one slide width
-      gsap.to(slides, {
-        xPercent: (i) => (i - next) * 100,
+      gsap.set(slides[next], { zIndex: 2 });
+      gsap.set(slides[current], { zIndex: 1 });
+
+      gsap.to(slides[next], {
+        autoAlpha: 1,
+        duration: 1.2,
+        ease: 'power2.inOut',
+      });
+
+      gsap.to(slides[current], {
+        autoAlpha: 0,
         duration: 1.2,
         ease: 'power2.inOut',
         onComplete: () => {
@@ -47,11 +68,15 @@ const Carousel = () => {
     };
 
     const interval = setInterval(slideNext, 4000);
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      gsap.killTweensOf(slides);
+    };
   }, []);
 
   return (
     <div
+      ref={carouselRef}
       className="absolute inset-0 w-full overflow-hidden"
     >
       {images.map((src, i) => (
