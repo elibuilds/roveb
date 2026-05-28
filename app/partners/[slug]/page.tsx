@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ScrollReveal from "../../../components/ScrollReveal";
@@ -25,130 +24,131 @@ export default async function PartnerPage({ params }: PartnerPageProps) {
 
   return (
     <div className="bg-black text-white">
-      <section className="relative isolate overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0">
-          <Image
-            src={partner.heroImage}
-            alt={`${partner.shortName} featured work`}
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.92)_0%,rgba(0,0,0,0.78)_45%,rgba(0,0,0,0.42)_100%)]" />
-        </div>
-
-        <div className="relative mx-auto grid min-h-[78svh] max-w-7xl gap-10 px-6 py-18 md:px-16 md:py-24 lg:grid-cols-[minmax(0,1.1fr)_320px] lg:items-end">
-          <ScrollReveal className="max-w-4xl">
-            <p className="text-xs uppercase tracking-[0.4em] text-(--primary-blue)">
-              {partner.eyebrow}
-            </p>
-            <h1 className="mt-5 text-4xl font-bold uppercase leading-none md:text-6xl lg:text-7xl">
-              <WordReveal text={partner.name} />
+      <section className="partner-grid relative isolate overflow-hidden border-b border-white/10 px-6 py-20 md:px-16 md:py-28">
+        <p className="fixed text-5xl md:text-[17rem] font-semibold uppercase text-center -z-30 text-(--primary-blue)/15">
+              {partner.name}
+        </p>
+        <div className="relative z-10 mx-auto  max-w-7xl gap-12 lg:items-end">
+          <ScrollReveal>
+            <h1 className="mt-8  text-5xl font-bold uppercase leading-[0.92] tracking-[0.06em] md:text-6xl lg:text-7xl">
+              <WordReveal text={partner.headline} />
             </h1>
-            <p className="mt-4 text-sm uppercase tracking-[0.28em] text-(--primary-green)">
-              {partner.since}
-            </p>
-            <p className="mt-8 max-w-2xl text-base leading-8 text-white/78 md:text-lg">
-              {partner.headline}
+            <p className="mt-8 max-w-3xl text-base leading-8 text-white/72 md:text-xl md:leading-9">
+              {partner.heroLead}
             </p>
           </ScrollReveal>
 
-          <ScrollReveal className="justify-self-start rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-md lg:justify-self-end" delay={0.12}>
-            <div className="relative aspect-[4/3] w-[min(100%,240px)] overflow-hidden rounded-[1.5rem] bg-white">
-              <Image
-                src={partner.logo}
-                alt={`${partner.shortName} logo`}
-                fill
-                className="object-contain p-6"
-              />
-            </div>
-          </ScrollReveal>
+         
         </div>
       </section>
 
       <section className="px-6 py-16 md:px-16 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(280px,0.78fr)] lg:gap-16">
-          <ScrollReveal>
-            <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
-              About {partner.shortName}
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.82fr_1.18fr]">
+          <ScrollReveal className="lg:sticky lg:top-28 lg:self-start">
+            <p className="text-xs uppercase tracking-[0.4em] text-(--primary-green)">
+              {partner.advantageTitle}
             </p>
-            <h2 className="mt-4 text-3xl font-semibold uppercase md:text-5xl">
-              <WordReveal text={partner.summary} />
+            <h2 className="mt-6 text-4xl font-bold uppercase leading-none tracking-[-0.045em] md:text-6xl">
+              <WordReveal text={partner.focalStatement} />
             </h2>
-            <p className="mt-6 max-w-3xl text-sm leading-8 text-white/72 md:text-base">
-              {partner.intro}
-            </p>
-            <p className="mt-6 max-w-3xl text-sm leading-8 text-white/72 md:text-base">
-              {partner.impact}
-            </p>
           </ScrollReveal>
 
-          <div className="grid gap-4 self-start">
-            {partner.highlights.map((item, index) => (
+          <div className="grid gap-8">
+            <ScrollReveal className="border-l border-white/14 pl-6 md:pl-8">
+              <p className="max-w-3xl text-base leading-8 text-white/76 md:text-lg md:leading-9">
+                {partner.body}
+              </p>
+            </ScrollReveal>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              <ScrollReveal className="border border-white/10 bg-white/[0.025] p-6">
+                <p className="text-xs uppercase tracking-[0.32em] text-white/45">
+                  {partner.splitLeftTitle}
+                </p>
+                <ul className="mt-6 space-y-4">
+                  {partner.splitLeftItems.map((item) => (
+                    <li
+                      key={item}
+                      className="border-b border-white/10 pb-4 text-lg uppercase tracking-[-0.02em] text-white/72"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </ScrollReveal>
+
               <ScrollReveal
-                key={item.label}
-                delay={index * 0.08}
+                delay={0.08}
+                className="border border-(--primary-blue)/35 bg-white/[0.035] p-6"
               >
-                <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6">
-                  <p className="text-xs uppercase tracking-[0.3em] text-(--primary-blue)">
-                    {item.label}
+                <p className="text-xs uppercase tracking-[0.32em] text-(--primary-blue)">
+                  {partner.splitRightTitle}
+                </p>
+                <ul className="mt-6 space-y-4">
+                  {partner.splitRightItems.map((item) => (
+                    <li
+                      key={item}
+                      className="border-b border-white/10 pb-4 text-lg uppercase tracking-[-0.02em] text-white"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </ScrollReveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="partner-grid relative isolate overflow-hidden border-y border-white/10 px-6 py-16 md:px-16 md:py-24">
+        <div className="relative z-10 mx-auto max-w-7xl">
+          <ScrollReveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <p className="text-xs uppercase tracking-[0.4em] text-(--primary-green)">
+              {partner.expertiseTitle}
+            </p>
+            
+          </ScrollReveal>
+
+          <div
+            className={
+              partner.expertiseLayout === "grid"
+                ? "mt-10 grid gap-10 md:grid-cols-3"
+                : "mt-10 border-t border-white/12"
+            }
+          >
+            {partner.expertise.map((item, index) => (
+              <ScrollReveal key={item.title} delay={index * 0.08}>
+                <article
+                  className={
+                    partner.expertiseLayout === "grid"
+                      ? "h-full border border-white/10 bg-black/70 p-6 backdrop-blur-sm"
+                      : "grid gap-2 border-b border-white/12 py-8  md:items-baseline"
+                  }
+                >
+                  
+                  <h3 className="text-3xl font-semibold uppercase tracking-[-0.04em] md:text-4xl">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-7 text-white/68 md:text-base">
+                    {item.description}
                   </p>
-                  <p className="mt-3 text-xl font-medium md:text-2xl">
-                    {item.value}
-                  </p>
-                </div>
+                </article>
               </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="px-6 pb-16 md:px-16 md:pb-24">
-        <div className="mx-auto grid max-w-7xl gap-10 rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 md:p-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(320px,1.12fr)] lg:items-center">
-          <ScrollReveal className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
-            <Image
-              src={partner.heroImage}
-              alt={`${partner.shortName} work sample`}
-              fill
-              className="object-cover"
-            />
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.1}>
-            <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
-              {partner.servicesTitle}
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold uppercase md:text-5xl">
-              <WordReveal text={`What ${partner.shortName} Delivers`} />
-            </h2>
-            <div className="mt-8 grid gap-4">
-              {partner.services.map((service, index) => (
-                <ScrollReveal
-                  key={service}
-                  delay={index * 0.08}
-                >
-                  <div className="rounded-[1.5rem] border border-white/10 bg-black/30 p-5">
-                    <p className="text-xs uppercase tracking-[0.3em] text-white/38">
-                      0{index + 1}
-                    </p>
-                    <p className="mt-3 text-sm leading-7 text-white/74 md:text-base">
-                      {service}
-                    </p>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      <section className="px-6 pb-20 md:px-16 md:pb-24">
-        <ScrollReveal className="mx-auto flex max-w-7xl flex-col gap-6 border border-white/10 bg-white/[0.03] p-8 md:flex-row md:items-center md:justify-between md:p-10">
+      <section className="px-6 py-16 md:px-16 md:py-24">
+        <ScrollReveal className="mx-auto flex max-w-7xl flex-col gap-8 border border-white/10 bg-white/[0.025] p-8 md:flex-row md:items-center md:justify-between md:p-10">
           <div className="max-w-3xl">
             <p className="text-xs uppercase tracking-[0.34em] text-(--primary-blue)">
               Continue Exploring
             </p>
             <h2 className="mt-3 text-2xl font-semibold uppercase md:text-4xl">
-              <WordReveal text={`See how ${partner.shortName} fits into the wider ROVEB ecosystem.`} />
+              <WordReveal
+                text={`See how ${partner.shortName} connects to the wider ROVEB ecosystem.`}
+              />
             </h2>
           </div>
 
@@ -160,10 +160,10 @@ export default async function PartnerPage({ params }: PartnerPageProps) {
               Contact Us
             </Link>
             <Link
-              href="/"
+              href="/projects"
               className="border border-(--primary-blue) px-5 py-3 text-sm uppercase tracking-[0.28em] text-(--primary-blue) transition hover:bg-(--primary-blue) hover:text-black"
             >
-              Back Home
+              View Projects
             </Link>
           </div>
         </ScrollReveal>

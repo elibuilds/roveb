@@ -23,18 +23,18 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-white/10 bg-white/95 text-black">
+    <footer className="w-full border-t border-white/10 bg-white/95 text-black pt-10">
       
 
-      <div className="px-6 py-12 md:px-16 md:py-16">
+      <div className="px-6  md:px-16 md:py-5">
         <div className="mx-auto max-w-8xl">
-          <div className="grid gap-20 md:grid-cols-3  ">
+          <div className="grid gap-10 md:gap-30 md:grid-cols-3  ">
 
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.18em]">
                 Studio
               </p>
-              <div className="mt-8 grid gap-4 text-sm text-black/72">
+              <div className="mt-5 grid gap-4 text-sm text-black/72">
                 {studioLinks.map((link) => (
                   <Link
                     key={link.href}
@@ -51,7 +51,7 @@ export default function Footer() {
               <p className="text-sm font-semibold uppercase tracking-[0.18em]">
                 Partners
               </p>
-              <div className="mt-8 grid gap-4 text-sm text-black/72">
+              <div className="mt-5 grid gap-4 text-sm text-black/72">
                 {partnerLinks.map((link) => (
                   <Link
                     key={link.href}
@@ -68,7 +68,7 @@ export default function Footer() {
               <p className="text-sm font-semibold uppercase tracking-[0.18em]">
                 Social
               </p>
-              <div className="mt-8 grid gap-4 text-sm text-black/72">
+              <div className="mt-5 grid gap-4 text-sm text-black/72">
                 {socialLinks.map((link) => (
                   <a
                     key={link.label}
@@ -90,7 +90,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col border-t border-black/10 pt-6 text-sm text-black/66 md:flex-row md:items-center md:justify-between">
+          <div className="mt-10 flex flex-col border-t border-black/10 pt-6 text-sm text-black/66 md:flex-row md:items-center md:justify-between">
             <p>&copy; {year} ROVEB</p>
           </div>
         </div>

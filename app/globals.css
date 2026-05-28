@@ -33,3 +33,78 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+.hand-drawn-circle ellipse,
+.hand-drawn-wiggle path {
+  stroke: var(--primary-green);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+
+.hand-drawn-circle ellipse {
+  filter: drop-shadow(0 0 10px rgba(142, 255, 113, 0.28));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hand-drawn-wiggle path {
+  stroke-width: 4;
+}
+
+.partner-grid::before {
+  animation: partner-grid-drift 18s linear infinite;
+  background-image:
+    linear-gradient(rgba(67, 161, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(142, 255, 113, 0.12) 1px, transparent 1px);
+  background-size: 72px 72px;
+  content: "";
+  inset: -72px;
+  mask-image: radial-gradient(circle at 50% 35%, black, transparent 72%);
+  opacity: 0.72;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.partner-grid::after {
+  animation: partner-grid-pulse 6s ease-in-out infinite;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+  content: "";
+  inset: 0;
+  opacity: 0.18;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+@keyframes partner-grid-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(72px, 72px, 0);
+  }
+}
+
+@keyframes partner-grid-pulse {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+
+  50% {
+    opacity: 0.24;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-grid::before,
+  .partner-grid::after {
+    animation: none;
+  }
+}

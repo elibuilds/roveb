@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "motion/react";
 import Carousel from "../components/Carousel";
 import ProjectReel from "../components/ProjectReel";
 import ScrollReveal from "../components/ScrollReveal";
@@ -85,10 +86,54 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-(--primary-black)  px-6 py-16 text-(--white) md:px-16 md:py-42">
+      <section className="bg-(--primary-black)  px-6 py-20 text-(--white) md:px-16 md:py-50 mt-20">
         <ScrollReveal className="mx-auto max-w-7xl">
-          <h2 className="max-w-6xl text-2xl font-bold md:text-5xl">
-            <WordReveal text="DESIGNING ARCHITECTURE THAT CREATES LASTING IMPACT." />
+          <h2 className="max-w-6xl text-2xl font-bold leading-tight md:text-5xl">
+            <WordReveal text="DESIGNING" />{" "}
+            <span className="relative inline-block px-3 py-1">
+              <WordReveal
+                text="ARCHITECTURE"
+                delay={0.08}
+                className="relative z-10 px-1"
+              />
+              <motion.svg
+                className="hand-drawn-circle pointer-events-none absolute -inset-x-5 -bottom-4 -top-5 z-0 h-[calc(100%+2.25rem)] w-[calc(100%+2.5rem)] md:-inset-x-10 md:-bottom-8 md:-top-9 md:h-[calc(100%+4.25rem)] md:w-[calc(100%+5rem)]"
+                viewBox="0 0 370 120"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <motion.ellipse
+                  cx="190"
+                  cy="60"
+                  rx="149"
+                  ry="50"
+                  initial={{ pathLength: 0, opacity: 0, rotate: -4, scale: 0.96 }}
+                  whileInView={{ pathLength: 1, opacity: 1, rotate: -4, scale: 1 }}
+                  viewport={{ once: true, amount: 0.8 }}
+                  transition={{ duration: 1.1, ease: "easeOut", delay: 0.7 }}
+                />
+              </motion.svg>
+            </span>{" "}
+            <WordReveal text="THAT CREATES LASTING" delay={0.16} />{" "}
+            <span className="relative inline-block pb-3">
+              <WordReveal text="IMPACT." delay={0.24} />
+              <motion.svg
+                className="hand-drawn-wiggle pointer-events-none absolute -bottom-1 left-0 h-4 w-full"
+                viewBox="0 0 180 18"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <motion.path
+                  d="M3 10C18 3 31 17 46 9C61 1 75 16 90 9C106 2 119 16 134 9C150 2 163 15 177 8"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  whileInView={{ pathLength: 1, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.8 }}
+                  transition={{ duration: 0.85, ease: "easeOut", delay: 1.05 }}
+                />
+              </motion.svg>
+            </span>
           </h2>
           <p className="mt-4 max-w-4xl text-md text-neutral-300 md:text-lg">
             At ROVEB, we share a singular goal: creating buildings that transform communities and enhance the lives of the people who use them every day. Whether providing critical services or expanding the frontiers of knowledge, our work is designed to leave a legacy.
@@ -98,16 +143,9 @@ export default function Home() {
 
       <section className="text-white">
         <div className="relative min-h-[720px] border-white/10">
-          {/* <Image
-            src="/collage.png"
-            alt="background collage of projects"
-            fill
-            className="object-cover"
-          /> */}
-          <div className="absolute inset-0 bg-black/55" />
-
+          
           <div className="relative z-20 mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-14">
-          <ScrollReveal className="mt-4 text-center">
+          <ScrollReveal className=" text-center">
             <h2 className="text-3xl font-bold  md:text-5xl">
                 <WordReveal text="Our Core" /> <span className="text-(--primary-green)"><WordReveal text="Expertise" delay={0.12} /></span>
               </h2>
