@@ -74,7 +74,7 @@ export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
                     onClick={() =>
                       document
                         .querySelector<HTMLElement>(`[data-process-step="${step.id}"]`)
-                        ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                        ?.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" })
                     }
                     className={`text-left uppercase leading-none transition duration-300 ${
                       isActive
@@ -89,7 +89,7 @@ export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
                     >
                       {step.step}
                     </span>
-                    <span className="mt-2 block text-3xl font-semibold md:text-4xl xl:text-[3.35rem]">
+                    <span className="mt-2 block text-3xl font-semibold md:text-4xl xl:text-5xl">
                       {step.title}
                     </span>
                   </button>
@@ -105,13 +105,13 @@ export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
               return (
                 <ScrollReveal
                   key={step.id}
-                  delay={0.06}
+                  delay={0.04}
                 >
                   <article
                     data-process-step={step.id}
                     className={`rounded-[2rem] border p-7 transition duration-300 md:p-10 ${
                       isActive
-                        ? "border-white/20 bg-white/85 text-black shadow-[0_28px_80px_rgba(0,0,0,0.28)]"
+                        ? "border-white/20 bg-white text-black shadow-[0_28px_80px_rgba(0,0,0,0.28)]"
                         : "border-white/10 bg-white/[0.03] text-white"
                     }`}
                   >
