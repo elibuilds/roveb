@@ -3,7 +3,7 @@ import ScrollReveal from "../../components/ScrollReveal";
 import WordReveal from "../../components/WordReveal";
 import { projects } from "../../lib/projects";
 import Image from "next/image";
-
+import { CiLinkedin } from "react-icons/ci";
 
 const manifestoLines = [
   "From its inception in 2017, ROVEB has pursued one singular goal: creating lasting impact through design.",
@@ -56,14 +56,14 @@ const teamMembers = [
 export default function About() {
   return (
     <div className="bg-black text-white">
-      <section className="relative overflow-hidden border-b border-white/10 px-6 py-18 md:px-16 md:py-24">
+      <section className="relative overflow-hidden border-b border-white/10 px-6 py-8 md:px-16 md:py-24">
 
         <div className="relative mx-auto grid">
           <ScrollReveal>
             <p className="text-xs uppercase tracking-[0.4em] text-(--primary-green)">
               About ROVEB
             </p>
-            <h1 className="mt-6 text-4xl font-bold uppercase leading-17 md:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-3xl font-bold uppercase md:text-5xl lg:text-6xl">
               <WordReveal text="Shaping the Future Through Design,
                   Impactful Architecture, and Timeless Spaces." />
             </h1>
@@ -73,11 +73,11 @@ export default function About() {
                 holds unlimited potential.
             </p>
 
-            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            <div className="mt-10 grid gap-4 sm:grid-cols-3 items-center">
               {studioStats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="border border-white/10 bg-white/[0.03] p-4"
+                  className="border border-white/10 bg-white/[0.03] p-4 text-center"
                 >
                   <p className="text-2xl font-semibold text-(--primary-blue) md:text-3xl">
                     {stat.value}
@@ -120,7 +120,7 @@ export default function About() {
               <p className="text-xs uppercase tracking-[0.36em] text-(--primary-blue)">
                 Manifesto
               </p>
-              <h2 className="mt-4 text-2xl font-semibold uppercase md:text-4xl">
+              <h2 className="mt-4 text-3xl font-semibold uppercase md:text-4xl">
                 <WordReveal text="A studio built around lasting impact." />
               </h2>
             </ScrollReveal>
@@ -128,11 +128,11 @@ export default function About() {
             <div className="border-t border-white/10">
               {manifestoLines.map((line, index) => (
                 <ScrollReveal key={line} delay={index * 0.08}>
-                  <div className="grid gap-4 border-b border-white/10 py-6 md:grid-cols-[80px_minmax(0,1fr)] md:items-start">
+                  <div className="grid gap-4 border-b border-white/10 py-8 md:grid-cols-[80px_minmax(0,1fr)] md:items-start">
                     <p className="text-xs uppercase tracking-[0.28em] text-(--primary-green)">
                       {String(index + 1).padStart(2, "0")}
                     </p>
-                    <p className="max-w-4xl text-xl leading-tight md:text-3xl">
+                    <p className="max-w-4xl text-md leading-tight md:text-3xl">
                       {line}
                     </p>
                   </div>
@@ -168,16 +168,10 @@ export default function About() {
             {studioPillars.map((pillar, index) => (
               <ScrollReveal key={pillar.title} delay={index * 0.08}>
                 <article
-                  className={`border border-white/10 p-6 md:p-8 ${
-                    index === 1
-                      ? "bg-linear-to-br from-(--primary-blue)/14 via-white/[0.04] to-transparent"
-                      : "bg-white/[0.03]"
-                  }`}
+                  className="border border-white/10 p-6 md:p-8 "
                 >
-                  <p className="text-xs uppercase tracking-[0.28em] text-(--primary-blue)">
-                    {pillar.number}
-                  </p>
-                  <h3 className="mt-5 text-3xl font-semibold uppercase">
+                 
+                  <h3 className="mt-5 text-2xl font-semibold uppercase">
                     {pillar.title}
                   </h3>
                   <p className="mt-4 text-sm leading-7 text-white/70 md:text-base">
@@ -192,25 +186,11 @@ export default function About() {
 
       <section className="border-y border-white/10 bg-white/[0.02] px-6 py-16 md:px-16 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.8fr)]">
-          <ScrollReveal className="border border-white/10 bg-black/30 p-6 md:p-8">
-            <p className="text-xs uppercase tracking-[0.36em] text-(--primary-blue)">
-              Capabilities
-            </p>
-            <div className="mt-6 grid gap-0 border-t border-white/10">
-              {capabilities.map((capability) => (
-                <div
-                  key={capability}
-                  className="border-b border-white/10 py-4 text-lg uppercase text-white/84 md:text-xl"
-                >
-                  {capability}
-                </div>
-              ))}
-            </div>
-          </ScrollReveal>
+          
 
           <div className="grid gap-5">
             <ScrollReveal className="border border-white/10 bg-white/[0.03] p-6 md:p-8">
-              <p className="text-xs uppercase tracking-[0.3em] text-(--primary-green)">
+              <p className="text-md uppercase tracking-[0.3em] text-(--primary-green)">
                 Collaboration
               </p>
               <p className="mt-4 text-sm leading-7 text-white/68 md:text-base">
@@ -221,7 +201,7 @@ export default function About() {
             </ScrollReveal>
 
             <ScrollReveal className="border border-white/10 bg-white/[0.03] p-6 md:p-8" delay={0.08}>
-              <p className="text-xs uppercase tracking-[0.3em] text-(--primary-green)">
+              <p className="text-md uppercase tracking-[0.3em] text-(--primary-blue)">
                 Context
               </p>
               <p className="mt-4 text-sm leading-7 text-white/68 md:text-base">
@@ -231,8 +211,8 @@ export default function About() {
               </p>
             </ScrollReveal>
 
-            <ScrollReveal className="border border-white/10 bg-linear-to-br from-(--primary-green)/12 via-white/[0.04] to-transparent p-6 md:p-8" delay={0.16}>
-              <p className="text-xs uppercase tracking-[0.3em] text-(--primary-blue)">
+            <ScrollReveal className="border border-white/10 p-6 md:p-8" delay={0.16}>
+              <p className="text-md uppercase tracking-[0.3em] text-(--primary-green)">
                 Execution
               </p>
               <p className="mt-4 text-sm leading-7 text-white/68 md:text-base">
@@ -245,13 +225,13 @@ export default function About() {
         </div>
       </section>
 
-      <section className="px-6 py-16 md:px-16 md:py-24">
-        <div className="mx-auto max-w-7xl flex flex-col gap-5 lg:flex-row lg:items-center">
-          <ScrollReveal className="mb-10 max-w-3xl">
+      <section className="px-6 py-18 md:px-16 md:py-24">
+        <div className="mx-auto max-w-5xl flex flex-col gap-5 lg:flex-row lg:items-center">
+          <ScrollReveal className="mb-10 max-w-xl">
             <p className="text-xs uppercase tracking-[0.36em] text-(--primary-green)">
               Meet The Team
             </p>
-            <h2 className="mt-4 text-2xl font-semibold uppercase md:text-4xl">
+            <h2 className="mt-4 text-xl font-semibold uppercase md:text-3xl">
               <WordReveal text="The designers and technologists behind every ROVEB project." />
             </h2>
           </ScrollReveal>
@@ -259,8 +239,8 @@ export default function About() {
           <div className="relative">
             {teamMembers.map((member, index) => (
               <ScrollReveal key={`${member.name}-${index}`} delay={index * 0.08}>
-                <article className="h-150 flex flex-col gap-5 border border-white/10 bg-white/[0.03] p-5 md:p-6 ">
-                  <div className="h-150 items-center justify-center border border-dashed border-white/20 bg-black/20 px-6 text-center">
+                <article className="h-110 md:h-110 flex flex-col gap-5 border border-white/10 bg-white/[0.03] p-5 md:p-6 ">
+                  <div className="h-110 md:h-150 items-center justify-center border border-dashed border-white/20 bg-black/20 px-6 text-center">
                     <Image
                       src={member.image}
                       alt={`${member.name} profile`}
@@ -286,9 +266,9 @@ export default function About() {
                       href={member.linkedin}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex w-fit border border-(--primary-green) px-4 py-2 text-xs uppercase tracking-[0.24em] text-(--primary-green) transition hover:bg-(--primary-green) hover:text-black"
+                      className="absolute right-2 top-2 text-4xl hover:text-(--primary-blue) "
                     >
-                      LinkedIn
+                      <CiLinkedin />
                     </Link>
                   </div>
                 </article>
