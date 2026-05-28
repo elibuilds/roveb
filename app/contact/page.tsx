@@ -72,8 +72,8 @@ export default function Contact() {
     <div className="bg-black text-white">
 
       <section className="px-6 py-14 md:px-16 md:py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(280px,0.72fr)_minmax(0,1.28fr)]">
-          <div className="space-y-10">
+        <div className="mx-auto flex flex-col-reverse gap-5 md:flex-row max-w-8xl">
+          <div className="mx-auto md:max-w-xl md:space-y-37">
             <ScrollReveal className="border border-white/10 p-6 md:p-8">
               <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
                 Why Clients Reach Out
@@ -92,18 +92,6 @@ export default function Contact() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal className="border border-white/10 p-6 md:p-8" delay={0.08}>
-              <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
-                What To Include
-              </p>
-              <ul className="mt-5 space-y-4 text-sm leading-7 text-white/68">
-                <li>Project type and location</li>
-                <li>What stage you are currently in</li>
-                <li>Your ideal timeline or target start date</li>
-                <li>Any budget expectations or scope range</li>
-              </ul>
-            </ScrollReveal>
-
             <ScrollReveal className="border border-white/10 p-6 md:p-8" delay={0.24}>
               <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
                 Prefer Email?
@@ -120,8 +108,8 @@ export default function Contact() {
             </ScrollReveal>
           </div>
 
-          <ScrollReveal className="border border-white/10 bg-white/[0.03] p-6 md:p-8 lg:p-10">
-            <div className="mb-8 flex flex-col gap-3 border-b border-white/10 pb-6">
+          <ScrollReveal className="border border-white/10 bg-white/[0.03] p-6 md:p-8 lg:p-10 md:min-w-4xl">
+            <div className="mb-8 flex flex-col gap-3 border-b border-white/10 pb-6 ">
               <p className="text-xs uppercase tracking-[0.34em] text-(--primary-blue)">
                 Inquiry Form
               </p>
@@ -129,7 +117,6 @@ export default function Contact() {
                 <WordReveal text="Tell us about the project." />
               </h2>
               <p className="max-w-2xl text-sm leading-7 text-white/66">
-                This form uses FormSubmit, a free email forwarding service, so inquiries can go straight to the studio inbox without needing custom backend work.
               </p>
             </div>
 
