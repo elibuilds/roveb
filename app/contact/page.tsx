@@ -36,12 +36,29 @@ export default function Contact() {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
-    formData.append("_subject", "New ROVEB contact form inquiry");
-    formData.append("_template", "table");
-    formData.append("_captcha", "false");
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+
+    if (!accessKey) {
+      console.log("Missing access key")
+      setStatus("error");
+      return;
+    }
+
+    const honeypot = formData.get("_honey");
+
+    if (typeof honeypot === "string" && honeypot.length > 0) {
+      form.reset();
+      setStatus("success");
+      return;
+    }
+
+    formData.delete("_honey");
+    formData.append("access_key", accessKey);
+    formData.append("subject", "New ROVEB contact form inquiry");
+    formData.append("from_name", "ROVEB Website");
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/hello@roveb.com", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           Accept: "application/json",
@@ -50,6 +67,12 @@ export default function Contact() {
       });
 
       if (!response.ok) {
+        throw new Error("Unable to send form");
+      }
+
+      const result = await response.json();
+
+      if (!result.success) {
         throw new Error("Unable to send form");
       }
 
