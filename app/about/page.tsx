@@ -1,7 +1,6 @@
 import Link from "next/link";
 import ScrollReveal from "../../components/ScrollReveal";
 import WordReveal from "../../components/WordReveal";
-import { projects } from "../../lib/projects";
 import Image from "next/image";
 import { CiLinkedin } from "react-icons/ci";
 
@@ -32,18 +31,6 @@ const studioPillars = [
   },
 ];
 
-const capabilities = [
-  "Design [Conceptual]",
-  "Technical Drafting",
-  "Interior Design",
-];
-
-const studioStats = [
-  { value: "2017", label: "Studio foundation" },
-  { value: `${projects.length}+`, label: "Featured projects" },
-  { value: "03", label: "Core design services" },
-];
-
 const teamMembers = [
   {
     name: "Kingdom Gbevor",
@@ -58,36 +45,19 @@ export default function About() {
     <div className="bg-black text-white">
       <section className="relative overflow-hidden border-b border-white/10 px-6 py-8 md:px-16 md:py-24">
 
-        <div className="relative mx-auto grid">
+        <div className="relative mx-auto grid text-center">
           <ScrollReveal>
             <p className="text-xs uppercase tracking-[0.4em] text-(--primary-green)">
               About ROVEB
             </p>
-            <h1 className="mt-6 text-3xl font-bold uppercase md:text-5xl lg:text-6xl">
-              <WordReveal text="Shaping the Future Through Design,
-                  Impactful Architecture, and Timeless Spaces." />
+            <h1 className="mt-6 text-3xl font-semibold text-center uppercase md:text-4xl lg:text-5xl">
+              <WordReveal text="Shaping the Future Through Design, Impactful Architecture, and Timeless Spaces." />
             </h1>
-            <p className="mt-6 max-w-2xl text-sm leading-7 text-white/72 md:text-base">
+            <p className="mt-6  text-sm leading-7 text-white/72 md:text-base text-center">
                We are a team of designers and technologists who constantly
                 strive for excellence in a developing environment we believe
                 holds unlimited potential.
             </p>
-
-            <div className="mt-10 grid gap-4 sm:grid-cols-3 items-center">
-              {studioStats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="border border-white/10 bg-white/[0.03] p-4 text-center"
-                >
-                  <p className="text-2xl font-semibold text-(--primary-blue) md:text-3xl">
-                    {stat.value}
-                  </p>
-                  <p className="mt-2 text-xs uppercase tracking-[0.24em] text-white/58">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
           </ScrollReveal>
 
           {/* <div className="grid gap-5">
@@ -185,12 +155,10 @@ export default function About() {
       </section>
 
       <section className="border-y border-white/10 bg-white/[0.02] px-6 py-16 md:px-16 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.8fr)]">
-          
-
-          <div className="grid gap-5">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-5 md:grid-cols-3">
             <ScrollReveal className="border border-white/10 bg-white/[0.03] p-6 md:p-8">
-              <p className="text-md uppercase tracking-[0.3em] text-(--primary-green)">
+              <p className="text-sm uppercase tracking-[0.3em] text-(--primary-green)">
                 Collaboration
               </p>
               <p className="mt-4 text-sm leading-7 text-white/68 md:text-base">
@@ -201,7 +169,7 @@ export default function About() {
             </ScrollReveal>
 
             <ScrollReveal className="border border-white/10 bg-white/[0.03] p-6 md:p-8" delay={0.08}>
-              <p className="text-md uppercase tracking-[0.3em] text-(--primary-blue)">
+              <p className="text-sm uppercase tracking-[0.3em] text-(--primary-blue)">
                 Context
               </p>
               <p className="mt-4 text-sm leading-7 text-white/68 md:text-base">
@@ -212,7 +180,7 @@ export default function About() {
             </ScrollReveal>
 
             <ScrollReveal className="border border-white/10 p-6 md:p-8" delay={0.16}>
-              <p className="text-md uppercase tracking-[0.3em] text-(--primary-green)">
+              <p className="text-sm uppercase tracking-[0.3em] text-(--primary-green)">
                 Execution
               </p>
               <p className="mt-4 text-sm leading-7 text-white/68 md:text-base">
@@ -225,14 +193,11 @@ export default function About() {
         </div>
       </section>
 
-      <section className="px-6 py-18 md:px-16 md:py-24">
-        <div className="mx-auto max-w-5xl flex flex-col gap-5 lg:flex-row lg:items-center">
-          <ScrollReveal className="mb-10 max-w-xl">
-            <p className="text-xs uppercase tracking-[0.36em] text-(--primary-green)">
-              Meet The Team
-            </p>
-            <h2 className="mt-4 text-xl font-semibold uppercase md:text-3xl">
-              <WordReveal text="The designers and technologists behind every ROVEB project." />
+      <section className="px-6 py-18 md:px-16 md:py-24 items-center">
+        <div className="mx-auto flex flex-col md:gap-30 md:flex-row items-center justify-center">
+          <ScrollReveal className="mb-10 ">
+            <h2 className="mt-4 text-xl font-semibold uppercase md:text-3xl text-(--primary-green)">
+              <WordReveal text="The Team." />
             </h2>
           </ScrollReveal>
 
@@ -247,9 +212,7 @@ export default function About() {
                       fill
                       className=""
                     />
-                  </div>
-
-                  
+                  </div>   
 
                   <div className="z-50 flex flex-col gap-4 md:flex-row md:items-end md:justify-between bg-linear-to-t from-black/90 via-black/50 to-transparent">
                     <div>
@@ -278,9 +241,9 @@ export default function About() {
         </div>
       </section>
 
-      <section className="px-6 pb-18 md:px-16 md:pb-24">
-        <ScrollReveal className="mx-auto grid max-w-7xl gap-8 border border-white/10 bg-linear-to-r from-white/[0.04] via-white/[0.02] to-(--primary-blue)/10 p-8 md:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-          <div className="max-w-3xl">
+      <section className="px-6 pb-18 md:px-16 md:pb-24 py-25 text-center">
+        <ScrollReveal className="flex flex-col mx-auto max-w-7xl gap-5 border border-white/10  p-8 md:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+          <div className="">
             <p className="text-xs uppercase tracking-[0.36em] text-(--primary-blue)">
               Let&apos;s Build
             </p>
@@ -293,7 +256,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-4 justify-center">
             <Link
               href="/process"
               className="border border-(--primary-green) px-5 py-3 text-sm uppercase tracking-[0.28em] text-(--primary-green) transition hover:bg-(--primary-green) hover:text-black"

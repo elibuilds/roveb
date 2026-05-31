@@ -36,7 +36,7 @@ export const partners: Partner[] = [
     since: "Since 2023",
     href: "/partners/rovebuild",
     logo: "/rovebuild.jpeg",
-    heroImage: "/projects/atobiase/residence/BGR 1.jpg",
+    heroImage: "/projects/atobiase/RESIDENCE/BGR 1.jpg",
     eyebrow: "Construction Partner",
     headline: "Blueprint to Reality. On Time. Within Budget.",
     heroLead:
@@ -105,7 +105,8 @@ export const partners: Partner[] = [
     since: "Since 2017",
     href: "/partners/roveblur",
     logo: "/roveblur.jpeg",
-    heroImage: "/projects/capecoast/Scene 3_effect.png",
+    heroImage:
+      "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 3_effect.png",
     eyebrow: "Visual Studio Partner",
     headline: "High-Fidelity Visualization for Visionaries.",
     heroLead:

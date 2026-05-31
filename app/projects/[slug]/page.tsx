@@ -50,11 +50,8 @@ export default async function ProjectDetailPage({
           </Link>
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)] lg:items-end">
             <div>
-              <p className="text-xs uppercase tracking-[0.38em] text-(--primary-blue)">
-                {project.category}
-              </p>
-              <h1 className="mt-4 max-w-4xl text-4xl font-bold uppercase leading-none md:text-6xl">
-                <WordReveal text={project.title} />
+              <h1 className="mt-4 max-w-4xl text-4xl font-semibold uppercase leading-none md:text-6xl">
+               <WordReveal text={project.title} />
               </h1>
             </div>
             <div className="space-y-4 border border-white/10 bg-black/35 p-6 backdrop-blur-sm">
@@ -62,8 +59,11 @@ export default async function ProjectDetailPage({
                 <span>{project.location}</span>
                 <span>{project.year}</span>
               </div>
-              <p className="text-base leading-7 text-white/78">
-                {project.summary}
+              <p className="text-xs uppercase tracking-[0.28em] text-(--primary-green)">
+                Project Detail
+              </p>
+              <p className="text-justify text-base leading-7 text-white/78 md:text-left">
+                {project.projectDetail}
               </p>
             </div>
           </div>
@@ -78,18 +78,10 @@ export default async function ProjectDetailPage({
                 key={`${project.slug}-${division.title}-${divisionIndex}`}
                 className="space-y-6"
               >
-                <div className="max-w-3xl space-y-3">
-                  <p className="text-xs uppercase tracking-[0.34em] text-(--primary-blue)">
-                    Division {String(divisionIndex + 1).padStart(2, "0")}
-                  </p>
-                  <h2 className="text-2xl font-semibold uppercase md:text-4xl">
+                <div className="mx-auto max-w-3xl space-y-3 text-center">
+                  <h2 className="text-2xl font-medium uppercase md:text-4xl">
                     <WordReveal text={division.title} />
                   </h2>
-                  {division.summary ? (
-                    <p className="text-sm leading-7 text-white/72 md:text-base">
-                      {division.summary}
-                    </p>
-                  ) : null}
                 </div>
 
                 <div className="grid max-w-8xl gap-5 md:grid-cols-2">
@@ -98,7 +90,7 @@ export default async function ProjectDetailPage({
                       key={`${project.slug}-${division.title}-${image.src}-${imageIndex}`}
                       delay={imageIndex * 0.06}
                     >
-                      <figure className="grid gap-2 border border-white/10 bg-white/[0.02] p-4 md:p-6">
+                      <figure className="grid gap-2 border border-white/10 bg-white/[0.02] p-1">
                         <div className="relative aspect-[16/10] overflow-hidden">
                           <Image
                             src={image.src}
@@ -122,7 +114,7 @@ export default async function ProjectDetailPage({
                 key={`${project.slug}-${image.src}-${index}`}
                 delay={index * 0.06}
               >
-                <figure className="grid gap-2 border border-white/10 bg-white/[0.02] p-4 md:p-6">
+                <figure className="grid gap-2 border border-white/10 bg-white/[0.02] ">
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image
                       src={image.src}

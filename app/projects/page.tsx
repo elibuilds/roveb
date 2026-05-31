@@ -19,14 +19,14 @@ export default function Projects() {
           <div className="absolute inset-0 bg-linear-to-b from-black/65 via-black/85 to-black" />
         </div>
 
-        <ScrollReveal className="relative mx-auto max-w-7xl">
+        <ScrollReveal className="relative mx-auto max-w-7xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-(--primary-blue)">
             Selected Works
           </p>
-          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(280px,0.7fr)] lg:items-end">
+          <div className="mt-6 grid gap-8 lg:items-end">
             <div>
-              <h1 className="max-w-5xl text-2xl font-bold uppercase leading-none md:text-3xl lg:text-5xl">
-                <WordReveal text="A refined look into architecture, interiors, and spatial storytelling." />
+              <h1 className="mx-auto max-w-5xl text-2xl font-semibold uppercase leading-none md:text-3xl lg:text-5xl">
+                <WordReveal text="A refined look into residential architecture and spatial storytelling." />
               </h1>
             </div>
     
@@ -60,11 +60,14 @@ export default function Projects() {
                     <span>{project.category}</span>
                     <span>{project.year}</span>
                   </div>
-                  <h2 className="mt-3 text-2xl font-semibold md:text-3xl">
+                  <h2 className="mt-3 text-2xl font-medium md:text-3xl">
                     {project.title}
                   </h2>
-                  <p className="mt-3 max-w-md text-sm leading-6 text-white/72">
-                    {project.intro}
+                  <p className="mt-3 text-xs uppercase tracking-[0.22em] text-(--primary-green)">
+                    Project Detail
+                  </p>
+                  <p className="mt-2 max-w-md text-justify text-sm leading-6 text-white/72 md:text-left">
+                    {project.projectDetail}
                   </p>
                 </div>
               </div>

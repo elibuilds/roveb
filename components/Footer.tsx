@@ -1,22 +1,7 @@
-import Link from "next/link";
-
-const studioLinks = [
-  { href: "/about", label: "About" },
-  { href: "/process", label: "Process" },
-  { href: "/projects", label: "Projects" },
-  { href: "/contact", label: "Contact" },
-];
-
-const partnerLinks = [
-  { href: "/partners/rovebuild", label: "Rovebuild" },
-  { href: "/partners/roveblur", label: "Roveblur" },
-  { href: "/projects", label: "Featured Work" },
-  { href: "/contact", label: "Start a Project" },
-];
-
 const socialLinks = [
   { href: "https://www.instagram.com/rovebc?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==", label: "Instagram" },
-  { href: "https://linkedin.com", label: "LinkedIn" },
+  { href: "https://www.linkedin.com/company/roveb/", label: "LinkedIn" },
+  { href: "mailto:hello@roveb.com", label: "Email" },
 ];
 
 export default function Footer() {
@@ -26,49 +11,11 @@ export default function Footer() {
     <footer className="w-full border-t border-white/10 bg-white/95 text-black pt-10">
       
 
-      <div className="px-6  md:px-16 md:py-5">
+      <div className="px-6 md:px-16 md:py-5">
         <div className="mx-auto max-w-8xl">
-          <div className="grid gap-10 md:gap-30 md:grid-cols-3  ">
-
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.18em]">
-                Studio
-              </p>
-              <div className="mt-5 grid gap-4 text-sm text-black/72">
-                {studioLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="transition hover:text-black"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.18em]">
-                Partners
-              </p>
-              <div className="mt-5 grid gap-4 text-sm text-black/72">
-                {partnerLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="transition hover:text-black"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.18em]">
-                Social
-              </p>
-              <div className="mt-5 grid gap-4 text-sm text-black/72">
+          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6 items-center">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-black/72 ">
                 {socialLinks.map((link) => (
                   <a
                     key={link.label}
@@ -80,18 +27,9 @@ export default function Footer() {
                     {link.label}
                   </a>
                 ))}
-                <a
-                  href="mailto:hello@roveb.com"
-                  className="transition hover:text-black"
-                >
-                  Email
-                </a>
-              </div>
+              </div>     
             </div>
-          </div>
-
-          <div className="mt-10 flex flex-col border-t border-black/10 pt-6 text-sm text-black/66 md:flex-row md:items-center md:justify-between">
-            <p>&copy; {year} ROVEB</p>
+             <p className=" text-center  text-sm text-black/66">&copy; {year} ROVEB</p>
           </div>
         </div>
       </div>

@@ -81,7 +81,7 @@ export default function ProcessPage() {
       <ProcessTimeline steps={processSteps} />
 
       <section className="px-6 pb-18 md:px-16 md:pb-24">
-        <ScrollReveal className="mx-auto flex max-w-7xl flex-col gap-6 border border-white/10 bg-white/[0.03] p-8 md:flex-row md:items-center md:justify-between md:p-10">
+        <ScrollReveal className="mx-auto flex max-w-7xl flex-col gap-4 border border-white/10 bg-white/[0.03] p-8 md:flex-row md:items-center md:justify-between md:p-10">
           <div className="max-w-3xl">
             <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
               Ready To Begin
@@ -97,12 +97,6 @@ export default function ProcessPage() {
               className="border border-(--primary-green) px-5 py-3 text-sm uppercase tracking-[0.28em] text-(--primary-green) transition hover:bg-(--primary-green) hover:text-black"
             >
               Contact ROVEB
-            </Link>
-            <Link
-              href="/about"
-              className="border border-(--primary-blue) px-5 py-3 text-sm uppercase tracking-[0.28em] text-(--primary-blue) transition hover:bg-(--primary-blue) hover:text-black"
-            >
-              About The Studio
             </Link>
           </div>
         </ScrollReveal>

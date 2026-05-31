@@ -15,24 +15,16 @@ const contactHighlights = [
     copy: "Share your project details once and we can respond with a clearer direction on design services, deliverables, and pricing.",
   },
   {
-    label: "Multi-disciplinary support",
-    copy: "Architecture, interiors, visualization, and project coordination can be shaped into one coherent process.",
+    label: "Multi-Disciplinary Support",
+    copy: "Design | Interior | Visualization and Coordination",
   },
 ];
 
 const requestTypes = [
-  "Initial consultation",
-  "Project quote",
-  "Architecture design",
-  "Interior design",
-  "3D visualization",
-  "Construction coordination",
-];
-
-const processSteps = [
-  "Submit your project brief with as much detail as you have today.",
-  "We review the scope and reach out to schedule a consultation.",
-  "After the call, we recommend the right service path and next steps.",
+  "Design Consultation",
+  "Custom Home Design",
+  "Interior Renovation",
+  "Construction Management",
 ];
 
 export default function Contact() {
@@ -73,7 +65,7 @@ export default function Contact() {
 
       <section className="px-6 py-14 md:px-16 md:py-20">
         <div className="mx-auto flex flex-col-reverse gap-5 md:flex-row max-w-8xl">
-          <div className="mx-auto md:max-w-xl md:space-y-37">
+          <div className="mx-auto md:max-w-xl md:space-y-20">
             <ScrollReveal className="border border-white/10 p-6 md:p-8">
               <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
                 Why Clients Reach Out
@@ -156,11 +148,11 @@ export default function Contact() {
                 defaultValue=""
                 className="border border-white/15 bg-black/55 px-4 py-4 text-white focus:border-(--primary-green) focus:outline-none md:col-span-2"
               >
-                <option value="" disabled>
+                <option value="" disabled className="bg-black text-white">
                   What do you need help with?
                 </option>
                 {requestTypes.map((type) => (
-                  <option key={type} value={type}>
+                  <option key={type} value={type} className="bg-black text-white">
                     {type}
                   </option>
                 ))}
@@ -204,7 +196,7 @@ export default function Contact() {
 
             {status === "error" ? (
               <p className="mt-4 border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-red-200">
-                We could not send the message right now. Please try again or email hello@roveb.com directly.
+                We could not send the message right now. Please try again or email support@rovebs.com directly.
               </p>
             ) : null}
           </ScrollReveal>

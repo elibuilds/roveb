@@ -21,7 +21,7 @@ const expertiseAreas = [
   },
   {
     id: "02",
-    title: "Drafting",
+    title: "Technical Drafting",
     label: "Precision",
     description:
       "Clear technical drawings translate design thinking into buildable direction, helping consultants and contractors move with confidence.",
@@ -52,15 +52,16 @@ export default function Home() {
     <div className="flex flex-col">
       <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden px-6 py-12 text-(--white) md:px-16 md:py-20">
         <Carousel />
-        <div className="absolute z-50 inset-0 bg-black/45 md:bg-black/60" />
+        <div className="absolute z-50 inset-0 bg-black/45 md:bg-black/30" />
 
         <div className="relative z-60 mx-auto flex w-full max-w-7xl flex-col gap-8 items-center">
-          <ScrollReveal className="items-center" y={36}>
-            <h1 className="mt-5 text-2xl font-bold tracking-tight md:text-7xl text-shadow-xs text-shadow-black">
+          <ScrollReveal className="items-center text-center" y={36}>
+            <h1 className="mt-5 text-4xl font-semibold tracking-tight md:text-6xl text-shadow-xs text-shadow-black">
               <WordReveal
                 text="Think Different."
                 className="text-(--primary-green)"
-              />{" "}
+              />{" "} 
+              <br className="md:hidden" />
               <WordReveal
                 text="Think Creative."
                 className="text-(--primary-blue)"
@@ -69,30 +70,16 @@ export default function Home() {
             </h1>
           </ScrollReveal>
 
-          <ScrollReveal className="flex gap-4 sm:flex-row" delay={0.15}>
-            <Link
-              href="/projects"
-              className="px-8 py-3 text-center border border-(--primary-green) font-medium transition hover:bg-(--primary-green) hover:text-black"
-            >
-              View Projects
-            </Link>
-            <Link
-              href="/contact"
-              className="px-8 py-3 text-center border border-(--primary-blue) font-medium transition hover:bg-(--primary-blue) hover:text-black"
-            >
-              Work With Us
-            </Link>
-          </ScrollReveal>
         </div>
       </section>
 
-      <section className="bg-(--primary-black)  px-6 py-20 text-(--white) md:px-16 md:py-50 mt-20">
-        <ScrollReveal className="mx-auto max-w-7xl">
-          <h2 className="max-w-6xl text-2xl font-bold leading-tight md:text-5xl">
-            <WordReveal text="DESIGNING" />{" "}
-            <span className="relative inline-block px-3 py-1">
+      <section className="bg-(--primary-black)  px-6 py-20 text-(--white) md:px-16 md:py-40 mt-20">
+        <ScrollReveal className="mx-auto max-w-7xl text-center">
+          <h2 className="mx-auto max-w-6xl text-2xl font-semibold leading-tight md:text-5xl">
+            
+            <span className="relative inline-block px-1 py-1">
               <WordReveal
-                text="ARCHITECTURE"
+                text="DESIGN"
                 delay={0.08}
                 className="relative z-10 px-1"
               />
@@ -135,7 +122,7 @@ export default function Home() {
               </motion.svg>
             </span>
           </h2>
-          <p className="mt-4 max-w-4xl text-md text-neutral-300 md:text-lg">
+          <p className="mx-auto mt-4 max-w-4xl text-justify text-md text-neutral-300 md:text-center md:text-lg">
             At ROVEB, we share a singular goal: creating buildings that transform communities and enhance the lives of the people who use them every day. Whether providing critical services or expanding the frontiers of knowledge, our work is designed to leave a legacy.
           </p>
         </ScrollReveal>
@@ -146,10 +133,10 @@ export default function Home() {
           
           <div className="relative z-20 mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-14">
           <ScrollReveal className=" text-center">
-            <h2 className="text-3xl font-bold  md:text-5xl">
+            <h2 className="text-3xl font-semibold md:text-5xl">
                 <WordReveal text="Our Core" /> <span className="text-(--primary-green)"><WordReveal text="Expertise" delay={0.12} /></span>
               </h2>
-              <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-white/80 md:text-base">
+              <p className="mx-auto mt-4 max-w-3xl text-justify text-sm leading-relaxed text-white/80 md:text-center md:text-base">
                 Our approach integrates multiple essential roles to bring your vision to life.
               </p>
             </ScrollReveal>
@@ -163,10 +150,10 @@ export default function Home() {
                 <article
                   onMouseEnter={() => setActiveExpertise(area.id)}
                   onMouseLeave={() => setActiveExpertise((current) => (current === area.id ? null : current))}
-                  className={`group relative self-start overflow-hidden rounded-[2rem] border p-6 backdrop-blur-[2px] transition-all duration-300 ${
+                  className={`group relative min-h-[14rem] self-start overflow-hidden rounded-[2rem] border p-6 backdrop-blur-[2px] transition-colors duration-300 md:min-h-[18rem] ${
                     activeExpertise === area.id
-                      ? "min-h-[26rem] border-white/30 bg-white text-black shadow-[0_24px_80px_rgba(0,0,0,0.32)]"
-                      : "min-h-[20rem] border-(--primary-green)/45 bg-white/10 text-white hover:border-white/25 hover:bg-white/15"
+                      ? "border-white/30 bg-white text-black shadow-[0_24px_80px_rgba(0,0,0,0.32)]"
+                      : "border-(--primary-green)/45 bg-white/10 text-white hover:border-white/25 hover:bg-white/15"
                   }`}
                 >
                   <button
@@ -180,17 +167,9 @@ export default function Home() {
                     <span className="sr-only">Toggle {area.title} details</span>
                   </button>
 
-                  <div
-                    className={`pointer-events-none absolute inset-0 bg-gradient-to-br transition-opacity duration-300 ${area.accent} ${
-                      activeExpertise === area.id ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
-
-                  <div className="relative z-10 flex h-full flex-col justify-between">
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="text-6xl leading-none md:text-7xl">
-                        {area.id}.
-                      </span>
+              
+                  <div className="relative z-10 flex min-h-[calc(14rem-3rem)] flex-col justify-between md:min-h-[calc(18rem-3rem)]">
+                    <div className="flex justify-center gap-4 text-center">
                       <span
                         className={`rounded-full border px-3 py-1 text-[0.65rem] uppercase tracking-[0.28em] transition-colors ${
                           activeExpertise === area.id
@@ -202,25 +181,9 @@ export default function Home() {
                       </span>
                     </div>
 
-                    <div
-                      className={`transition-all duration-300 ${
-                        activeExpertise === area.id ? "space-y-5" : "space-y-3"
-                      }`}
-                    >
-                      <div
-                        className={`overflow-hidden rounded-[1.5rem] bg-black/90 transition-all duration-300 ${
-                          activeExpertise === area.id
-                            ? "h-40 opacity-100"
-                            : "h-0 opacity-0"
-                        }`}
-                      >
-                        <div className="flex h-full items-end bg-[radial-gradient(circle_at_70%_30%,rgba(255,255,255,0.9),rgba(255,255,255,0.05)_28%,transparent_42%),linear-gradient(135deg,rgba(255,255,255,0.14),rgba(255,255,255,0)_50%),linear-gradient(180deg,#1b1b1b_0%,#050505_100%)] p-5">
-                          <div className="h-16 w-16 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm" />
-                        </div>
-                      </div>
-
+                    <div className="transition-colors duration-300">
                       <div>
-                        <h3 className="text-3xl font-semibold leading-tight md:mt-20 md:text-4xl group-hover:mt-0">
+                        <h3 className="text-center text-3xl font-semibold leading-tight md:text-4xl">
                           {area.title}
                         </h3>
                         <p
@@ -246,10 +209,7 @@ export default function Home() {
       <section className="bg-black px-6 py-18 text-white md:px-16">
         <div className="mx-auto max-w-7xl">
           <ScrollReveal>
-          <h2 className=" text-2xl text-center font-bold md:text-5xl">
-            <WordReveal text="View Our" /> <span className="text-(--primary-blue)"><WordReveal text="Projects" delay={0.12} /></span>
-          </h2>
-          <p className="text-center text-md md:text-md mt-2 text-neutral-400">
+          <p className="text-center capitalize text-2xl md:text-3xl text-white">
             Spaces designed to last, inspire, and connect
           </p>
           </ScrollReveal>
@@ -270,7 +230,7 @@ export default function Home() {
       <section className="px-6 py-30 md:px-16 md:py-40">
         <div className="mx-auto max-w-7xl">
           <ScrollReveal className="mb-6 text-center">
-            <h2 className="text-2xl text-white fotn-bold md:text-5xl">
+            <h2 className="text-2xl font-semibold text-white md:text-5xl">
               <WordReveal text="Explore Our" /> <span className="text-(--primary-blue)"><WordReveal text="Partners" delay={0.12} /></span>
             </h2>
           </ScrollReveal>
@@ -280,38 +240,31 @@ export default function Home() {
               <Link
                 key={partner.slug}
                 href={partner.href}
-                className="group overflow-hidden rounded-[2rem] border border-white/10 bg-black transition duration-300 hover:-translate-y-1 hover:border-(--primary-blue)/55"
+                className="group block h-full border border-white/10 bg-white/[0.02] transition duration-300 hover:-translate-y-1 hover:border-(--primary-blue)/45 hover:bg-white/[0.04]"
               >
-                <div className="flex h-full flex-col justify-between p-6 md:min-h-50 md:p-8">
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.34em] text-(--primary-blue)">
-                      {partner.eyebrow}
-                    </p>
-                    <div className="mt-8 rounded-[1.75rem] border border-white/8 bg-black/90 p-6 md:p-4">
-                    <div className="relative mx-auto aspect-20/8 overflow-hidden">
-                      <Image
-                        src={partner.logo}
-                        alt={`${partner.shortName} logo`}
-                        fill
-                        className="object-contain"
-                      />
+                <div className="flex h-full min-h-[28rem] flex-col p-5 md:min-h-[32rem] md:p-6">
+                  <div className="flex h-full flex-col">
+                    <div className="flex flex-1 items-center justify-center border border-white/8 bg-black/60 p-8 md:p-12">
+                      <div className="relative h-full min-h-56 w-full max-w-lg md:min-h-72">
+                        <Image
+                          src={partner.logo}
+                          alt={`${partner.shortName} logo`}
+                          fill
+                          className="object-contain"
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-5 border-t border-white/10 pt-5 mt-5">
+                      <h3 className="text-xl font-medium uppercase tracking-[0.08em] md:text-2xl">
+                        {partner.shortName}
+                      </h3>
+                      <span className="shrink-0 text-xs uppercase tracking-[0.28em] text-white/54 transition group-hover:text-(--primary-blue)">
+                        View Partner
+                      </span>
                     </div>
                   </div>
-                    <h3 className="mt-4 text-3xl font-semibold uppercase md:text-4xl">
-                      {partner.shortName}
-                    </h3>
-                    <p className="mt-2 text-sm uppercase tracking-[0.24em] text-(--primary-green)">
-                      {partner.since}
-                    </p>
-                    <p className="mt-5 max-w-md text-sm leading-7 text-white/70 md:text-base">
-                      {partner.summary}
-                    </p>
-                    <span className="mt-8 inline-flex items-center border border-white/15 px-4 py-2 text-xs uppercase tracking-[0.28em] text-white/78 transition group-hover:border-(--primary-blue) group-hover:text-white">
-                      Explore Partner
-                    </span>
-                  </div>
-
-                  
                 </div>
               </Link>
               </ScrollReveal>
@@ -332,10 +285,10 @@ export default function Home() {
         <ScrollReveal className="relative w-full z-20 items-center text-center flex flex-col gap-4 md:flex-row ">
           <div className="w-full items-center ">
 
-            <h2 className="mt-3 text-2xl font-bold uppercase md:text-5xl text-center">
+            <h2 className="mt-3 text-2xl font-semibold uppercase md:text-5xl text-center">
               <WordReveal text="Ready To Start A Project?" />
             </h2>
-            <p className=" text-sm md:text-md text-center text-gray-200 text-wrap">
+            <p className="mx-auto max-w-3xl text-justify text-sm text-gray-200 text-wrap md:text-center md:text-md">
               Every standout projects starts with a simple conversation. <br className="hidden md:flex" />
               Tell us your vision, and we will reach out personally to execute!
             </p>
