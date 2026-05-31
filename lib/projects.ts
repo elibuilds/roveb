@@ -27,129 +27,52 @@ export type Project = {
 const detailCaption = (detail: string) => detail;
 
 export const projects: Project[] = [
-  {
-    slug: "prampram-residence",
-    title: "PRAMPRAM RESIDENCE",
+   {
+    slug: "herman-residence",
+    title: "HERMAN RESIDENCE",
     category: "Residential",
     year: "2025",
-    location: "PRAMPRAM-ACCRA, GREATER ACCRA REGION",
-    projectDetail: "THREE BEDROOM ENSUITE RESIDENCE",
-    intro: "THREE BEDROOM ENSUITE RESIDENCE",
-    summary: "THREE BEDROOM ENSUITE RESIDENCE",
-    heroImage: "/projects/prampram/IRR.1A.png",
-    images: [
-      "/projects/prampram/IRR.1A.png",
-      "/projects/prampram/IRR.2.png",
-      "/projects/prampram/IRR.1.png",
-      "/projects/prampram/IRR.3.png",
-      "/projects/prampram/IRR.4.png",
-    ].map((src) => ({
-      src,
-      alt: "Prampram Residence render",
-      caption: detailCaption("THREE BEDROOM ENSUITE RESIDENCE"),
-    })),
-  },
-  {
-    slug: "ngleshie-residence",
-    title: "NGLESHIE-AMANFRO RESIDENCE AND APARTMENT",
-    category: "Residential",
-    year: "2025",
-    location: "NGLESHIE-AMANFRO, ACCRA, GREATER ACCRA REGION",
-    projectDetail:
-      "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT",
-    intro: "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT",
-    summary: "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT",
-    heroImage: "/projects/ngleshie/ED 1.jpg",
-    images: [
-      "/projects/ngleshie/ED 1A.jpg",
-      "/projects/ngleshie/ED 2.jpg",
-      "/projects/ngleshie/ED 3.jpg",
-      "/projects/ngleshie/ED 3A.jpg",
-      "/projects/ngleshie/ED 4.jpg",
-    ].map((src) => ({
-      src,
-      alt: "Ngleshie-Amanfro Residence and Apartment render",
-      caption: detailCaption(
-        "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT"
-      ),
-    })),
-  },
-  {
-    slug: "atobiase-residence",
-    title: "ATOBIASE RESIDENCE AND APARTMENT",
-    category: "Residential",
-    year: "2025",
-    location: "ATOBIASE-BOSOMTWE, ASHANTI REGION",
-    projectDetail: "THREE STOREY RESIDENCE AND APARTMENT",
-    intro: "THREE STOREY RESIDENCE AND APARTMENT",
-    summary: "THREE STOREY RESIDENCE AND APARTMENT",
-    heroImage: "/projects/atobiase/APARTMENT/BGA 1.png",
+    location: "HERMAN-ATWIMA KWANWOMA, ASHANTI REGION",
+    projectDetail: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
+    intro: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
+    summary: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
+    heroImage: "/projects/herman/TWO STOREY/01.jpeg",
     divisions: [
       {
-        title: "Apartment",
-        summary: "THREE STOREY APARTMENT",
-        images: [
-          "/projects/atobiase/APARTMENT/BGA 1A.png",
-          "/projects/atobiase/APARTMENT/BGA 2.png",
-          "/projects/atobiase/APARTMENT/BGA 3.png",
-          "/projects/atobiase/APARTMENT/BGA 3.1.png",
-        ].map((src) => ({
-          src,
-          alt: "Atobiase Apartment render",
-          caption: detailCaption("THREE STOREY APARTMENT"),
-        })),
-      },
-      {
         title: "Residence",
-        summary: "THREE STOREY RESIDENCE",
+        summary: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
         images: [
-          "/projects/atobiase/RESIDENCE/BGR 1.jpg",
-          "/projects/atobiase/RESIDENCE/BGR 2.jpg",
-          "/projects/atobiase/RESIDENCE/BGR 3.jpg",
+          "/projects/herman/TWO STOREY/01.jpeg",
+          "/projects/herman/SINGLE STOREY/View.2.jpeg",
+          "/projects/herman/SINGLE STOREY/View.3.jpeg",
+          "/projects/herman/SINGLE STOREY/View.1.png",
+          "/projects/herman/TWO STOREY/02.jpeg",
+          "/projects/herman/TWO STOREY/03.jpeg",
         ].map((src) => ({
           src,
-          alt: "Atobiase Residence render",
-          caption: detailCaption("THREE STOREY RESIDENCE"),
+          alt: "Herman Residence render",
+          caption: detailCaption(
+            "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+          ),
         })),
       },
     ],
     images: [
-      "/projects/atobiase/APARTMENT/BGA 1A.png",
-      "/projects/atobiase/APARTMENT/BGA 2.png",
-      "/projects/atobiase/APARTMENT/BGA 3.png",
-      "/projects/atobiase/APARTMENT/BGA 3.1.png",
-      "/projects/atobiase/RESIDENCE/BGR 1.jpg",
-      "/projects/atobiase/RESIDENCE/BGR 2.jpg",
-      "/projects/atobiase/RESIDENCE/BGR 3.jpg",
+      "/projects/herman/TWO STOREY/01.jpeg",
+      "/projects/herman/SINGLE STOREY/View.2.jpeg",
+      "/projects/herman/SINGLE STOREY/View.3.jpeg",
+      "/projects/herman/SINGLE STOREY/View.1.png",
+      "/projects/herman/TWO STOREY/02.jpeg",
+      "/projects/herman/TWO STOREY/03.jpeg",
     ].map((src) => ({
       src,
-      alt: "Atobiase Residence and Apartment render",
-      caption: detailCaption("THREE STOREY RESIDENCE AND APARTMENT"),
+      alt: "Herman Residence render",
+      caption: detailCaption(
+        "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+      ),
     })),
   },
-  {
-    slug: "ama-moma-residence",
-    title: "AMA MOMA RESIDENCE AND APARTMENT",
-    category: "Residential",
-    year: "2025",
-    location: "AMA MOMA-CAPE COAST, CENTRAL REGION",
-    projectDetail: "TWO STOREY RESIDENCE AND APARTMENT",
-    intro: "TWO STOREY RESIDENCE AND APARTMENT",
-    summary: "TWO STOREY RESIDENCE AND APARTMENT",
-    heroImage: "/projects/amamoma/ID 1.png",
-    images: [
-      "/projects/amamoma/ID 1.png",
-      "/projects/amamoma/ID 2A.png",
-      "/projects/amamoma/ID 2.png",
-      "/projects/amamoma/ID 3.png",
-      "/projects/amamoma/ID 3A.png",
-    ].map((src) => ({
-      src,
-      alt: "Ama Moma Residence and Apartment render",
-      caption: detailCaption("TWO STOREY RESIDENCE AND APARTMENT"),
-    })),
-  },
-  {
+   {
     slug: "capecoast-housing",
     title: "CAPE COAST HOSPITAL HOUSING UNIT",
     category: "Residential",
@@ -216,51 +139,129 @@ export const projects: Project[] = [
       ),
     })),
   },
-  {
-    slug: "herman-residence",
-    title: "HERMAN RESIDENCE",
+   {
+    slug: "ama-moma-residence",
+    title: "AMA MOMA RESIDENCE AND APARTMENT",
     category: "Residential",
     year: "2025",
-    location: "HERMAN-ATWIMA KWANWOMA, ASHANTI REGION",
-    projectDetail: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
-    intro: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
-    summary: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
-    heroImage: "/projects/herman/TWO STOREY/01.jpeg",
+    location: "AMA MOMA-CAPE COAST, CENTRAL REGION",
+    projectDetail: "TWO STOREY RESIDENCE AND APARTMENT",
+    intro: "TWO STOREY RESIDENCE AND APARTMENT",
+    summary: "TWO STOREY RESIDENCE AND APARTMENT",
+    heroImage: "/projects/amamoma/ID 1.png",
+    images: [
+      "/projects/amamoma/ID 1.png",
+      "/projects/amamoma/ID 2A.png",
+      "/projects/amamoma/ID 2.png",
+      "/projects/amamoma/ID 3.png",
+      "/projects/amamoma/ID 3A.png",
+    ].map((src) => ({
+      src,
+      alt: "Ama Moma Residence and Apartment render",
+      caption: detailCaption("TWO STOREY RESIDENCE AND APARTMENT"),
+    })),
+  },
+  {
+    slug: "atobiase-residence",
+    title: "ATOBIASE RESIDENCE AND APARTMENT",
+    category: "Residential",
+    year: "2025",
+    location: "ATOBIASE-BOSOMTWE, ASHANTI REGION",
+    projectDetail: "THREE STOREY RESIDENCE AND APARTMENT",
+    intro: "THREE STOREY RESIDENCE AND APARTMENT",
+    summary: "THREE STOREY RESIDENCE AND APARTMENT",
+    heroImage: "/projects/atobiase/APARTMENT/BGA 1.png",
     divisions: [
       {
-        title: "Residence",
-        summary: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
+        title: "Apartment",
+        summary: "THREE STOREY APARTMENT",
         images: [
-          "/projects/herman/TWO STOREY/01.jpeg",
-          "/projects/herman/SINGLE STOREY/View.2.jpeg",
-          "/projects/herman/SINGLE STOREY/View.3.jpeg",
-          "/projects/herman/SINGLE STOREY/View.1.png",
-          "/projects/herman/TWO STOREY/02.jpeg",
-          "/projects/herman/TWO STOREY/03.jpeg",
+          "/projects/atobiase/APARTMENT/BGA 1A.png",
+          "/projects/atobiase/APARTMENT/BGA 2.png",
+          "/projects/atobiase/APARTMENT/BGA 3.png",
+          "/projects/atobiase/APARTMENT/BGA 3.1.png",
         ].map((src) => ({
           src,
-          alt: "Herman Residence render",
-          caption: detailCaption(
-            "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
-          ),
+          alt: "Atobiase Apartment render",
+          caption: detailCaption("THREE STOREY APARTMENT"),
+        })),
+      },
+      {
+        title: "Residence",
+        summary: "THREE STOREY RESIDENCE",
+        images: [
+          "/projects/atobiase/RESIDENCE/BGR 1.jpg",
+          "/projects/atobiase/RESIDENCE/BGR 2.jpg",
+          "/projects/atobiase/RESIDENCE/BGR 3.jpg",
+        ].map((src) => ({
+          src,
+          alt: "Atobiase Residence render",
+          caption: detailCaption("THREE STOREY RESIDENCE"),
         })),
       },
     ],
     images: [
-      "/projects/herman/TWO STOREY/01.jpeg",
-      "/projects/herman/SINGLE STOREY/View.2.jpeg",
-      "/projects/herman/SINGLE STOREY/View.3.jpeg",
-      "/projects/herman/SINGLE STOREY/View.1.png",
-      "/projects/herman/TWO STOREY/02.jpeg",
-      "/projects/herman/TWO STOREY/03.jpeg",
+      "/projects/atobiase/APARTMENT/BGA 1A.png",
+      "/projects/atobiase/APARTMENT/BGA 2.png",
+      "/projects/atobiase/APARTMENT/BGA 3.png",
+      "/projects/atobiase/APARTMENT/BGA 3.1.png",
+      "/projects/atobiase/RESIDENCE/BGR 1.jpg",
+      "/projects/atobiase/RESIDENCE/BGR 2.jpg",
+      "/projects/atobiase/RESIDENCE/BGR 3.jpg",
     ].map((src) => ({
       src,
-      alt: "Herman Residence render",
+      alt: "Atobiase Residence and Apartment render",
+      caption: detailCaption("THREE STOREY RESIDENCE AND APARTMENT"),
+    })),
+  },
+   {
+    slug: "ngleshie-residence",
+    title: "NGLESHIE-AMANFRO RESIDENCE AND APARTMENT",
+    category: "Residential",
+    year: "2025",
+    location: "NGLESHIE-AMANFRO, ACCRA, GREATER ACCRA REGION",
+    projectDetail:
+      "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT",
+    intro: "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT",
+    summary: "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT",
+    heroImage: "/projects/ngleshie/ED 1.jpg",
+    images: [
+      "/projects/ngleshie/ED 1A.jpg",
+      "/projects/ngleshie/ED 2.jpg",
+      "/projects/ngleshie/ED 3.jpg",
+      "/projects/ngleshie/ED 3A.jpg",
+      "/projects/ngleshie/ED 4.jpg",
+    ].map((src) => ({
+      src,
+      alt: "Ngleshie-Amanfro Residence and Apartment render",
       caption: detailCaption(
-        "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+        "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT"
       ),
     })),
   },
+  {
+    slug: "prampram-residence",
+    title: "PRAMPRAM RESIDENCE",
+    category: "Residential",
+    year: "2025",
+    location: "PRAMPRAM-ACCRA, GREATER ACCRA REGION",
+    projectDetail: "THREE BEDROOM ENSUITE RESIDENCE",
+    intro: "THREE BEDROOM ENSUITE RESIDENCE",
+    summary: "THREE BEDROOM ENSUITE RESIDENCE",
+    heroImage: "/projects/prampram/IRR.1A.png",
+    images: [
+      "/projects/prampram/IRR.1A.png",
+      "/projects/prampram/IRR.2.png",
+      "/projects/prampram/IRR.1.png",
+      "/projects/prampram/IRR.3.png",
+      "/projects/prampram/IRR.4.png",
+    ].map((src) => ({
+      src,
+      alt: "Prampram Residence render",
+      caption: detailCaption("THREE BEDROOM ENSUITE RESIDENCE"),
+    })),
+  },
+ 
 ];
 
 export function getProjectBySlug(slug: string) {
