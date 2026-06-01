@@ -1,14 +1,14 @@
 const socialLinks = [
   { href: "https://www.instagram.com/rovebc?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==", label: "Instagram" },
   { href: "https://www.linkedin.com/company/roveb/", label: "LinkedIn" },
-  { href: "mailto:hello@roveb.com", label: "Email" },
+  { href: "mailto:support@rovebs.com", label: "Email" },
 ];
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-white/10 bg-white/95 text-black pt-10">
+    <footer className="w-full border-t border-white/10 bg-white/95 text-black pt-2">
       
 
       <div className="px-6 md:px-16 md:py-5">

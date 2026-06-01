@@ -36,7 +36,7 @@ export default function Contact() {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    const accessKey = "dbaf6e59-49d2-4665-954a-55b97483c2f1";
 
     if (!accessKey) {
       console.log("Missing access key")

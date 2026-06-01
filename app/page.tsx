@@ -9,6 +9,7 @@ import ProjectReel from "../components/ProjectReel";
 import ScrollReveal from "../components/ScrollReveal";
 import WordReveal from "../components/WordReveal";
 import { partners } from "../lib/partners";
+import PageLoader from "../components/PageLoader";
 
 const expertiseAreas = [
   {
@@ -48,10 +49,35 @@ const expertiseAreas = [
 export default function Home() {
   const [activeExpertise, setActiveExpertise] = useState<string | null>(null);
 
+  const preloadImages = [
+    // Hero overlay / CTA background
+    '/banner.png',
+    // Home carousel critical slide images
+    '/projects/prampram/IRR.1A.png',
+    '/projects/ngleshie/ED 1A.jpg',
+    '/projects/ngleshie/ED 3A.jpg',
+    '/projects/atobiase/APARTMENT/BGA 1A.png',
+    '/projects/atobiase/APARTMENT/BGA 3.1.png',
+    '/projects/amamoma/ID 3A.png',
+    '/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.png',
+    '/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.png',
+    '/projects/herman/SINGLE STOREY/View.2.jpeg',
+    '/projects/herman/TWO STOREY/01.jpeg',
+    '/projects/herman/TWO STOREY/04.1.png',
+    // Home project reel images (ProjectReel uses first 4 projects)
+    '/projects/amamoma/ID 1.png',
+    '/projects/atobiase/APARTMENT/BGA 1.png',
+    '/projects/ngleshie/ED 1.jpg',
+  ];
+
+
   return (
-    <div className="flex flex-col">
-      <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden px-6 py-12 text-(--white) md:px-16 md:py-20">
-        <Carousel />
+    <>
+      <PageLoader preload={ preloadImages } children={ undefined } />
+    
+      <div className="flex flex-col">
+        <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden px-6 py-12 text-(--white) md:px-16 md:py-20">
+          <Carousel />
         <div className="absolute z-50 inset-0 bg-black/45 md:bg-black/30" />
 
         <div className="relative z-60 mx-auto flex w-full max-w-7xl flex-col gap-8 items-center">
@@ -305,5 +331,6 @@ export default function Home() {
         </ScrollReveal>
       </section>
     </div>
+    </>
   );
 }

@@ -5,7 +5,11 @@ import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
   title: "Roveb | Architectural & Interior Design",
-  description: "Providing architectural and interior design services, construction management, and art/photography.",
+  description:
+    "Providing architectural and interior design services, construction management, and art/photography.",
+  icons: {
+    icon: "/rovebfavicon.png",
+  },
 };
 
 export default function RootLayout({
