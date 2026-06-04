@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -48,6 +48,80 @@ const expertiseAreas = [
 
 export default function Home() {
   const [activeExpertise, setActiveExpertise] = useState<string | null>(null);
+  const expertiseCardRefs = useRef<Record<string, HTMLElement | null>>({});
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    let cleanupScroll: (() => void) | undefined;
+
+    const syncActiveExpertise = () => {
+      let frame = 0;
+
+      const updateActiveCard = () => {
+        frame = 0;
+        const viewportMiddle = window.innerHeight / 2;
+        const activationDistance = Math.min(window.innerHeight * 0.28, 220);
+        let closestId: string | null = null;
+        let closestDistance = Number.POSITIVE_INFINITY;
+
+        for (const area of expertiseAreas) {
+          const card = expertiseCardRefs.current[area.id];
+          if (!card) continue;
+
+          const rect = card.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
+
+          const cardMiddle = rect.top + rect.height / 2;
+          const distance = Math.abs(cardMiddle - viewportMiddle);
+
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            closestId = area.id;
+          }
+        }
+
+        if (closestId && closestDistance <= activationDistance) {
+          setActiveExpertise((current) => (current === closestId ? current : closestId));
+        }
+      };
+
+      const requestUpdate = () => {
+        if (frame) return;
+        frame = window.requestAnimationFrame(updateActiveCard);
+      };
+
+      requestUpdate();
+      window.addEventListener("scroll", requestUpdate, { passive: true });
+      window.addEventListener("resize", requestUpdate);
+
+      return () => {
+        window.removeEventListener("scroll", requestUpdate);
+        window.removeEventListener("resize", requestUpdate);
+        if (frame) window.cancelAnimationFrame(frame);
+      };
+    };
+
+    const handleMediaChange = () => {
+      cleanupScroll?.();
+      cleanupScroll = undefined;
+
+      if (mediaQuery.matches) {
+        cleanupScroll = syncActiveExpertise();
+      }
+    };
+
+    handleMediaChange();
+    mediaQuery.addEventListener("change", handleMediaChange);
+
+    return () => {
+      cleanupScroll?.();
+      mediaQuery.removeEventListener("change", handleMediaChange);
+    };
+  }, []);
+
+  const supportsHover = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   const preloadImages = [
     // Home carousel critical slide images
@@ -71,8 +145,8 @@ export default function Home() {
 
   return (
     <>
-      <PageLoader preload={ preloadImages } children={ undefined } />
-    
+      <PageLoader preload={preloadImages} />
+
       <div className="flex flex-col">
         <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden px-6 py-12 text-(--white) md:px-16 md:py-20">
           <Carousel />
@@ -160,7 +234,7 @@ export default function Home() {
             <h2 className="text-3xl font-semibold md:text-5xl">
                 <WordReveal text="Our Core" /> <span className="text-(--primary-green)"><WordReveal text="Expertise" delay={0.12} /></span>
               </h2>
-              <p className="mx-auto mt-4 max-w-3xl text-justify text-sm leading-relaxed text-white/80 md:text-center md:text-base">
+              <p className="mx-auto mt-4 text-justify text-sm leading-relaxed text-white/80 md:text-center md:text-base">
                 Our approach integrates multiple essential roles to bring your vision to life.
               </p>
             </ScrollReveal>
@@ -172,8 +246,17 @@ export default function Home() {
                   delay={Number(area.id) * 0.06}
                 >
                 <article
-                  onMouseEnter={() => setActiveExpertise(area.id)}
-                  onMouseLeave={() => setActiveExpertise((current) => (current === area.id ? null : current))}
+                  ref={(node) => {
+                    expertiseCardRefs.current[area.id] = node;
+                  }}
+                  onMouseEnter={() => {
+                    if (supportsHover()) setActiveExpertise(area.id);
+                  }}
+                  onMouseLeave={() => {
+                    if (supportsHover()) {
+                      setActiveExpertise((current) => (current === area.id ? null : current));
+                    }
+                  }}
                   className={`group relative min-h-[14rem] self-start overflow-hidden rounded-[2rem] border p-6 backdrop-blur-[2px] transition-colors duration-300 md:min-h-[18rem] ${
                     activeExpertise === area.id
                       ? "border-white/30 bg-white text-black shadow-[0_24px_80px_rgba(0,0,0,0.32)]"
@@ -182,13 +265,11 @@ export default function Home() {
                 >
                   <button
                     type="button"
-                    onClick={() =>
-                      setActiveExpertise((current) => (current === area.id ? null : area.id))
-                    }
+                    onClick={() => setActiveExpertise(area.id)}
                     aria-expanded={activeExpertise === area.id}
                     className="absolute inset-0 z-20 cursor-pointer md:hidden"
                   >
-                    <span className="sr-only">Toggle {area.title} details</span>
+                    <span className="sr-only">Open {area.title} details</span>
                   </button>
 
               
@@ -205,13 +286,13 @@ export default function Home() {
                       </span>
                     </div>
 
-                    <div className="transition-colors duration-300">
-                      <div>
+                    <div className="transition-colors duration-300 ">
+                      <div className="justify-center text-center">
                         <h3 className="text-center text-3xl font-semibold leading-tight md:text-4xl">
                           {area.title}
                         </h3>
                         <p
-                          className={`mt-4 max-w-sm text-sm leading-relaxed md:text-base ${
+                          className={`mt-4  text-sm leading-relaxed md:text-base ${
                             activeExpertise === area.id
                               ? "max-h-40 opacity-100 text-black/65"
                               : "max-h-0 opacity-0 text-white/0"

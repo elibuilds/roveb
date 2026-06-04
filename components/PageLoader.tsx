@@ -6,7 +6,7 @@ type PageLoaderProps = {
   preload: string[];
   /** Max time to wait for images (ms). */
   timeoutMs?: number;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 };
 
 export default function PageLoader({
@@ -65,7 +65,7 @@ export default function PageLoader({
 
     for (const src of preloadList) {
       const img = new window.Image();
-      img.decoding = 'async' as any;
+      img.decoding = 'async';
       img.loading = 'eager';
       img.referrerPolicy = 'no-referrer';
 

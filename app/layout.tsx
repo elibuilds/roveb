@@ -8,7 +8,12 @@ export const metadata: Metadata = {
   description:
     "Providing architectural and interior design services, construction management, and art/photography.",
   icons: {
-    icon: "/rovebfavicon.png",
+    icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "288x288" },
+      { url: "/rovebfavicon.png", type: "image/png", sizes: "276x276" },
+    ],
+    shortcut: "/favicon.png",
+    apple: "/apple-touch-icon.png",
   },
 };
 
