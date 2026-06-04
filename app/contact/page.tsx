@@ -124,11 +124,11 @@ export default function Contact() {
           </div>
 
           <ScrollReveal className="border border-white/10 bg-white/[0.03] p-6 md:p-8 lg:p-10 md:min-w-4xl">
-            <div className="mb-8 flex flex-col gap-3 border-b border-white/10 pb-6 ">
+            <div className="mb-8 flex flex-col gap-3 border-b border-white/10 pb-6 text-center">
               <p className="text-xs uppercase tracking-[0.34em] text-(--primary-blue)">
                 Inquiry Form
               </p>
-              <h2 className="text-3xl uppercase md:text-4xl">
+              <h2 className="text-3xl uppercase md:text-4xl ">
                 <WordReveal text="Tell us about the project." />
               </h2>
               <p className="max-w-2xl text-sm leading-7 text-white/66">
