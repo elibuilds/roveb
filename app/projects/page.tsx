@@ -8,17 +8,7 @@ export default function Projects() {
   return (
     <div className="bg-(--primary-black) text-white">
       <section className="relative overflow-hidden border-b border-white/10 px-6 py-20 md:px-16 md:py-28">
-        <div className="absolute inset-0">
-          <Image
-            src="/collage.png"
-            alt="ROVEB projects collage"
-            fill
-            className="object-cover opacity-20"
-            priority
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-black/65 via-black/85 to-black" />
-        </div>
-
+        
         <ScrollReveal className="relative mx-auto max-w-7xl text-center">
           <p className="text-xs uppercase tracking-[0.4em] text-(--primary-blue)">
             Selected Works
