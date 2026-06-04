@@ -88,7 +88,7 @@ export default function Contact() {
 
       <section className="px-6 py-14 md:px-16 md:py-20">
         <div className="mx-auto flex flex-col-reverse gap-5 md:flex-row max-w-8xl">
-          <div className="mx-auto md:max-w-xl md:space-y-20">
+          <div className="mx-auto md:max-w-xl md:space-y-20 text-center">
             <ScrollReveal className="border border-white/10 p-6 md:p-8">
               <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
                 Why Clients Reach Out
