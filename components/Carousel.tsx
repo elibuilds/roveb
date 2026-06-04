@@ -5,17 +5,17 @@ import Image from 'next/image';
 import gsap from 'gsap';
 
 const images = [
-  '/projects/prampram/IRR.1A.png',
-  '/projects/ngleshie/ED 1A.jpg',
-  '/projects/ngleshie/ED 3A.jpg',
-  '/projects/atobiase/APARTMENT/BGA 1A.png',
-  '/projects/atobiase/APARTMENT/BGA 3.1.png',
-  '/projects/amamoma/ID 3A.png',
-  '/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.png',
-  '/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.png',
-  '/projects/herman/SINGLE STOREY/View.2.jpeg',
-  '/projects/herman/TWO STOREY/01.jpeg',
-  '/projects/herman/TWO STOREY/04.1.png',
+    '/projects/prampram/IRR.1A.jpg',
+    '/projects/ngleshie/ED 1A.jpg',
+    '/projects/ngleshie/ED 3A.jpg',
+    '/projects/atobiase/APARTMENT/BGA 1A.jpg',
+    '/projects/atobiase/APARTMENT/BGA 3.1.jpg',
+    '/projects/amamoma/ID 3A.jpg',
+    '/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.jpg',
+    '/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.jpg',
+    '/projects/herman/SINGLE STOREY/View.2.jpg',
+    '/projects/herman/TWO STOREY/01.jpg',
+    '/projects/herman/TWO STOREY/04.1.jpg',
 ];
 
 const Carousel = () => {

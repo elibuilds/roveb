@@ -50,24 +50,22 @@ export default function Home() {
   const [activeExpertise, setActiveExpertise] = useState<string | null>(null);
 
   const preloadImages = [
-    // Hero overlay / CTA background
-    '/banner.png',
     // Home carousel critical slide images
-    '/projects/prampram/IRR.1A.png',
+    '/projects/prampram/IRR.1A.jpg',
     '/projects/ngleshie/ED 1A.jpg',
     '/projects/ngleshie/ED 3A.jpg',
-    '/projects/atobiase/APARTMENT/BGA 1A.png',
-    '/projects/atobiase/APARTMENT/BGA 3.1.png',
-    '/projects/amamoma/ID 3A.png',
-    '/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.png',
-    '/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.png',
-    '/projects/herman/SINGLE STOREY/View.2.jpeg',
-    '/projects/herman/TWO STOREY/01.jpeg',
-    '/projects/herman/TWO STOREY/04.1.png',
+    '/projects/atobiase/APARTMENT/BGA 1A.jpg',
+    '/projects/atobiase/APARTMENT/BGA 3.1.jpg',
+    '/projects/amamoma/ID 3A.jpg',
+    '/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.jpg',
+    '/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.jpg',
+    '/projects/herman/SINGLE STOREY/View.2.jpg',
+    '/projects/herman/TWO STOREY/01.jpg',
+    '/projects/herman/TWO STOREY/04.1.jpg',
     // Home project reel images (ProjectReel uses first 4 projects)
-    '/projects/amamoma/ID 1.png',
-    '/projects/atobiase/APARTMENT/BGA 1.png',
-    '/projects/ngleshie/ED 1.jpg',
+    '/projects/amamoma/ID 1.jpg',
+    '/projects/atobiase/APARTMENT/BGA 1.jpg',
+    '/projects/ngleshie/ED 1A.jpg',
   ];
 
 
@@ -158,7 +156,7 @@ export default function Home() {
         <div className="relative min-h-[720px] border-white/10">
           
           <div className="relative z-20 mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-14">
-          <ScrollReveal className=" text-center">
+        <ScrollReveal className=" text-center">
             <h2 className="text-3xl font-semibold md:text-5xl">
                 <WordReveal text="Our Core" /> <span className="text-(--primary-green)"><WordReveal text="Expertise" delay={0.12} /></span>
               </h2>
