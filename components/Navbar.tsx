@@ -55,6 +55,7 @@ export default function Navbar() {
             alt="Roveb Logo"
             width={130}
             height={100}
+            loading="eager"
           />
         </Link>
 
