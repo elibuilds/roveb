@@ -36,18 +36,17 @@ export const projects: Project[] = [
     projectDetail: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
     intro: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
     summary: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
-    heroImage: "/projects/herman/TWO STOREY/01.jpeg",
+    heroImage: "/projects/herman/TWO STOREY/01.jpg",
     divisions: [
       {
-        title: "Residence",
+        title: "SINGLE STOREY RESIDENCE",
         summary: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
         images: [
-          "/projects/herman/TWO STOREY/01.jpeg",
-          "/projects/herman/SINGLE STOREY/View.2.jpeg",
+          "/projects/herman/SINGLE STOREY/View.1.jpg",
+          "/projects/herman/SINGLE STOREY/View.1.night.jpg",
+          "/projects/herman/SINGLE STOREY/View.2.jpg",
+          "/projects/herman/SINGLE STOREY/View.2.night.jpg",
           "/projects/herman/SINGLE STOREY/View.3.jpeg",
-          "/projects/herman/SINGLE STOREY/View.1.png",
-          "/projects/herman/TWO STOREY/02.jpeg",
-          "/projects/herman/TWO STOREY/03.jpeg",
         ].map((src) => ({
           src,
           alt: "Herman Residence render",
@@ -56,14 +55,32 @@ export const projects: Project[] = [
           ),
         })),
       },
+      {
+        title: "TWO STOREY RESIDENCE",
+        summary: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
+        images: [
+          "/projects/herman/TWO STOREY/01.jpg",
+          "/projects/herman/TWO STOREY/02.jpg",
+          "/projects/herman/TWO STOREY/03.jpg",
+          "/projects/herman/TWO STOREY/04.jpg",
+          "/projects/herman/TWO STOREY/04.1.jpg",
+          "/projects/herman/TWO STOREY/04night.jpg",
+        ].map((src) => ({
+          src,
+          alt: "Herman Residence render",
+          caption: detailCaption(
+            "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+          ),
+        })),
+      }
     ],
     images: [
-      "/projects/herman/TWO STOREY/01.jpeg",
-      "/projects/herman/SINGLE STOREY/View.2.jpeg",
-      "/projects/herman/SINGLE STOREY/View.3.jpeg",
-      "/projects/herman/SINGLE STOREY/View.1.png",
-      "/projects/herman/TWO STOREY/02.jpeg",
-      "/projects/herman/TWO STOREY/03.jpeg",
+      "/projects/herman/TWO STOREY/01.jpg",
+      "/projects/herman/SINGLE STOREY/View.2.jpg",
+      "/projects/herman/SINGLE STOREY/View.3.jpg",
+      "/projects/herman/SINGLE STOREY/View.1.jpg",
+      "/projects/herman/TWO STOREY/02.jpg",
+      "/projects/herman/TWO STOREY/03.jpg",
     ].map((src) => ({
       src,
       alt: "Herman Residence render",
@@ -85,14 +102,15 @@ export const projects: Project[] = [
     summary:
       "THREE STOREY [32 UNITS - 1 BEDROOM] | THREE STOREY [16 UNITS - 2 BEDROOMS] | THREE STOREY [16 UNITS - 3 BEDROOMS]",
     heroImage:
-      "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 1_effect.png",
+      "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 1_effect.jpg",
     divisions: [
       {
         title: "1 Bedroom Units",
         summary: "THREE STOREY [32 UNITS - 1 BEDROOM]",
         images: [
-          "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.png",
-          "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 11.png",
+          "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 1_effect.jpg",
+          "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.jpg",
+           "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 11.jpg"
         ].map((src) => ({
           src,
           alt: "Cape Coast Hospital Housing Unit one bedroom render",
@@ -103,8 +121,9 @@ export const projects: Project[] = [
         title: "2 Bedroom Units",
         summary: "THREE STOREY [16 UNITS - 2 BEDROOMS]",
         images: [
-          "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 3_effect.png",
-          "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.png",
+          "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 3_effect.jpg",
+          "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.jpg",
+          "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 12.jpg"
         ].map((src) => ({
           src,
           alt: "Cape Coast Hospital Housing Unit two bedroom render",
@@ -115,22 +134,34 @@ export const projects: Project[] = [
         title: "3 Bedroom Units",
         summary: "THREE STOREY [16 UNITS - 3 BEDROOMS]",
         images: [
-          "/projects/capecoast/HOUSING UNITS/03. THREE BEDROOM UNIT/Scene 5_effect.png",
-          "/projects/capecoast/SPORT FACILITY/Scene 12_1.png",
+          "/projects/capecoast/HOUSING UNITS/03. THREE BEDROOM UNIT/Scene 5_effect.jpg",
         ].map((src) => ({
           src,
           alt: "Cape Coast Hospital Housing Unit three bedroom render",
           caption: detailCaption("THREE STOREY [16 UNITS - 3 BEDROOMS]"),
         })),
       },
+      {
+        title: "Sport Facility",
+        summary: "Cape Coast Hospital Sport Facility",
+        images: [
+          "/projects/capecoast/SPORT FACILITY/Scene 12_1.jpg",
+          "/projects/capecoast/SPORT FACILITY/Scene 11_1.jpg",
+          "/projects/capecoast/SPORT FACILITY/Scene 10_1.jpg",  
+        ].map((src) => ({
+          src,
+          alt: "Cape Coast Hospital Sport Facility",
+          caption: detailCaption("Cape Coast Hospital Sport Facility"),
+        })),
+      }, 
     ],
     images: [
-      "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.png",
-      "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 11.png",
-      "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 3_effect.png",
-      "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.png",
-      "/projects/capecoast/HOUSING UNITS/03. THREE BEDROOM UNIT/Scene 5_effect.png",
-      "/projects/capecoast/SPORT FACILITY/Scene 12_1.png",
+      "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.jpg",
+      "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 11.jpg",
+      "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 3_effect.jpg",
+      "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.jpg",
+      "/projects/capecoast/HOUSING UNITS/03. THREE BEDROOM UNIT/Scene 5_effect.jpg",
+      "/projects/capecoast/SPORT FACILITY/Scene 12_1.jpg",
     ].map((src) => ({
       src,
       alt: "Cape Coast Hospital Housing Unit render",
@@ -148,13 +179,14 @@ export const projects: Project[] = [
     projectDetail: "TWO STOREY RESIDENCE AND APARTMENT",
     intro: "TWO STOREY RESIDENCE AND APARTMENT",
     summary: "TWO STOREY RESIDENCE AND APARTMENT",
-    heroImage: "/projects/amamoma/ID 1.png",
+    heroImage: "/projects/amamoma/ID 1.jpg",
     images: [
-      "/projects/amamoma/ID 1.png",
-      "/projects/amamoma/ID 2A.png",
-      "/projects/amamoma/ID 2.png",
-      "/projects/amamoma/ID 3.png",
-      "/projects/amamoma/ID 3A.png",
+      "/projects/amamoma/ID 1.jpg",
+      "/projects/amamoma/ID 2A.jpg",
+      "/projects/amamoma/ID 2.jpg",
+      "/projects/amamoma/ID 3.jpg",
+      "/projects/amamoma/ID 3A.jpg",
+      "/projects/amamoma/ID 4.jpg"
     ].map((src) => ({
       src,
       alt: "Ama Moma Residence and Apartment render",
@@ -170,16 +202,17 @@ export const projects: Project[] = [
     projectDetail: "THREE STOREY RESIDENCE AND APARTMENT",
     intro: "THREE STOREY RESIDENCE AND APARTMENT",
     summary: "THREE STOREY RESIDENCE AND APARTMENT",
-    heroImage: "/projects/atobiase/APARTMENT/BGA 1.png",
+    heroImage: "/projects/atobiase/APARTMENT/BGA 1.jpg",
     divisions: [
       {
         title: "Apartment",
         summary: "THREE STOREY APARTMENT",
         images: [
-          "/projects/atobiase/APARTMENT/BGA 1A.png",
-          "/projects/atobiase/APARTMENT/BGA 2.png",
-          "/projects/atobiase/APARTMENT/BGA 3.png",
-          "/projects/atobiase/APARTMENT/BGA 3.1.png",
+          "/projects/atobiase/APARTMENT/BGA 1.jpg",
+          "/projects/atobiase/APARTMENT/BGA 1A.jpg",
+          "/projects/atobiase/APARTMENT/BGA 2.jpg",
+          "/projects/atobiase/APARTMENT/BGA 3.jpg",
+          "/projects/atobiase/APARTMENT/BGA 3.1.jpg",
         ].map((src) => ({
           src,
           alt: "Atobiase Apartment render",
@@ -192,6 +225,7 @@ export const projects: Project[] = [
         images: [
           "/projects/atobiase/RESIDENCE/BGR 1.jpg",
           "/projects/atobiase/RESIDENCE/BGR 2.jpg",
+          "/projects/atobiase/RESIDENCE/BGR 2A.jpg",
           "/projects/atobiase/RESIDENCE/BGR 3.jpg",
         ].map((src) => ({
           src,
@@ -201,10 +235,10 @@ export const projects: Project[] = [
       },
     ],
     images: [
-      "/projects/atobiase/APARTMENT/BGA 1A.png",
-      "/projects/atobiase/APARTMENT/BGA 2.png",
-      "/projects/atobiase/APARTMENT/BGA 3.png",
-      "/projects/atobiase/APARTMENT/BGA 3.1.png",
+      "/projects/atobiase/APARTMENT/BGA 1A.jpg",
+      "/projects/atobiase/APARTMENT/BGA 2.jpg",
+      "/projects/atobiase/APARTMENT/BGA 3.jpg",
+      "/projects/atobiase/APARTMENT/BGA 3.1.jpg",
       "/projects/atobiase/RESIDENCE/BGR 1.jpg",
       "/projects/atobiase/RESIDENCE/BGR 2.jpg",
       "/projects/atobiase/RESIDENCE/BGR 3.jpg",
@@ -224,13 +258,12 @@ export const projects: Project[] = [
       "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT",
     intro: "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT",
     summary: "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT",
-    heroImage: "/projects/ngleshie/ED 1.jpg",
+    heroImage: "/projects/ngleshie/ED 1A.jpg",
     images: [
       "/projects/ngleshie/ED 1A.jpg",
-      "/projects/ngleshie/ED 2.jpg",
-      "/projects/ngleshie/ED 3.jpg",
+      "/projects/ngleshie/ED 1B.jpg",
       "/projects/ngleshie/ED 3A.jpg",
-      "/projects/ngleshie/ED 4.jpg",
+      "/projects/ngleshie/ED 3B.jpg",
     ].map((src) => ({
       src,
       alt: "Ngleshie-Amanfro Residence and Apartment render",
@@ -248,13 +281,11 @@ export const projects: Project[] = [
     projectDetail: "THREE BEDROOM ENSUITE RESIDENCE",
     intro: "THREE BEDROOM ENSUITE RESIDENCE",
     summary: "THREE BEDROOM ENSUITE RESIDENCE",
-    heroImage: "/projects/prampram/IRR.1A.png",
+    heroImage: "/projects/prampram/IRR.1A.jpg",
     images: [
-      "/projects/prampram/IRR.1A.png",
-      "/projects/prampram/IRR.2.png",
-      "/projects/prampram/IRR.1.png",
-      "/projects/prampram/IRR.3.png",
-      "/projects/prampram/IRR.4.png",
+      "/projects/prampram/IRR.1A.jpg",
+      "/projects/prampram/IRR.2.jpg",
+      "/projects/prampram/IRR.1.jpg",
     ].map((src) => ({
       src,
       alt: "Prampram Residence render",
