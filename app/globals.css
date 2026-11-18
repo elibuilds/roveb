@@ -5,6 +5,14 @@
   --primary-black: #000000;
   --primary-green: #8eff71;
   --primary-blue: #43a1ff;
+  /* The site is dark-only, so these apply regardless of the OS colour scheme. */
+  --background: #000000;
+  --foreground: #ededed;
+}
+
+@theme {
+  /* Adds a max-w-8xl / min-w-8xl size above Tailwind's built-in 7xl (80rem). */
+  --container-8xl: 90rem;
 }
 
 @theme inline {
@@ -17,15 +25,8 @@
   --font-sans: "Trebuchet MS", "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #000000;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--primary-black);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
 }

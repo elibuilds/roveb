@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 
-const images = [
+export const carouselImages = [
     '/projects/prampram/IRR.1A.jpg',
     '/projects/ngleshie/ED 1A.jpg',
     '/projects/ngleshie/ED 3A.jpg',
@@ -86,7 +86,7 @@ const Carousel = () => {
       ref={carouselRef}
       className="absolute inset-0 w-full overflow-hidden"
     >
-      {images.map((src, i) => (
+      {carouselImages.map((src, i) => (
         <div key={src} className="slide absolute inset-0 w-full h-full">
           <Image
             src={src}

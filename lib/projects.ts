@@ -77,7 +77,7 @@ export const projects: Project[] = [
     images: [
       "/projects/herman/TWO STOREY/01.jpg",
       "/projects/herman/SINGLE STOREY/View.2.jpg",
-      "/projects/herman/SINGLE STOREY/View.3.jpg",
+      "/projects/herman/SINGLE STOREY/View.3.jpeg",
       "/projects/herman/SINGLE STOREY/View.1.jpg",
       "/projects/herman/TWO STOREY/02.jpg",
       "/projects/herman/TWO STOREY/03.jpg",

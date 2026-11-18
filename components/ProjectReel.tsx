@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { projects } from "../lib/projects";
 
-const showcaseProjects = projects.slice(0, 4).map((project) => ({
+export const showcaseProjects = projects.slice(0, 4).map((project) => ({
   slug: project.slug,
   title: project.title,
   category: project.category,
@@ -15,14 +15,18 @@ const showcaseProjects = projects.slice(0, 4).map((project) => ({
 
 export default function ProjectReel() {
   const [activeProject, setActiveProject] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
+  // Auto-advance, but hold still while the visitor is hovering or focused on a card.
   useEffect(() => {
+    if (isPaused) return;
+
     const interval = window.setInterval(() => {
       setActiveProject((current) => (current + 1) % showcaseProjects.length);
     }, 4500);
 
     return () => window.clearInterval(interval);
-  }, []);
+  }, [isPaused]);
 
   const getProjectPosition = (index: number) => {
     const totalProjects = showcaseProjects.length;
@@ -72,7 +76,17 @@ export default function ProjectReel() {
   };
 
   return (
-    <div className="relative mt-12 h-[320px] overflow-hidden md:mt-12 md:h-[460px]">
+    <div
+      className="relative mt-12 h-[320px] overflow-hidden md:mt-12 md:h-[460px]"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setIsPaused(false);
+        }
+      }}
+    >
       {showcaseProjects.map((project, index) => {
         const position = getProjectPosition(index);
         const isActive = index === activeProject;
