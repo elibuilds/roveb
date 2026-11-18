@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 
@@ -22,6 +22,10 @@ const Carousel = () => {
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const currentIndex = useRef(0);
   const isAnimating = useRef(false);
+  // Slides are stacked in the viewport, so native lazy-loading would still fetch
+  // them all at once. Instead, only mount a slide's image one slide ahead of
+  // when it's shown: the current slide plus the next one.
+  const [loadedUpTo, setLoadedUpTo] = useState(1);
 
   useEffect(() => {
     if (!carouselRef.current) return;
@@ -53,6 +57,10 @@ const Carousel = () => {
 
       const current = currentIndex.current;
       const next = (currentIndex.current + 1) % slides.length;
+
+      setLoadedUpTo((current) =>
+        Math.max(current, Math.min(next + 1, slides.length - 1))
+      );
 
       gsap.set(slides[next], { zIndex: 2 });
       gsap.set(slides[current], { zIndex: 1 });
@@ -88,14 +96,16 @@ const Carousel = () => {
     >
       {carouselImages.map((src, i) => (
         <div key={src} className="slide absolute inset-0 w-full h-full">
-          <Image
-            src={src}
-            fill
-            className="object-cover"
-            alt={`Slide ${i + 1}`}
-            priority={i === 0}
-            loading="eager"
-          />
+          {i <= loadedUpTo ? (
+            <Image
+              src={src}
+              fill
+              className="object-cover"
+              alt={`Slide ${i + 1}`}
+              sizes="100vw"
+              {...(i === 0 ? { preload: true, fetchPriority: 'high' as const } : {})}
+            />
+          ) : null}
           <div className="absolute inset-0 bg-black/40" />
         </div>
       ))}

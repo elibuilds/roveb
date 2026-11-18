@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { projects } from "../lib/projects";
 
-export const showcaseProjects = projects.slice(0, 4).map((project) => ({
+const showcaseProjects = projects.slice(0, 4).map((project) => ({
   slug: project.slug,
   title: project.title,
   category: project.category,

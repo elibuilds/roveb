@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import Carousel, { carouselImages } from "../components/Carousel";
-import ProjectReel, { showcaseProjects } from "../components/ProjectReel";
+import ProjectReel from "../components/ProjectReel";
 import ScrollReveal from "../components/ScrollReveal";
 import WordReveal from "../components/WordReveal";
 import { partners } from "../lib/partners";
@@ -123,17 +123,14 @@ export default function Home() {
     typeof window !== "undefined" &&
     window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // Derived from the components themselves so the list can't drift
-  // when slides or the project order change.
-  const preloadImages = [
-    ...carouselImages,
-    ...showcaseProjects.map((project) => project.image),
-  ];
+  // Only hold the page for the first hero slide; the rest of the slides and
+  // the project reel load in the background as they're needed.
+  const preloadImages = [carouselImages[0]];
 
 
   return (
     <>
-      <PageLoader preload={preloadImages} />
+      <PageLoader preload={preloadImages} timeoutMs={3000} />
 
       <div className="flex flex-col">
         <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden px-6 py-12 text-(--white) md:px-16 md:py-20">
