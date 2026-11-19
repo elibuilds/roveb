@@ -2,6 +2,14 @@ import Link from "next/link";
 import ProcessTimeline from "../../components/ProcessTimeline";
 import ScrollReveal from "../../components/ScrollReveal";
 import WordReveal from "../../components/WordReveal";
+import { pageMetadata } from "../../lib/site";
+
+export const metadata = pageMetadata({
+  title: "Our Process",
+  description:
+    "How ROVEB works, from the first introduction meeting through pre-design, design, technical drawings, and permits to construction support.",
+  path: "/process/",
+});
 
 const processSteps = [
   {

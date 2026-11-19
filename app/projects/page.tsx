@@ -3,6 +3,14 @@ import Link from "next/link";
 import ScrollReveal from "../../components/ScrollReveal";
 import WordReveal from "../../components/WordReveal";
 import { projects } from "../../lib/projects";
+import { pageMetadata } from "../../lib/site";
+
+export const metadata = pageMetadata({
+  title: "Projects",
+  description:
+    "Selected residential architecture by ROVEB, including residences, apartments, and housing across Greater Accra, the Central Region, and the Ashanti Region.",
+  path: "/projects/",
+});
 
 export default function Projects() {
   return (

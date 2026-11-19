@@ -3,6 +3,14 @@ import ScrollReveal from "../../components/ScrollReveal";
 import WordReveal from "../../components/WordReveal";
 import Image from "next/image";
 import { CiLinkedin } from "react-icons/ci";
+import { pageMetadata } from "../../lib/site";
+
+export const metadata = pageMetadata({
+  title: "About",
+  description:
+    "Since 2017, ROVEB has pursued one goal: creating lasting impact through design. Meet the studio behind our conceptual design, technical drafting, and interior design work.",
+  path: "/about/",
+});
 
 const manifestoLines = [
   "From its inception in 2017, ROVEB has pursued one singular goal: creating lasting impact through design.",

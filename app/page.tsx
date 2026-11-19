@@ -125,7 +125,7 @@ export default function Home() {
 
   // Only hold the page for the first hero slide; the rest of the slides and
   // the project reel load in the background as they're needed.
-  const preloadImages = [carouselImages[0]];
+  const preloadImages = [carouselImages[0].src];
 
 
   return (
@@ -366,7 +366,7 @@ export default function Home() {
       <section className="relative  overflow-hidden px-6 py-16 md:px-12  ">
         <Image
           src="/banner.png"
-          alt="banner image for call to action"
+          alt=""
           fill
           className="object-cover"
         />

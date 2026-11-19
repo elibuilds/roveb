@@ -5,17 +5,17 @@ import Image from 'next/image';
 import gsap from 'gsap';
 
 export const carouselImages = [
-    '/projects/prampram/IRR.1A.jpg',
-    '/projects/ngleshie/ED 1A.jpg',
-    '/projects/ngleshie/ED 3A.jpg',
-    '/projects/atobiase/APARTMENT/BGA 1A.jpg',
-    '/projects/atobiase/APARTMENT/BGA 3.1.jpg',
-    '/projects/amamoma/ID 3A.jpg',
-    '/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.jpg',
-    '/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.jpg',
-    '/projects/herman/SINGLE STOREY/View.2.jpg',
-    '/projects/herman/TWO STOREY/01.jpg',
-    '/projects/herman/TWO STOREY/04.1.jpg',
+    { src: '/projects/prampram/IRR.1A.jpg', alt: 'Prampram Residence render' },
+    { src: '/projects/ngleshie/ED 1A.jpg', alt: 'Ngleshie-Amanfro Residence and Apartment render' },
+    { src: '/projects/ngleshie/ED 3A.jpg', alt: 'Ngleshie-Amanfro Residence and Apartment render' },
+    { src: '/projects/atobiase/APARTMENT/BGA 1A.jpg', alt: 'Atobiase Apartment render' },
+    { src: '/projects/atobiase/APARTMENT/BGA 3.1.jpg', alt: 'Atobiase Apartment render' },
+    { src: '/projects/amamoma/ID 3A.jpg', alt: 'Ama Moma Residence and Apartment render' },
+    { src: '/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.jpg', alt: 'Cape Coast Hospital Housing one bedroom unit render' },
+    { src: '/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.jpg', alt: 'Cape Coast Hospital Housing two bedroom unit render' },
+    { src: '/projects/herman/SINGLE STOREY/View.2.jpg', alt: 'Herman Residence single storey render' },
+    { src: '/projects/herman/TWO STOREY/01.jpg', alt: 'Herman Residence two storey render' },
+    { src: '/projects/herman/TWO STOREY/04.1.jpg', alt: 'Herman Residence two storey render' },
 ];
 
 const Carousel = () => {
@@ -94,14 +94,14 @@ const Carousel = () => {
       ref={carouselRef}
       className="absolute inset-0 w-full overflow-hidden"
     >
-      {carouselImages.map((src, i) => (
+      {carouselImages.map(({ src, alt }, i) => (
         <div key={src} className="slide absolute inset-0 w-full h-full">
           {i <= loadedUpTo ? (
             <Image
               src={src}
               fill
               className="object-cover"
-              alt={`Slide ${i + 1}`}
+              alt={alt}
               sizes="100vw"
               {...(i === 0 ? { preload: true, fetchPriority: 'high' as const } : {})}
             />
