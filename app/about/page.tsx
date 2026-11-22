@@ -3,6 +3,14 @@ import ScrollReveal from "../../components/ScrollReveal";
 import WordReveal from "../../components/WordReveal";
 import Image from "next/image";
 import { CiLinkedin } from "react-icons/ci";
+import { pageMetadata } from "../../lib/site";
+
+export const metadata = pageMetadata({
+  title: "About",
+  description:
+    "Since 2017, ROVEB has pursued one goal: creating lasting impact through design. Meet the studio behind our conceptual design, technical drafting, and interior design work.",
+  path: "/about/",
+});
 
 const manifestoLines = [
   "From its inception in 2017, ROVEB has pursued one singular goal: creating lasting impact through design.",
@@ -204,17 +212,16 @@ export default function About() {
           <div className="relative">
             {teamMembers.map((member, index) => (
               <ScrollReveal key={`${member.name}-${index}`} delay={index * 0.08}>
-                <article className="h-110 md:h-110 flex flex-col gap-5 border border-white/10 bg-white/[0.03] p-5 md:p-6 ">
-                  <div className="h-110 md:h-150 items-center justify-center border border-dashed border-white/20 bg-black/20 px-6 text-center">
-                    <Image
-                      src={member.image}
-                      alt={`${member.name} profile`}
-                      fill
-                      className=""
-                    />
-                  </div>   
+                <article className="relative aspect-[4/5] w-[min(100%,22rem)] overflow-hidden border border-white/10 bg-white/[0.03] md:w-[30rem]">
+                  <Image
+                    src={member.image}
+                    alt={`${member.name} profile`}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 22rem, 30rem"
+                  />
 
-                  <div className="z-50 flex flex-col gap-4 md:flex-row md:items-end md:justify-between bg-linear-to-t from-black/90 via-black/50 to-transparent">
+                  <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-4 bg-linear-to-t from-black/90 via-black/50 to-transparent p-5 pt-16 md:flex-row md:items-end md:justify-between md:p-6 md:pt-20">
                     <div>
                       
                       <h3 className="mt-2 text-2xl font-semibold uppercase md:text-3xl">
@@ -229,7 +236,8 @@ export default function About() {
                       href={member.linkedin}
                       target="_blank"
                       rel="noreferrer"
-                      className="absolute right-2 top-2 text-4xl hover:text-(--primary-blue) "
+                      aria-label={`${member.name} on LinkedIn`}
+                      className="absolute right-3 top-3 z-10 text-4xl hover:text-(--primary-blue)"
                     >
                       <CiLinkedin />
                     </Link>

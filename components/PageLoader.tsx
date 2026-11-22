@@ -1,39 +1,27 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 
 type PageLoaderProps = {
   preload: string[];
-  /** Max time to wait for images (ms). */
+  /** Max time to wait for images (ms). The page is revealed after this even if images are still loading. */
   timeoutMs?: number;
   children?: React.ReactNode;
 };
 
 export default function PageLoader({
   preload,
-  timeoutMs = 8000,
+  timeoutMs = 3000,
   children,
 }: PageLoaderProps) {
   const [ready, setReady] = useState(false);
-  const preloadList = useMemo(() => {
-    // Deduplicate while preserving order
-    const seen = new Set<string>();
-    const out: string[] = [];
-    for (const src of preload) {
-      if (!src || seen.has(src)) continue;
-      seen.add(src);
-      out.push(src);
-    }
-    return out;
-  }, [preload]);
+  const preloadList = useMemo(() => [...new Set(preload.filter(Boolean))], [preload]);
 
   useEffect(() => {
     let cancelled = false;
-    const start = Date.now();
-
     const markReady = () => {
-      if (cancelled) return;
-      setReady(true);
+      if (!cancelled) setReady(true);
     };
 
     if (preloadList.length === 0) {
@@ -44,63 +32,58 @@ export default function PageLoader({
     }
 
     let remaining = preloadList.length;
-
     const onSettled = () => {
       remaining -= 1;
-      if (remaining <= 0) {
-        markReady();
-      }
+      if (remaining <= 0) markReady();
     };
 
-    const timers: number[] = [];
-
-    // Hard timeout fallback for static hosting / slow networks.
-    timers.push(
-      window.setTimeout(() => {
-        if (Date.now() - start >= timeoutMs) {
-          markReady();
-        }
-      }, timeoutMs)
-    );
+    // Hard cap so slow networks never wait longer than timeoutMs.
+    const timer = window.setTimeout(markReady, timeoutMs);
 
     for (const src of preloadList) {
       const img = new window.Image();
       img.decoding = 'async';
-      img.loading = 'eager';
-      img.referrerPolicy = 'no-referrer';
-
-      img.onload = () => onSettled();
-      img.onerror = () => onSettled();
-
-      // Trigger download
+      img.onload = onSettled;
+      img.onerror = onSettled;
       img.src = src;
     }
 
     return () => {
       cancelled = true;
-      for (const t of timers) window.clearTimeout(t);
+      window.clearTimeout(timer);
     };
   }, [preloadList, timeoutMs]);
 
   if (!ready) {
     return (
       <div
+        data-page-loader
         className="fixed inset-0 z-[1000] flex items-center justify-center bg-black text-white"
+        role="status"
         aria-busy="true"
         aria-live="polite"
       >
+        {/* The loader is in the server-rendered HTML; without JavaScript it
+            would never be dismissed, so hide it in that case. */}
+        <noscript>
+          <style>{'[data-page-loader]{display:none!important}'}</style>
+        </noscript>
+        <span className="sr-only">Loading</span>
         <div className="px-6 text-center">
           <div className="relative mx-auto h-16 w-16">
             <div
-              aria-label="Loading"
+              aria-hidden="true"
               className="absolute left-1/2 top-1/2 h-15 w-15 -translate-x-1/2 -translate-y-1/2 animate-spin rounded-full border-4 border-white/20 border-t-(--primary-green)"
             />
-            <div className="absolute left-1/2 top-1/2 z-10 h-20 w-15 -translate-x-1/2 -translate-y-1/2 rounded-full overflow-hidden">
-              <img
+            <div className="absolute left-1/2 top-1/2 z-10 h-20 w-15 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full">
+              <Image
                 src="/rovebfavicon.png"
                 alt=""
-                className="h-full w-full object-cover"
+                fill
+                sizes="60px"
+                className="object-cover"
                 draggable={false}
+                preload
               />
             </div>
           </div>
@@ -111,4 +94,3 @@ export default function PageLoader({
 
   return <>{children}</>;
 }
-

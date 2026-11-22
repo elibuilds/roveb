@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import Carousel from "../components/Carousel";
+import Carousel, { carouselImages } from "../components/Carousel";
 import ProjectReel from "../components/ProjectReel";
 import ScrollReveal from "../components/ScrollReveal";
 import WordReveal from "../components/WordReveal";
@@ -123,29 +123,14 @@ export default function Home() {
     typeof window !== "undefined" &&
     window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  const preloadImages = [
-    // Home carousel critical slide images
-    '/projects/prampram/IRR.1A.jpg',
-    '/projects/ngleshie/ED 1A.jpg',
-    '/projects/ngleshie/ED 3A.jpg',
-    '/projects/atobiase/APARTMENT/BGA 1A.jpg',
-    '/projects/atobiase/APARTMENT/BGA 3.1.jpg',
-    '/projects/amamoma/ID 3A.jpg',
-    '/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.jpg',
-    '/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.jpg',
-    '/projects/herman/SINGLE STOREY/View.2.jpg',
-    '/projects/herman/TWO STOREY/01.jpg',
-    '/projects/herman/TWO STOREY/04.1.jpg',
-    // Home project reel images (ProjectReel uses first 4 projects)
-    '/projects/amamoma/ID 1.jpg',
-    '/projects/atobiase/APARTMENT/BGA 1.jpg',
-    '/projects/ngleshie/ED 1A.jpg',
-  ];
+  // Only hold the page for the first hero slide; the rest of the slides and
+  // the project reel load in the background as they're needed.
+  const preloadImages = [carouselImages[0].src];
 
 
   return (
     <>
-      <PageLoader preload={preloadImages} />
+      <PageLoader preload={preloadImages} timeoutMs={3000} />
 
       <div className="flex flex-col">
         <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden px-6 py-12 text-(--white) md:px-16 md:py-20">
@@ -381,7 +366,7 @@ export default function Home() {
       <section className="relative  overflow-hidden px-6 py-16 md:px-12  ">
         <Image
           src="/banner.png"
-          alt="banner image for call to action"
+          alt=""
           fill
           className="object-cover"
         />

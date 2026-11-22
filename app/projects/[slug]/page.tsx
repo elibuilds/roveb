@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ScrollReveal from "../../../components/ScrollReveal";
 import WordReveal from "../../../components/WordReveal";
 import { getProjectBySlug, projects } from "../../../lib/projects";
+import { pageMetadata, toTitleCase } from "../../../lib/site";
 
 type ProjectDetailPageProps = {
   params: Promise<{
@@ -15,6 +16,21 @@ export async function generateStaticParams() {
   return projects.map((project) => ({
     slug: project.slug,
   }));
+}
+
+export async function generateMetadata({ params }: ProjectDetailPageProps) {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+  if (!project) return {};
+
+  const title = toTitleCase(project.title);
+
+  return pageMetadata({
+    title,
+    description: `${toTitleCase(project.projectDetail).replaceAll(" | ", "; ")} in ${toTitleCase(project.location)}. A ${project.category.toLowerCase()} project by ROVEB.`,
+    path: `/projects/${project.slug}/`,
+    image: { url: project.heroImage, alt: `${title} render` },
+  });
 }
 
 export default async function ProjectDetailPage({

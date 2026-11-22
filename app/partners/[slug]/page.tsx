@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import ScrollReveal from "../../../components/ScrollReveal";
 import WordReveal from "../../../components/WordReveal";
 import { getPartner, partners } from "../../../lib/partners";
+import { pageMetadata } from "../../../lib/site";
 
 type PartnerPageProps = {
   params: Promise<{
@@ -12,6 +13,19 @@ type PartnerPageProps = {
 
 export function generateStaticParams() {
   return partners.map((partner) => ({ slug: partner.slug }));
+}
+
+export async function generateMetadata({ params }: PartnerPageProps) {
+  const { slug } = await params;
+  const partner = getPartner(slug);
+  if (!partner) return {};
+
+  return pageMetadata({
+    title: `${partner.name}: ${partner.eyebrow}`,
+    description: partner.summary,
+    path: `/partners/${partner.slug}/`,
+    image: { url: partner.heroImage, alt: `${partner.name}: ${partner.headline}` },
+  });
 }
 
 export default async function PartnerPage({ params }: PartnerPageProps) {

@@ -106,7 +106,7 @@ export const partners: Partner[] = [
     href: "/partners/roveblur",
     logo: "/roveblur.jpeg",
     heroImage:
-      "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 3_effect.png",
+      "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 3_effect.jpg",
     eyebrow: "Visual Studio Partner",
     headline: "High-Fidelity Visualization for Visionaries.",
     heroLead:
