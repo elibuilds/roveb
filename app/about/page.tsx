@@ -42,7 +42,7 @@ const studioPillars = [
 const teamMembers = [
   {
     name: "Kingdom Gbevor",
-    role: "Architectual Technologist / Visual Artist",
+    role: "Design Technologist / Visual Artist",
     image: "/profile.png",
     linkedin: "https://linkedin.com",
   },
