@@ -8,7 +8,7 @@ import { pageMetadata } from "../../lib/site";
 export const metadata = pageMetadata({
   title: "Projects",
   description:
-    "Selected residential architecture by ROVEB, including residences, apartments, and housing across Greater Accra, the Central Region, and the Ashanti Region.",
+    "Selected residential projects by ROVEB, including residences, apartments, and housing across Greater Accra, the Central Region, and the Ashanti Region.",
   path: "/projects/",
 });
 
@@ -24,7 +24,7 @@ export default function Projects() {
           <div className="mt-6 grid gap-8 lg:items-end">
             <div>
               <h1 className="mx-auto max-w-5xl text-2xl font-semibold uppercase leading-none md:text-3xl lg:text-5xl">
-                <WordReveal text="A refined look into residential architecture and spatial storytelling." />
+                <WordReveal text="A refined look into residential design and spatial storytelling." />
               </h1>
             </div>
     

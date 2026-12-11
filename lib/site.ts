@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const siteUrl = "https://rovebs.com";
 export const siteName = "ROVEB";
 export const siteDescription =
-  "Providing architectural and interior design services, construction management, and art/photography.";
+  "Providing building and interior design services, construction management, and art/photography.";
 
 /** Used for link previews on pages that don't have their own image. */
 export const defaultShareImage = {

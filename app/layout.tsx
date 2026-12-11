@@ -4,7 +4,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { defaultShareImage, siteDescription, siteName, siteUrl } from "../lib/site";
 
-const defaultTitle = "ROVEB | Architectural & Interior Design";
+const defaultTitle = "ROVEB | Building & Interior Design";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
