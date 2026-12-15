@@ -144,24 +144,24 @@ export const partners: Partner[] = [
       {
         title: "Animation",
         description:
-          "Hyper-realistic Architectural 3D Visualizations that bring unbuilt blueprints to life.",
+          "Hyper-realistic 3D Visualizations that bring unbuilt blueprints to life.",
       },
       {
         title: "Photography",
         description:
-          "High-end capture across Architectural, Documentary, Event, Lifestyle, Portraiture, and Product fields.",
+          "High-end capture across Property, Documentary, Event, Lifestyle, Portraiture, and Product fields.",
       },
       {
         title: "Videography",
         description:
-          "Cinematic production optimized for Architectural showcases, Documentary storytelling, and Product launches.",
+          "Cinematic production optimized for Property showcases, Documentary storytelling, and Product launches.",
       },
     ],
     servicesTitle: "Visual Services",
     services: [
-      "Animation including architectural 3D visualization",
-      "Photography across architectural, documentary, events, lifestyle, portraiture, and product work",
-      "Videography for architectural, documentary, and product storytelling",
+      "Animation including 3D design visualization",
+      "Photography across property, documentary, events, lifestyle, portraiture, and product work",
+      "Videography for property, documentary, and product storytelling",
     ],
     highlights: [
       { label: "Focus", value: "Creative visualization" },

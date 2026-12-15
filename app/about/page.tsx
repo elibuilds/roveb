@@ -42,7 +42,7 @@ const studioPillars = [
 const teamMembers = [
   {
     name: "Kingdom Gbevor",
-    role: "Architectual Technologist / Visual Artist",
+    role: "Design Technologist / Visual Artist",
     image: "/profile.png",
     linkedin: "https://linkedin.com",
   },
@@ -59,7 +59,7 @@ export default function About() {
               About ROVEB
             </p>
             <h1 className="mt-6 text-3xl font-semibold text-center uppercase md:text-4xl lg:text-5xl">
-              <WordReveal text="Shaping the Future Through Design, Impactful Architecture, and Timeless Spaces." />
+              <WordReveal text="Shaping the Future Through Impactful Design and Timeless Spaces." />
             </h1>
             <p className="mt-6  text-sm leading-7 text-white/72 md:text-base text-center">
                We are a team of designers and technologists who constantly
