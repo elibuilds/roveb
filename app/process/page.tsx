@@ -1,7 +1,4 @@
-import Link from "next/link";
 import ProcessTimeline from "../../components/ProcessTimeline";
-import ScrollReveal from "../../components/ScrollReveal";
-import WordReveal from "../../components/WordReveal";
 import { pageMetadata } from "../../lib/site";
 
 export const metadata = pageMetadata({
@@ -88,27 +85,6 @@ export default function ProcessPage() {
 
       <ProcessTimeline steps={processSteps} />
 
-      <section className="px-6 pb-18 md:px-16 md:pb-24">
-        <ScrollReveal className="mx-auto flex max-w-7xl flex-col gap-4 border border-white/10 bg-white/[0.03] p-8 md:flex-row md:items-center md:justify-between md:p-10">
-          <div className="max-w-3xl">
-            <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
-              Ready To Begin
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold uppercase md:text-4xl">
-              <WordReveal text="Share your project and we will guide you into the right next step." />
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap gap-4">
-            <Link
-              href="/contact"
-              className="border border-(--primary-green) px-5 py-3 text-sm uppercase tracking-[0.28em] text-(--primary-green) transition hover:bg-(--primary-green) hover:text-black"
-            >
-              Contact ROVEB
-            </Link>
-          </div>
-        </ScrollReveal>
-      </section>
     </div>
   );
 }

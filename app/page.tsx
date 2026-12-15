@@ -133,7 +133,7 @@ export default function Home() {
       <PageLoader preload={preloadImages} timeoutMs={3000} />
 
       <div className="flex flex-col">
-        <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden px-6 py-12 text-(--white) md:px-16 md:py-20">
+        <section className="relative isolate flex min-h-[calc(100svh-4.75rem)] items-end overflow-hidden px-6 py-12 text-(--white) md:px-16 md:py-20">
           <Carousel />
         <div className="absolute z-50 inset-0 bg-black/45 md:bg-black/30" />
 
@@ -363,37 +363,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative  overflow-hidden px-6 py-16 md:px-12  ">
-        <Image
-          src="/banner.png"
-          alt=""
-          fill
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-black/25" />
-
-        <ScrollReveal className="relative w-full z-20 items-center text-center flex flex-col gap-4 md:flex-row ">
-          <div className="w-full items-center ">
-
-            <h2 className="mt-3 text-2xl font-semibold uppercase md:text-5xl text-center">
-              <WordReveal text="Ready To Start A Project?" />
-            </h2>
-            <p className="mx-auto max-w-3xl text-justify text-sm text-gray-200 text-wrap md:text-center md:text-md">
-              Every standout projects starts with a simple conversation. <br className="hidden md:flex" />
-              Tell us your vision, and we will reach out personally to execute!
-            </p>
-
-            <Link
-            href="/contact"
-            className="inline-flex w-fit items-center justify-center border border-(--primary-green) px-6 py-4 text-sm uppercase tracking-[0.28em] text-(--primary-green) transition hover:bg-(--primary-green) hover:text-black mt-5"
-          >
-            Contact Us
-          </Link>
-          </div>
-
-          
-        </ScrollReveal>
-      </section>
     </div>
     </>
   );
