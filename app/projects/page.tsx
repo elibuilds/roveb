@@ -24,7 +24,7 @@ export default function Projects() {
           <div className="mt-6 grid gap-8 lg:items-end">
             <div>
               <h1 className="mx-auto max-w-5xl text-2xl font-semibold uppercase leading-none md:text-3xl lg:text-5xl">
-                <WordReveal text="A refined look into residential design and spatial storytelling." />
+                <WordReveal text="A refined look into design and spatial storytelling." />
               </h1>
             </div>
     
