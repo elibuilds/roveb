@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import ScrollReveal from "../ScrollReveal";
-import Button from "../ui/Button";
 
 export default function Intro() {
   const reduceMotion = useReducedMotion();
@@ -71,11 +70,6 @@ export default function Intro() {
               knowledge, our work is designed to leave a legacy. Our design, technical
               systems, planning and documentation work together as one unified team.
             </p>
-            <div className="mt-10">
-              <Button href="/about" variant="outline" arrow>
-                Discover the studio
-              </Button>
-            </div>
           </ScrollReveal>
         </div>
       </div>
