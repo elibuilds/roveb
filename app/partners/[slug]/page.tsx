@@ -49,7 +49,7 @@ export default async function PartnerPage({ params }: PartnerPageProps) {
 
   return (
     <>
-      <section className="partner-grid relative isolate bg-ink -mt-[4.75rem] overflow-hidden px-6 pb-20 pt-36 md:px-16 md:pb-28 md:pt-44">
+      <section className="relative isolate bg-ink -mt-[4.75rem] overflow-hidden px-6 pb-20 pt-36 md:px-16 md:pb-28 md:pt-44">
         <div className="mx-auto grid max-w-8xl gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-center">
           <div>
             <p className="font-mono text-base tracking-[0.12em]">
@@ -66,7 +66,7 @@ export default async function PartnerPage({ params }: PartnerPageProps) {
             </div>
           </div>
 
-          {/* The logo files have a black background; "lighten" lets the grid show through it. */}
+          {/* The logo files have a black background; "lighten" merges it into the page colour. */}
           <div className="relative order-first aspect-square w-40 overflow-hidden mix-blend-lighten lg:order-none lg:w-full">
             <Image
               src={partner.logo}

@@ -137,19 +137,19 @@ export default function About() {
       </section>
 
       <section aria-labelledby="team-title" className="px-6 py-20 md:px-16 md:py-32">
-        <div className="mx-auto max-w-8xl">
-          <h2 id="team-title" className="text-display font-medium">
+        <div className="mx-auto grid max-w-8xl gap-12 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-20">
+          <h2 id="team-title" className="text-display font-medium md:sticky md:top-28 md:self-start">
             The <span className="accent text-green">team.</span>
           </h2>
-          <ul className="mt-12 space-y-16 md:mt-16">
+          <ul className="grid gap-x-8 gap-y-16 sm:grid-cols-2">
             {teamMembers.map((member) => (
-              <li key={member.name} className="grid gap-8 md:grid-cols-2 md:items-end md:gap-20">
-                <div className="relative aspect-4/5 w-full max-w-lg overflow-hidden bg-surface">
+              <li key={member.name}>
+                <div className="relative aspect-4/5 w-full overflow-hidden bg-surface">
                   <Image src={member.image} alt={member.name} fill className="object-cover" />
                 </div>
-                <div>
-                  <h3 className="text-display-sm font-medium">{member.name}</h3>
-                  <p className="mt-3 text-lg text-white/65">{member.role}</p>
+                <div className="mt-6 border-t border-white/10 pt-5">
+                  <h3 className="text-2xl font-medium tracking-tight md:text-3xl">{member.name}</h3>
+                  <p className="mt-2 text-base text-white/65">{member.role}</p>
                   {member.linkedin ? (
                     <div className="mt-8">
                       <Button href={member.linkedin} variant="outline" arrow>
