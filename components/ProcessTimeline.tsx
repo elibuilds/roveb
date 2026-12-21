@@ -1,181 +1,107 @@
 'use client'
 
-import { useEffect, useState } from "react";
-import ScrollReveal from "./ScrollReveal";
-import WordReveal from "./WordReveal";
+import { useEffect, useRef, useState } from "react";
 
-type ProcessStep = {
+export type ProcessStep = {
   id: string;
-  step: string;
   title: string;
   summary: string;
   bullets: string[];
 };
 
-type ProcessTimelineProps = {
-  steps: ProcessStep[];
-};
-
-export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
-  const [activeId, setActiveId] = useState(steps[0]?.id ?? "");
+/**
+ * The process steps, with the current one tracked as you scroll: a sticky list
+ * beside the steps on large screens, a progress bar along the bottom on small ones.
+ */
+export default function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const listRef = useRef<HTMLOListElement | null>(null);
 
   useEffect(() => {
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-process-step]")
-    );
+    const items = Array.from(listRef.current?.children ?? []);
 
+    // A step is current while it crosses a thin band just above mid-screen.
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visible?.target instanceof HTMLElement) {
-          setActiveId(visible.target.dataset.processStep ?? "");
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveIndex(items.indexOf(entry.target));
         }
       },
-      {
-        rootMargin: "-18% 0px -45% 0px",
-        threshold: [0.2, 0.45, 0.65],
-      }
+      { rootMargin: "-40% 0px -59% 0px" }
     );
 
-    sections.forEach((section) => observer.observe(section));
-
+    items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section className="px-6 py-16 md:px-16 md:py-24">
-      <div className="mx-auto max-w-7xl">
-        <div className="max-w-3xl">
-          <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
-            Procedure Of Work
-          </p>
-          <h2 className="mt-4 text-3xl font-semibold uppercase md:text-5xl">
-            <WordReveal text="A clear path from first conversation to completed construction." />
-          </h2>
-          <p className="mt-5 text-sm leading-7 text-white/68 md:text-base">
-            Browse the stages from the side, then read the full detail of each
-            step as the process unfolds.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(260px,0.78fr)_minmax(0,1.22fr)] lg:gap-14">
-          <aside className="hidden md:flex lg:sticky lg:top-28 lg:self-start">
-            <div className="flex flex-col gap-2 border-l border-white/10 pl-4 md:pl-6">
-              {steps.map((step) => {
-                const isActive = step.id === activeId;
-
-                return (
-                  <button
-                    key={step.id}
-                    type="button"
-                    onClick={() =>
-                      document
-                        .querySelector<HTMLElement>(`[data-process-step="${step.id}"]`)
-                        ?.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" })
-                    }
-                    className={`text-left uppercase leading-none transition duration-300 ${
-                      isActive
-                        ? "text-white"
-                        : "text-white/22 hover:text-white/52"
-                    }`}
-                  >
-                    <span
-                      className={`block text-[0.68rem] tracking-[0.34em] transition ${
-                        isActive ? "text-(--primary-green)" : "text-white/28"
-                      }`}
-                    >
-                      {step.step}
-                    </span>
-                    <span className="mt-2 block text-3xl font-semibold md:text-4xl xl:text-5xl">
-                      {step.title}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </aside>
-
-          <div className="space-y-6">
-            {steps.map((step) => {
-              const isActive = step.id === activeId;
-
+    <section aria-label="Process steps" className="relative px-6 md:px-16">
+      <div className="mx-auto grid max-w-8xl border-t border-white/10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
+        <nav aria-label="Process steps" className="hidden py-16 lg:block">
+          <ol className="sticky top-32 space-y-1">
+            {steps.map((step, index) => {
+              const active = index === activeIndex;
               return (
-                <ScrollReveal
-                  key={step.id}
-                  delay={0.04}
-                >
-                  <article
-                    data-process-step={step.id}
-                    className={`rounded-[2rem] border p-7 transition duration-300 md:p-10 ${
-                      isActive
-                        ? "border-white/20 bg-white text-black shadow-[0_28px_80px_rgba(0,0,0,0.28)]"
-                        : "border-white/10 bg-white/[0.03] text-white"
+                <li key={step.id}>
+                  <a
+                    href={`#${step.id}`}
+                    aria-current={active ? "step" : undefined}
+                    className={`flex items-baseline gap-5 py-2 text-xl tracking-tight transition-colors duration-300 ${
+                      active ? "text-green" : "text-white/55 hover:text-white"
                     }`}
                   >
-                    <div className="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(220px,0.85fr)] lg:items-start">
-                      <div>
-                        <p
-                          className={`text-xs uppercase tracking-[0.34em] ${
-                            isActive ? "text-black/45" : "text-(--primary-green)"
-                          }`}
-                        >
-                          Stage {step.step}
-                        </p>
-                        <h3 className="mt-4 text-3xl font-semibold uppercase md:text-5xl">
-                          <WordReveal text={step.title} />
-                        </h3>
-                        <p
-                          className={`mt-5 text-sm leading-7 md:text-base ${
-                            isActive ? "text-black/68" : "text-white/72"
-                          }`}
-                        >
-                          {step.summary}
-                        </p>
-                      </div>
-
-                      <div
-                        className={`rounded-[1.75rem] border p-6 ${
-                          isActive
-                            ? "border-black/10 bg-black/[0.04]"
-                            : "border-white/10 bg-black/30"
-                        }`}
-                      >
-                        <p
-                          className={`text-xs uppercase tracking-[0.32em] ${
-                            isActive ? "text-black/40" : "text-white/42"
-                          }`}
-                        >
-                          What Happens Here
-                        </p>
-                        <div className="mt-5 space-y-4">
-                          {step.bullets.map((bullet, index) => (
-                            <div
-                              key={`${step.id}-${index}`}
-                              className={`border-t pt-4 ${
-                                isActive ? "border-black/10" : "border-white/10"
-                              }`}
-                            >
-                              <p
-                                className={`text-sm leading-7 ${
-                                  isActive ? "text-black/68" : "text-white/68"
-                                }`}
-                              >
-                                {bullet}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                </ScrollReveal>
+                    <span className="w-6 font-mono text-xs tabular-nums">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    {step.title}
+                  </a>
+                </li>
               );
             })}
-          </div>
-        </div>
+          </ol>
+        </nav>
+
+        <ol ref={listRef}>
+          {steps.map((step, index) => (
+            <li
+              key={step.id}
+              id={step.id}
+              className="scroll-mt-16 border-b border-white/10 py-14 last:border-b-0 md:py-20"
+            >
+              <p className="font-mono text-sm tabular-nums text-green" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h2 className="mt-4 text-display font-medium">{step.title}</h2>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80 md:text-xl md:leading-relaxed">
+                {step.summary}
+              </p>
+              <ul className="mt-8 max-w-2xl space-y-4">
+                {step.bullets.map((bullet) => (
+                  <li key={bullet} className="flex gap-4 text-base leading-relaxed text-white/65">
+                    <span aria-hidden="true" className="mt-3 h-px w-5 shrink-0 bg-green" />
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="sticky bottom-0 -mx-6 border-t border-white/10 bg-ink/90 px-6 py-4 backdrop-blur-md md:-mx-16 md:px-16 lg:hidden"
+      >
+        <span
+          className="absolute inset-x-0 -top-px h-px origin-left bg-green transition-transform duration-500"
+          style={{ transform: `scaleX(${(activeIndex + 1) / steps.length})` }}
+        />
+        <p className="flex items-baseline justify-between gap-4 text-sm">
+          <span className="font-medium">{steps[activeIndex]?.title}</span>
+          <span className="font-mono text-xs tabular-nums text-white/65">
+            {activeIndex + 1} / {steps.length}
+          </span>
+        </p>
       </div>
     </section>
   );

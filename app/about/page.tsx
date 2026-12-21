@@ -1,8 +1,6 @@
-import Link from "next/link";
-import ScrollReveal from "../../components/ScrollReveal";
-import WordReveal from "../../components/WordReveal";
 import Image from "next/image";
-import { CiLinkedin } from "react-icons/ci";
+import ScrollReveal from "../../components/ScrollReveal";
+import Button from "../../components/ui/Button";
 import { pageMetadata } from "../../lib/site";
 
 export const metadata = pageMetadata({
@@ -18,268 +16,153 @@ const manifestoLines = [
   "We bring solution-driven thinking, research, innovation, and technical clarity to timeless design outcomes.",
 ];
 
-const studioPillars = [
+const services = [
   {
-    number: "01",
-    title: "Design [Conceptual]",
-    copy:
-      "We provide strong design concepts for construction projects, shaped through research, critical thinking, and a constant pursuit of timeless outcomes.",
+    title: "Conceptual Design",
+    copy: "We provide strong design concepts for construction projects, shaped through research, critical thinking, and a constant pursuit of timeless outcomes.",
   },
   {
-    number: "02",
     title: "Technical Drafting",
-    copy:
-      "Technical systems, drafting, planning, and documentation help translate design intent into clear, buildable direction for every stage of the project.",
+    copy: "Technical systems, drafting, planning, and documentation help translate design intent into clear, buildable direction for every stage of the project.",
   },
   {
-    number: "03",
     title: "Interior Design",
-    copy:
-      "We enhance the function and quality of each space by analyzing client needs and goals, then integrating them with our design knowledge through a coordinated methodology.",
+    copy: "We enhance the function and quality of each space by analyzing client needs and goals, then integrating them with our design knowledge through a coordinated methodology.",
   },
 ];
 
-const teamMembers = [
+const principles = [
+  {
+    title: "Collaboration",
+    copy: "We analyze your needs and goals, then integrate those findings with our design knowledge to produce clear, coordinated solutions.",
+  },
+  {
+    title: "Context",
+    copy: "The genesis of our design ideas stems from hours of research and familiarization with the diverse variables that shape each building site.",
+  },
+  {
+    title: "Execution",
+    copy: "Our involvement in your project helps guarantee a finish that meets expectations, supported by knowledge, resources, tenacity, and creativity.",
+  },
+];
+
+// Add a `linkedin` URL to show a profile link under the role.
+const teamMembers: { name: string; role: string; image: string; linkedin?: string }[] = [
   {
     name: "Kingdom Gbevor",
-    role: "Design Technologist / Visual Artist",
+    role: "Design Technologist and Visual Artist",
     image: "/profile.png",
-    linkedin: "https://linkedin.com",
   },
 ];
 
 export default function About() {
   return (
-    <div className="bg-black text-white">
-      <section className="relative overflow-hidden border-b border-white/10 px-6 py-8 md:px-16 md:py-24">
-
-        <div className="relative mx-auto grid text-center">
-          <ScrollReveal>
-            <p className="text-xs uppercase tracking-[0.4em] text-(--primary-green)">
-              About ROVEB
-            </p>
-            <h1 className="mt-6 text-3xl font-semibold text-center uppercase md:text-4xl lg:text-5xl">
-              <WordReveal text="Shaping the Future Through Impactful Design and Timeless Spaces." />
-            </h1>
-            <p className="mt-6  text-sm leading-7 text-white/72 md:text-base text-center">
-               We are a team of designers and technologists who constantly
-                strive for excellence in a developing environment we believe
-                holds unlimited potential.
-            </p>
-          </ScrollReveal>
-
-          {/* <div className="grid gap-5">
-
-            <div className="relative aspect-[4/5] overflow-hidden border border-white/10 bg-white/[0.03]">
-              <Image
-                src="/banner.png"
-                alt="ROVEB project image"
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-black via-black/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-                <p className="text-xs uppercase tracking-[0.28em] text-(--primary-green)">
-                  Practice
-                </p>
-                <p className="mt-3 max-w-sm text-lg font-semibold uppercase leading-tight">
-                  Design ideas grounded in research, site understanding, and the realities of delivery.
-                </p>
-              </div>
-            </div>
-          </div> */}
+    <>
+      <section className="px-6 pb-16 pt-20 md:px-16 md:pb-24 md:pt-28">
+        <div className="mx-auto max-w-8xl">
+          <h1 className="max-w-6xl text-display font-medium">
+            Shaping the future through impactful design and{" "}
+            <span className="accent text-green">timeless spaces.</span>
+          </h1>
+          <p className="mt-10 max-w-xl text-lg leading-relaxed text-white/70 md:ml-auto md:mt-14">
+            We are a team of designers and technologists who constantly strive for
+            excellence in a developing environment we believe holds unlimited potential.
+          </p>
         </div>
       </section>
 
-      <section className="border-b border-white/10 px-6 py-16 md:px-16 md:py-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-8 lg:grid-cols-[minmax(240px,0.72fr)_minmax(0,1.28fr)]">
-            <ScrollReveal>
-              <p className="text-xs uppercase tracking-[0.36em] text-(--primary-blue)">
-                Manifesto
-              </p>
-              <h2 className="mt-4 text-3xl font-semibold uppercase md:text-4xl">
-                <WordReveal text="A studio built around lasting impact." />
-              </h2>
-            </ScrollReveal>
+      <div className="relative h-[60svh] overflow-hidden bg-surface md:h-[85svh]">
+        <Image
+          src="/projects/prampram/IRR.2.jpg"
+          alt="Prampram Residence render by ROVEB"
+          fill
+          preload
+          className="object-cover"
+        />
+      </div>
 
-            <div className="border-t border-white/10">
-              {manifestoLines.map((line, index) => (
-                <ScrollReveal key={line} delay={index * 0.08}>
-                  <div className="grid gap-4 border-b border-white/10 py-8 md:grid-cols-[80px_minmax(0,1fr)] md:items-start">
-                    <p className="text-xs uppercase tracking-[0.28em] text-(--primary-green)">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
-                    <p className="max-w-4xl text-md leading-tight md:text-3xl">
-                      {line}
-                    </p>
-                  </div>
+      <section aria-labelledby="manifesto-title" className="bg-paper px-6 py-20 text-ink md:px-16 md:py-32">
+        <div className="mx-auto grid max-w-8xl gap-12 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-20">
+          <h2 id="manifesto-title" className="text-display-sm font-medium md:sticky md:top-28 md:self-start">
+            A studio built around <span className="accent">lasting impact.</span>
+          </h2>
+          <div className="border-t border-ink/15">
+            {manifestoLines.map((line) => (
+              <ScrollReveal key={line} className="border-b border-ink/15 py-8 md:py-10">
+                <p className="text-xl leading-snug tracking-tight md:text-3xl md:leading-snug">{line}</p>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="services-title" className="px-6 py-20 md:px-16 md:py-32">
+        <div className="mx-auto max-w-8xl">
+          <h2 id="services-title" className="max-w-4xl text-display font-medium">
+            Specialized services, one coordinated{" "}
+            <span className="accent text-green">methodology.</span>
+          </h2>
+          <ul className="mt-14 border-t border-white/10 md:mt-20">
+            {services.map((service) => (
+              <li key={service.title} className="border-b border-white/10">
+                <ScrollReveal y={16} className="grid gap-4 py-8 md:grid-cols-2 md:gap-20 md:py-10">
+                  <h3 className="text-display-sm font-medium">{service.title}</h3>
+                  <p className="max-w-xl text-base leading-relaxed text-white/65 md:pt-2">{service.copy}</p>
                 </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 py-16 md:px-16 md:py-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <ScrollReveal className="max-w-3xl">
-              <p className="text-xs uppercase tracking-[0.36em] text-(--primary-green)">
-                What We Bring
-              </p>
-              <h2 className="mt-4 text-2xl font-semibold uppercase md:text-4xl">
-                <WordReveal text="Specialized design services shaped by one coordinated methodology." />
-              </h2>
-            </ScrollReveal>
-            <ScrollReveal
-              className="max-w-xl text-sm leading-7 text-white/68 md:text-base"
-              delay={0.1}
-            >
-              Our design, expertise, technical systems, planning, and
-              documentation each play essential and complementary roles in how
-              we define and solve project challenges.
-            </ScrollReveal>
-          </div>
-
-          <div className="grid gap-5 lg:grid-cols-3">
-            {studioPillars.map((pillar, index) => (
-              <ScrollReveal key={pillar.title} delay={index * 0.08}>
-                <article
-                  className="border border-white/10 p-6 md:p-8 "
-                >
-                 
-                  <h3 className="mt-5 text-2xl font-semibold uppercase">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-4 text-sm leading-7 text-white/70 md:text-base">
-                    {pillar.copy}
-                  </p>
-                </article>
-              </ScrollReveal>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-white/[0.02] px-6 py-16 md:px-16 md:py-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-5 md:grid-cols-3">
-            <ScrollReveal className="border border-white/10 bg-white/[0.03] p-6 md:p-8">
-              <p className="text-sm uppercase tracking-[0.3em] text-(--primary-green)">
-                Collaboration
-              </p>
-              <p className="mt-4 text-sm leading-7 text-white/68 md:text-base">
-                We analyze your needs and goals, then integrate those findings
-                with our design knowledge to produce clear, coordinated
-                solutions.
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal className="border border-white/10 bg-white/[0.03] p-6 md:p-8" delay={0.08}>
-              <p className="text-sm uppercase tracking-[0.3em] text-(--primary-blue)">
-                Context
-              </p>
-              <p className="mt-4 text-sm leading-7 text-white/68 md:text-base">
-                The genesis of our design ideas stems from hours of research
-                and familiarization with the diverse variables that shape each
-                building site.
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal className="border border-white/10 p-6 md:p-8" delay={0.16}>
-              <p className="text-sm uppercase tracking-[0.3em] text-(--primary-green)">
-                Execution
-              </p>
-              <p className="mt-4 text-sm leading-7 text-white/68 md:text-base">
-                Our involvement in your project helps guarantee a finishing that
-                meets expectations, supported by knowledge, resources, tenacity,
-                and creativity.
-              </p>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 py-18 md:px-16 md:py-24 items-center">
-        <div className="mx-auto flex flex-col md:gap-30 md:flex-row items-center justify-center">
-          <ScrollReveal className="mb-10 ">
-            <h2 className="mt-4 text-xl font-semibold uppercase md:text-3xl text-(--primary-green)">
-              <WordReveal text="The Team." />
+      <section aria-labelledby="principles-title" className="bg-surface px-6 py-20 md:px-16 md:py-28">
+        <div className="mx-auto max-w-8xl">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <h2 id="principles-title" className="text-display-sm font-medium">
+              How we <span className="accent text-green">work.</span>
             </h2>
-          </ScrollReveal>
+            <Button href="/process" variant="link">
+              See our process
+            </Button>
+          </div>
+          <dl className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
+            {principles.map((principle) => (
+              <div key={principle.title}>
+                <dt className="text-xl font-medium tracking-tight">{principle.title}</dt>
+                <dd className="mt-3 text-base leading-relaxed text-white/65">{principle.copy}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-          <div className="relative">
-            {teamMembers.map((member, index) => (
-              <ScrollReveal key={`${member.name}-${index}`} delay={index * 0.08}>
-                <article className="relative aspect-[4/5] w-[min(100%,22rem)] overflow-hidden border border-white/10 bg-white/[0.03] md:w-[30rem]">
-                  <Image
-                    src={member.image}
-                    alt={`${member.name} profile`}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 22rem, 30rem"
-                  />
-
-                  <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-4 bg-linear-to-t from-black/90 via-black/50 to-transparent p-5 pt-16 md:flex-row md:items-end md:justify-between md:p-6 md:pt-20">
-                    <div>
-                      
-                      <h3 className="mt-2 text-2xl font-semibold uppercase md:text-3xl">
-                        {member.name}
-                      </h3>
-                      <p className="text-xs tracking-[0.1em] uppercase text-(--primary-blue)">
-                        {member.role}
-                      </p>
+      <section aria-labelledby="team-title" className="px-6 py-20 md:px-16 md:py-32">
+        <div className="mx-auto max-w-8xl">
+          <h2 id="team-title" className="text-display font-medium">
+            The <span className="accent text-green">team.</span>
+          </h2>
+          <ul className="mt-12 space-y-16 md:mt-16">
+            {teamMembers.map((member) => (
+              <li key={member.name} className="grid gap-8 md:grid-cols-2 md:items-end md:gap-20">
+                <div className="relative aspect-4/5 w-full max-w-lg overflow-hidden bg-surface">
+                  <Image src={member.image} alt={member.name} fill className="object-cover" />
+                </div>
+                <div>
+                  <h3 className="text-display-sm font-medium">{member.name}</h3>
+                  <p className="mt-3 text-lg text-white/65">{member.role}</p>
+                  {member.linkedin ? (
+                    <div className="mt-8">
+                      <Button href={member.linkedin} variant="outline" arrow>
+                        LinkedIn
+                      </Button>
                     </div>
-
-                    <Link
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${member.name} on LinkedIn`}
-                      className="absolute right-3 top-3 z-10 text-4xl hover:text-(--primary-blue)"
-                    >
-                      <CiLinkedin />
-                    </Link>
-                  </div>
-                </article>
-              </ScrollReveal>
+                  ) : null}
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
-
-      <section className="px-6 pb-18 md:px-16 md:pb-24 py-25 text-center">
-        <ScrollReveal className="flex flex-col mx-auto max-w-7xl gap-5 border border-white/10  p-8 md:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-          <div className="">
-            <p className="text-xs uppercase tracking-[0.36em] text-(--primary-blue)">
-              Let&apos;s Build
-            </p>
-            <h2 className="mt-4 text-2xl font-semibold uppercase md:text-4xl">
-              <WordReveal text="If the project needs design depth and delivery clarity, we should talk." />
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-white/68 md:text-base">
-              Explore our process or start the conversation and we will help map
-              the right next step.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Link
-              href="/process"
-              className="border border-(--primary-green) px-5 py-3 text-sm uppercase tracking-[0.28em] text-(--primary-green) transition hover:bg-(--primary-green) hover:text-black"
-            >
-              View Process
-            </Link>
-            <Link
-              href="/contact"
-              className="border border-(--primary-blue) px-5 py-3 text-sm uppercase tracking-[0.28em] text-(--primary-blue) transition hover:bg-(--primary-blue) hover:text-black"
-            >
-              Start A Project
-            </Link>
-          </div>
-        </ScrollReveal>
-      </section>
-    </div>
+    </>
   );
 }
