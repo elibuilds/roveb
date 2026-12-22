@@ -11,9 +11,12 @@ export const defaultShareImage = {
   alt: "Prampram Residence render by ROVEB",
 };
 
-/** "NGLESHIE-AMANFRO RESIDENCE" -> "Ngleshie-Amanfro Residence" */
+/** "AMA MOMA RESIDENCE AND APARTMENT" -> "Ama Moma Residence and Apartment" */
 export function toTitleCase(text: string) {
-  return text.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, sep, ch) => sep + ch.toUpperCase());
+  return text
+    .toLowerCase()
+    .replace(/(^|[\s-])(\p{L})/gu, (_, sep, ch) => sep + ch.toUpperCase())
+    .replace(/ And /g, " and ");
 }
 
 type PageMetadataInput = {

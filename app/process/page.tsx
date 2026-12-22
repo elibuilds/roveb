@@ -1,7 +1,4 @@
-import Link from "next/link";
-import ProcessTimeline from "../../components/ProcessTimeline";
-import ScrollReveal from "../../components/ScrollReveal";
-import WordReveal from "../../components/WordReveal";
+import ProcessTimeline, { type ProcessStep } from "../../components/ProcessTimeline";
 import { pageMetadata } from "../../lib/site";
 
 export const metadata = pageMetadata({
@@ -11,10 +8,9 @@ export const metadata = pageMetadata({
   path: "/process/",
 });
 
-const processSteps = [
+const processSteps: ProcessStep[] = [
   {
     id: "introduction-meeting",
-    step: "01",
     title: "Introduction Meeting",
     summary:
       "Every project begins with a consultation. It is our opportunity to understand the people behind the project, the goals driving it, and whether the fit feels right before moving forward.",
@@ -25,7 +21,6 @@ const processSteps = [
   },
   {
     id: "pre-design",
-    step: "02",
     title: "Pre-Design",
     summary:
       "Before drawing starts, we build a detailed understanding of your needs, wish list, property conditions, and the regulations that shape what is possible.",
@@ -37,7 +32,6 @@ const processSteps = [
   },
   {
     id: "design",
-    step: "03",
     title: "Design",
     summary:
       "Using everything gathered in pre-design, we create the initial concept and refine it through feedback until the direction feels resolved and fully aligned with your vision.",
@@ -48,7 +42,6 @@ const processSteps = [
   },
   {
     id: "technical-drawings",
-    step: "04",
     title: "Technical Drawings",
     summary:
       "Once the concept is approved, we produce the detailed drawings and construction documents required for engineering coordination, approvals, and building execution.",
@@ -59,7 +52,6 @@ const processSteps = [
   },
   {
     id: "permits-approvals",
-    step: "05",
     title: "Permits & Approvals",
     summary:
       "Our team manages the approval path on your behalf, coordinating the documents and supporting reports required to move the project toward construction readiness.",
@@ -70,7 +62,6 @@ const processSteps = [
   },
   {
     id: "construction",
-    step: "06",
     title: "Construction Support",
     summary:
       "During construction, we stay involved to support communication between client, builder, and technical team so the design intent can be carried through with fewer surprises on site.",
@@ -83,32 +74,20 @@ const processSteps = [
 
 export default function ProcessPage() {
   return (
-    <div className="bg-black text-white">
-      
+    <>
+      <section className="px-6 pb-16 pt-20 md:px-16 md:pb-24 md:pt-28">
+        <div className="mx-auto max-w-8xl">
+          <h1 className="max-w-5xl text-display font-medium">
+            A clear path from first conversation to{" "}
+            <span className="accent text-green">completed construction.</span>
+          </h1>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/70">
+            How a project moves through the studio, in six stages.
+          </p>
+        </div>
+      </section>
 
       <ProcessTimeline steps={processSteps} />
-
-      <section className="px-6 pb-18 md:px-16 md:pb-24">
-        <ScrollReveal className="mx-auto flex max-w-7xl flex-col gap-4 border border-white/10 bg-white/[0.03] p-8 md:flex-row md:items-center md:justify-between md:p-10">
-          <div className="max-w-3xl">
-            <p className="text-xs uppercase tracking-[0.34em] text-(--primary-green)">
-              Ready To Begin
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold uppercase md:text-4xl">
-              <WordReveal text="Share your project and we will guide you into the right next step." />
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap gap-4">
-            <Link
-              href="/contact"
-              className="border border-(--primary-green) px-5 py-3 text-sm uppercase tracking-[0.28em] text-(--primary-green) transition hover:bg-(--primary-green) hover:text-black"
-            >
-              Contact ROVEB
-            </Link>
-          </div>
-        </ScrollReveal>
-      </section>
-    </div>
+    </>
   );
 }

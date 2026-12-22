@@ -1,9 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ScrollReveal from "../../../components/ScrollReveal";
-import WordReveal from "../../../components/WordReveal";
-import { getProjectBySlug, projects } from "../../../lib/projects";
+import ProjectCard from "../../../components/projects/ProjectCard";
+import ProjectGallery, { type GalleryGroup } from "../../../components/projects/ProjectGallery";
+import ProjectOverview from "../../../components/projects/ProjectOverview";
+import { ArrowIcon } from "../../../components/ui/Button";
+import {
+  getNextProject,
+  getProjectBySlug,
+  getSimilarProjects,
+  projects,
+  type Project,
+} from "../../../lib/projects";
 import { pageMetadata, toTitleCase } from "../../../lib/site";
 
 type ProjectDetailPageProps = {
@@ -33,6 +41,21 @@ export async function generateMetadata({ params }: ProjectDetailPageProps) {
   });
 }
 
+/** The hero image moves to the end of its group so it doesn't appear twice in a row. */
+function galleryGroups(project: Project): GalleryGroup[] {
+  const groups: GalleryGroup[] = project.divisions?.length
+    ? project.divisions.map(({ title, images }) => ({ title: toTitleCase(title), images }))
+    : [{ images: project.images }];
+
+  return groups.map((group) => ({
+    ...group,
+    images: [
+      ...group.images.filter((image) => image.src !== project.heroImage),
+      ...group.images.filter((image) => image.src === project.heroImage),
+    ],
+  }));
+}
+
 export default async function ProjectDetailPage({
   params,
 }: ProjectDetailPageProps) {
@@ -43,109 +66,81 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
-  const hasDivisions = Boolean(project.divisions?.length);
+  const title = toTitleCase(project.title);
+  const next = getNextProject(project.slug);
 
   return (
-    <div className="bg-black text-white">
-      <section className="relative min-h-[78vh] overflow-hidden border-b border-white/10">
+    <article>
+      <header className="relative isolate -mt-[4.75rem] flex min-h-svh flex-col justify-between overflow-hidden px-6 pb-10 pt-28 md:px-16 md:pb-16">
         <Image
           src={project.heroImage}
-          alt={project.title}
+          alt={`${title} render`}
           fill
-          priority
-          className="object-cover"
+          preload
+          fetchPriority="high"
+          className="-z-10 object-cover"
         />
-        <div className="absolute inset-0 bg-linear-to-b from-black/45 via-black/55 to-black" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/20 via-50% to-black/50" />
 
-        <ScrollReveal className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-6 py-16 md:px-16 md:py-24">
+        <div className="mx-auto w-full max-w-8xl">
           <Link
             href="/projects"
-            className="mb-8 w-fit text-xs uppercase tracking-[0.3em] text-white/72 transition hover:text-(--primary-green)"
+            className="inline-flex items-center gap-3 text-sm font-medium text-white transition-colors hover:text-green"
           >
-            Back to projects
+            <ArrowIcon className="size-4 rotate-180" />
+            All projects
           </Link>
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)] lg:items-end">
-            <div>
-              <h1 className="mt-4 max-w-4xl text-4xl font-semibold uppercase leading-none md:text-6xl">
-               <WordReveal text={project.title} />
-              </h1>
-            </div>
-            <div className="space-y-4 border border-white/10 bg-black/35 p-6 backdrop-blur-sm">
-              <div className="flex items-center justify-between gap-4 text-xs uppercase tracking-[0.26em] text-white/60">
-                <span>{project.location}</span>
-                <span>{project.year}</span>
-              </div>
-              <p className="text-xs uppercase tracking-[0.28em] text-(--primary-green)">
-                Project Detail
-              </p>
-              <p className="text-justify text-base leading-7 text-white/78 md:text-left">
-                {project.projectDetail}
-              </p>
-            </div>
-          </div>
-        </ScrollReveal>
+        </div>
+
+        <div className="mx-auto w-full max-w-8xl [text-shadow:0_1px_18px_rgba(0,0,0,0.55)]">
+          <h1 className="max-w-5xl text-display font-medium uppercase">{project.title}</h1>
+          <p className="mt-5 text-base text-white/85">
+            {toTitleCase(project.location)} · {project.year}
+          </p>
+        </div>
+      </header>
+
+      <ProjectOverview project={project} />
+      <ProjectGallery groups={galleryGroups(project)} />
+
+      <section aria-labelledby="similar-title" className="px-6 pb-24 md:px-16 md:pb-32">
+        <div className="mx-auto max-w-8xl border-t border-white/10 pt-12 md:pt-16">
+          <h2 id="similar-title" className="text-display-sm font-medium">
+            Similar <span className="accent text-green">projects.</span>
+          </h2>
+          <ul className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-3">
+            {getSimilarProjects(project).map((other) => (
+              <li key={other.slug}>
+                <ProjectCard project={other} headingLevel="h3" />
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      <section className="px-6 py-14 md:px-16 md:py-20">
-        {hasDivisions ? (
-          <div className="mx-auto flex max-w-8xl flex-col gap-14">
-            {project.divisions?.map((division, divisionIndex) => (
-              <ScrollReveal
-                key={`${project.slug}-${division.title}-${divisionIndex}`}
-                className="space-y-6"
-              >
-                <div className="mx-auto max-w-3xl space-y-3 text-center">
-                  <h2 className="text-2xl font-medium uppercase md:text-4xl">
-                    <WordReveal text={division.title} />
-                  </h2>
-                </div>
-
-                <div className="grid max-w-8xl gap-5 md:grid-cols-2">
-                  {division.images.map((image, imageIndex) => (
-                    <ScrollReveal
-                      key={`${project.slug}-${division.title}-${image.src}-${imageIndex}`}
-                      delay={imageIndex * 0.06}
-                    >
-                      <figure className="grid gap-2 border border-white/10 bg-white/[0.02] p-1">
-                        <div className="relative aspect-[16/10] overflow-hidden">
-                          <Image
-                            src={image.src}
-                            alt={image.alt}
-                            fill
-                            className="object-cover"
-                            sizes="100vw"
-                          />
-                        </div>
-                      </figure>
-                    </ScrollReveal>
-                  ))}
-                </div>
-              </ScrollReveal>
-            ))}
+      <Link
+        href={`/projects/${next.slug}`}
+        className="group relative isolate flex min-h-[60svh] items-end overflow-hidden px-6 py-10 md:px-16 md:py-16"
+      >
+        <Image
+          src={next.heroImage}
+          alt=""
+          fill
+          className="-z-10 object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+        />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/45 to-black/30" />
+        <div className="mx-auto flex w-full max-w-8xl items-end justify-between gap-8">
+          <div>
+            <p className="text-base text-white/85">Next project</p>
+            <p className="mt-3 max-w-4xl text-display font-medium uppercase transition-colors group-hover:text-green">
+              {next.title}
+            </p>
           </div>
-        ) : (
-          <div className="mx-auto grid max-w-8xl gap-5 md:grid-cols-2">
-            {project.images.map((image, index) => (
-              <ScrollReveal
-                key={`${project.slug}-${image.src}-${index}`}
-                delay={index * 0.06}
-              >
-                <figure className="grid gap-2 border border-white/10 bg-white/[0.02] ">
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      fill
-                      className="object-cover"
-                      sizes="100vw"
-                    />
-                  </div>
-                </figure>
-              </ScrollReveal>
-            ))}
-          </div>
-        )}
-      </section>
-    </div>
+          <span className="hidden size-14 shrink-0 items-center justify-center rounded-full bg-green text-ink sm:inline-flex">
+            <ArrowIcon className="size-5" />
+          </span>
+        </div>
+      </Link>
+    </article>
   );
 }

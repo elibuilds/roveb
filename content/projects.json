@@ -1,0 +1,444 @@
+[
+  {
+    "slug": "herman-residence",
+    "title": "HERMAN RESIDENCE",
+    "category": "Residential",
+    "year": "2025",
+    "location": "HERMAN-ATWIMA KWANWOMA, ASHANTI REGION",
+    "projectDetail": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
+    "intro": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
+    "summary": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
+    "heroImage": "/projects/herman/TWO STOREY/01.jpg",
+    "divisions": [
+      {
+        "title": "SINGLE STOREY RESIDENCE",
+        "summary": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
+        "images": [
+          {
+            "src": "/projects/herman/SINGLE STOREY/View.1.jpg",
+            "alt": "Herman Residence single storey render, view 1 of 5",
+            "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+          },
+          {
+            "src": "/projects/herman/SINGLE STOREY/View.1.night.jpg",
+            "alt": "Herman Residence single storey render, view 2 of 5",
+            "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+          },
+          {
+            "src": "/projects/herman/SINGLE STOREY/View.2.jpg",
+            "alt": "Herman Residence single storey render, view 3 of 5",
+            "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+          },
+          {
+            "src": "/projects/herman/SINGLE STOREY/View.2.night.jpg",
+            "alt": "Herman Residence single storey render, view 4 of 5",
+            "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+          },
+          {
+            "src": "/projects/herman/SINGLE STOREY/View.3.jpeg",
+            "alt": "Herman Residence single storey render, view 5 of 5",
+            "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+          }
+        ]
+      },
+      {
+        "title": "TWO STOREY RESIDENCE",
+        "summary": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
+        "images": [
+          {
+            "src": "/projects/herman/TWO STOREY/01.jpg",
+            "alt": "Herman Residence two storey render, view 1 of 6",
+            "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+          },
+          {
+            "src": "/projects/herman/TWO STOREY/02.jpg",
+            "alt": "Herman Residence two storey render, view 2 of 6",
+            "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+          },
+          {
+            "src": "/projects/herman/TWO STOREY/03.jpg",
+            "alt": "Herman Residence two storey render, view 3 of 6",
+            "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+          },
+          {
+            "src": "/projects/herman/TWO STOREY/04.jpg",
+            "alt": "Herman Residence two storey render, view 4 of 6",
+            "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+          },
+          {
+            "src": "/projects/herman/TWO STOREY/04.1.jpg",
+            "alt": "Herman Residence two storey render, view 5 of 6",
+            "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+          },
+          {
+            "src": "/projects/herman/TWO STOREY/04night.jpg",
+            "alt": "Herman Residence two storey render, view 6 of 6",
+            "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "src": "/projects/herman/TWO STOREY/01.jpg",
+        "alt": "Herman Residence render, view 1 of 6",
+        "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+      },
+      {
+        "src": "/projects/herman/SINGLE STOREY/View.2.jpg",
+        "alt": "Herman Residence render, view 2 of 6",
+        "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+      },
+      {
+        "src": "/projects/herman/SINGLE STOREY/View.3.jpeg",
+        "alt": "Herman Residence render, view 3 of 6",
+        "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+      },
+      {
+        "src": "/projects/herman/SINGLE STOREY/View.1.jpg",
+        "alt": "Herman Residence render, view 4 of 6",
+        "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+      },
+      {
+        "src": "/projects/herman/TWO STOREY/02.jpg",
+        "alt": "Herman Residence render, view 5 of 6",
+        "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+      },
+      {
+        "src": "/projects/herman/TWO STOREY/03.jpg",
+        "alt": "Herman Residence render, view 6 of 6",
+        "caption": "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE"
+      }
+    ]
+  },
+  {
+    "slug": "capecoast-housing",
+    "title": "CAPE COAST HOSPITAL HOUSING UNIT",
+    "category": "Residential",
+    "year": "2025",
+    "location": "CAPE COAST, CENTRAL REGION",
+    "projectDetail": "THREE STOREY [32 UNITS - 1 BEDROOM] | THREE STOREY [16 UNITS - 2 BEDROOMS] | THREE STOREY [16 UNITS - 3 BEDROOMS]",
+    "intro": "THREE STOREY [32 UNITS - 1 BEDROOM] | THREE STOREY [16 UNITS - 2 BEDROOMS] | THREE STOREY [16 UNITS - 3 BEDROOMS]",
+    "summary": "THREE STOREY [32 UNITS - 1 BEDROOM] | THREE STOREY [16 UNITS - 2 BEDROOMS] | THREE STOREY [16 UNITS - 3 BEDROOMS]",
+    "heroImage": "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 1_effect.jpg",
+    "divisions": [
+      {
+        "title": "1 Bedroom Units",
+        "summary": "THREE STOREY [32 UNITS - 1 BEDROOM]",
+        "images": [
+          {
+            "src": "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 1_effect.jpg",
+            "alt": "Cape Coast Hospital Housing Unit one bedroom render, view 1 of 3",
+            "caption": "THREE STOREY [32 UNITS - 1 BEDROOM]"
+          },
+          {
+            "src": "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.jpg",
+            "alt": "Cape Coast Hospital Housing Unit one bedroom render, view 2 of 3",
+            "caption": "THREE STOREY [32 UNITS - 1 BEDROOM]"
+          },
+          {
+            "src": "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 11.jpg",
+            "alt": "Cape Coast Hospital Housing Unit one bedroom render, view 3 of 3",
+            "caption": "THREE STOREY [32 UNITS - 1 BEDROOM]"
+          }
+        ]
+      },
+      {
+        "title": "2 Bedroom Units",
+        "summary": "THREE STOREY [16 UNITS - 2 BEDROOMS]",
+        "images": [
+          {
+            "src": "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 3_effect.jpg",
+            "alt": "Cape Coast Hospital Housing Unit two bedroom render, view 1 of 3",
+            "caption": "THREE STOREY [16 UNITS - 2 BEDROOMS]"
+          },
+          {
+            "src": "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.jpg",
+            "alt": "Cape Coast Hospital Housing Unit two bedroom render, view 2 of 3",
+            "caption": "THREE STOREY [16 UNITS - 2 BEDROOMS]"
+          },
+          {
+            "src": "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 12.jpg",
+            "alt": "Cape Coast Hospital Housing Unit two bedroom render, view 3 of 3",
+            "caption": "THREE STOREY [16 UNITS - 2 BEDROOMS]"
+          }
+        ]
+      },
+      {
+        "title": "3 Bedroom Units",
+        "summary": "THREE STOREY [16 UNITS - 3 BEDROOMS]",
+        "images": [
+          {
+            "src": "/projects/capecoast/HOUSING UNITS/03. THREE BEDROOM UNIT/Scene 5_effect.jpg",
+            "alt": "Cape Coast Hospital Housing Unit three bedroom render, view 1 of 1",
+            "caption": "THREE STOREY [16 UNITS - 3 BEDROOMS]"
+          }
+        ]
+      },
+      {
+        "title": "Sport Facility",
+        "summary": "Cape Coast Hospital Sport Facility",
+        "images": [
+          {
+            "src": "/projects/capecoast/SPORT FACILITY/Scene 12_1.jpg",
+            "alt": "Cape Coast Hospital Sport Facility render, view 1 of 3",
+            "caption": "Cape Coast Hospital Sport Facility"
+          },
+          {
+            "src": "/projects/capecoast/SPORT FACILITY/Scene 11_1.jpg",
+            "alt": "Cape Coast Hospital Sport Facility render, view 2 of 3",
+            "caption": "Cape Coast Hospital Sport Facility"
+          },
+          {
+            "src": "/projects/capecoast/SPORT FACILITY/Scene 10_1.jpg",
+            "alt": "Cape Coast Hospital Sport Facility render, view 3 of 3",
+            "caption": "Cape Coast Hospital Sport Facility"
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "src": "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 2.jpg",
+        "alt": "Cape Coast Hospital Housing Unit render, view 1 of 6",
+        "caption": "THREE STOREY [32 UNITS - 1 BEDROOM] | THREE STOREY [16 UNITS - 2 BEDROOMS] | THREE STOREY [16 UNITS - 3 BEDROOMS]"
+      },
+      {
+        "src": "/projects/capecoast/HOUSING UNITS/01. ONE BEDROOM UNIT/Scene 11.jpg",
+        "alt": "Cape Coast Hospital Housing Unit render, view 2 of 6",
+        "caption": "THREE STOREY [32 UNITS - 1 BEDROOM] | THREE STOREY [16 UNITS - 2 BEDROOMS] | THREE STOREY [16 UNITS - 3 BEDROOMS]"
+      },
+      {
+        "src": "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 3_effect.jpg",
+        "alt": "Cape Coast Hospital Housing Unit render, view 3 of 6",
+        "caption": "THREE STOREY [32 UNITS - 1 BEDROOM] | THREE STOREY [16 UNITS - 2 BEDROOMS] | THREE STOREY [16 UNITS - 3 BEDROOMS]"
+      },
+      {
+        "src": "/projects/capecoast/HOUSING UNITS/02. TWO BEDROOM UNIT/Scene 4.jpg",
+        "alt": "Cape Coast Hospital Housing Unit render, view 4 of 6",
+        "caption": "THREE STOREY [32 UNITS - 1 BEDROOM] | THREE STOREY [16 UNITS - 2 BEDROOMS] | THREE STOREY [16 UNITS - 3 BEDROOMS]"
+      },
+      {
+        "src": "/projects/capecoast/HOUSING UNITS/03. THREE BEDROOM UNIT/Scene 5_effect.jpg",
+        "alt": "Cape Coast Hospital Housing Unit render, view 5 of 6",
+        "caption": "THREE STOREY [32 UNITS - 1 BEDROOM] | THREE STOREY [16 UNITS - 2 BEDROOMS] | THREE STOREY [16 UNITS - 3 BEDROOMS]"
+      },
+      {
+        "src": "/projects/capecoast/SPORT FACILITY/Scene 12_1.jpg",
+        "alt": "Cape Coast Hospital Housing Unit render, view 6 of 6",
+        "caption": "THREE STOREY [32 UNITS - 1 BEDROOM] | THREE STOREY [16 UNITS - 2 BEDROOMS] | THREE STOREY [16 UNITS - 3 BEDROOMS]"
+      }
+    ]
+  },
+  {
+    "slug": "ama-moma-residence",
+    "title": "AMA MOMA RESIDENCE AND APARTMENT",
+    "category": "Residential",
+    "year": "2025",
+    "location": "AMA MOMA-CAPE COAST, CENTRAL REGION",
+    "projectDetail": "TWO STOREY RESIDENCE AND APARTMENT",
+    "intro": "TWO STOREY RESIDENCE AND APARTMENT",
+    "summary": "TWO STOREY RESIDENCE AND APARTMENT",
+    "heroImage": "/projects/amamoma/ID 1.jpg",
+    "images": [
+      {
+        "src": "/projects/amamoma/ID 1.jpg",
+        "alt": "Ama Moma Residence and Apartment render, view 1 of 6",
+        "caption": "TWO STOREY RESIDENCE AND APARTMENT"
+      },
+      {
+        "src": "/projects/amamoma/ID 2A.jpg",
+        "alt": "Ama Moma Residence and Apartment render, view 2 of 6",
+        "caption": "TWO STOREY RESIDENCE AND APARTMENT"
+      },
+      {
+        "src": "/projects/amamoma/ID 2.jpg",
+        "alt": "Ama Moma Residence and Apartment render, view 3 of 6",
+        "caption": "TWO STOREY RESIDENCE AND APARTMENT"
+      },
+      {
+        "src": "/projects/amamoma/ID 3.jpg",
+        "alt": "Ama Moma Residence and Apartment render, view 4 of 6",
+        "caption": "TWO STOREY RESIDENCE AND APARTMENT"
+      },
+      {
+        "src": "/projects/amamoma/ID 3A.jpg",
+        "alt": "Ama Moma Residence and Apartment render, view 5 of 6",
+        "caption": "TWO STOREY RESIDENCE AND APARTMENT"
+      },
+      {
+        "src": "/projects/amamoma/ID 4.jpg",
+        "alt": "Ama Moma Residence and Apartment render, view 6 of 6",
+        "caption": "TWO STOREY RESIDENCE AND APARTMENT"
+      }
+    ]
+  },
+  {
+    "slug": "atobiase-residence",
+    "title": "ATOBIASE RESIDENCE AND APARTMENT",
+    "category": "Residential",
+    "year": "2025",
+    "location": "ATOBIASE-BOSOMTWE, ASHANTI REGION",
+    "projectDetail": "THREE STOREY RESIDENCE AND APARTMENT",
+    "intro": "THREE STOREY RESIDENCE AND APARTMENT",
+    "summary": "THREE STOREY RESIDENCE AND APARTMENT",
+    "heroImage": "/projects/atobiase/APARTMENT/BGA 1.jpg",
+    "divisions": [
+      {
+        "title": "Apartment",
+        "summary": "THREE STOREY APARTMENT",
+        "images": [
+          {
+            "src": "/projects/atobiase/APARTMENT/BGA 1.jpg",
+            "alt": "Atobiase Apartment render, view 1 of 5",
+            "caption": "THREE STOREY APARTMENT"
+          },
+          {
+            "src": "/projects/atobiase/APARTMENT/BGA 1A.jpg",
+            "alt": "Atobiase Apartment render, view 2 of 5",
+            "caption": "THREE STOREY APARTMENT"
+          },
+          {
+            "src": "/projects/atobiase/APARTMENT/BGA 2.jpg",
+            "alt": "Atobiase Apartment render, view 3 of 5",
+            "caption": "THREE STOREY APARTMENT"
+          },
+          {
+            "src": "/projects/atobiase/APARTMENT/BGA 3.jpg",
+            "alt": "Atobiase Apartment render, view 4 of 5",
+            "caption": "THREE STOREY APARTMENT"
+          },
+          {
+            "src": "/projects/atobiase/APARTMENT/BGA 3.1.jpg",
+            "alt": "Atobiase Apartment render, view 5 of 5",
+            "caption": "THREE STOREY APARTMENT"
+          }
+        ]
+      },
+      {
+        "title": "Residence",
+        "summary": "THREE STOREY RESIDENCE",
+        "images": [
+          {
+            "src": "/projects/atobiase/RESIDENCE/BGR 1.jpg",
+            "alt": "Atobiase Residence render, view 1 of 4",
+            "caption": "THREE STOREY RESIDENCE"
+          },
+          {
+            "src": "/projects/atobiase/RESIDENCE/BGR 2.jpg",
+            "alt": "Atobiase Residence render, view 2 of 4",
+            "caption": "THREE STOREY RESIDENCE"
+          },
+          {
+            "src": "/projects/atobiase/RESIDENCE/BGR 2A.jpg",
+            "alt": "Atobiase Residence render, view 3 of 4",
+            "caption": "THREE STOREY RESIDENCE"
+          },
+          {
+            "src": "/projects/atobiase/RESIDENCE/BGR 3.jpg",
+            "alt": "Atobiase Residence render, view 4 of 4",
+            "caption": "THREE STOREY RESIDENCE"
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "src": "/projects/atobiase/APARTMENT/BGA 1A.jpg",
+        "alt": "Atobiase Residence and Apartment render, view 1 of 7",
+        "caption": "THREE STOREY RESIDENCE AND APARTMENT"
+      },
+      {
+        "src": "/projects/atobiase/APARTMENT/BGA 2.jpg",
+        "alt": "Atobiase Residence and Apartment render, view 2 of 7",
+        "caption": "THREE STOREY RESIDENCE AND APARTMENT"
+      },
+      {
+        "src": "/projects/atobiase/APARTMENT/BGA 3.jpg",
+        "alt": "Atobiase Residence and Apartment render, view 3 of 7",
+        "caption": "THREE STOREY RESIDENCE AND APARTMENT"
+      },
+      {
+        "src": "/projects/atobiase/APARTMENT/BGA 3.1.jpg",
+        "alt": "Atobiase Residence and Apartment render, view 4 of 7",
+        "caption": "THREE STOREY RESIDENCE AND APARTMENT"
+      },
+      {
+        "src": "/projects/atobiase/RESIDENCE/BGR 1.jpg",
+        "alt": "Atobiase Residence and Apartment render, view 5 of 7",
+        "caption": "THREE STOREY RESIDENCE AND APARTMENT"
+      },
+      {
+        "src": "/projects/atobiase/RESIDENCE/BGR 2.jpg",
+        "alt": "Atobiase Residence and Apartment render, view 6 of 7",
+        "caption": "THREE STOREY RESIDENCE AND APARTMENT"
+      },
+      {
+        "src": "/projects/atobiase/RESIDENCE/BGR 3.jpg",
+        "alt": "Atobiase Residence and Apartment render, view 7 of 7",
+        "caption": "THREE STOREY RESIDENCE AND APARTMENT"
+      }
+    ]
+  },
+  {
+    "slug": "ngleshie-residence",
+    "title": "NGLESHIE-AMANFRO RESIDENCE AND APARTMENT",
+    "category": "Residential",
+    "year": "2025",
+    "location": "NGLESHIE-AMANFRO, ACCRA, GREATER ACCRA REGION",
+    "projectDetail": "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT",
+    "intro": "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT",
+    "summary": "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT",
+    "heroImage": "/projects/ngleshie/ED 1A.jpg",
+    "images": [
+      {
+        "src": "/projects/ngleshie/ED 1A.jpg",
+        "alt": "Ngleshie-Amanfro Residence and Apartment render, view 1 of 4",
+        "caption": "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT"
+      },
+      {
+        "src": "/projects/ngleshie/ED 1B.jpg",
+        "alt": "Ngleshie-Amanfro Residence and Apartment render, view 2 of 4",
+        "caption": "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT"
+      },
+      {
+        "src": "/projects/ngleshie/ED 3A.jpg",
+        "alt": "Ngleshie-Amanfro Residence and Apartment render, view 3 of 4",
+        "caption": "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT"
+      },
+      {
+        "src": "/projects/ngleshie/ED 3B.jpg",
+        "alt": "Ngleshie-Amanfro Residence and Apartment render, view 4 of 4",
+        "caption": "THREE BEDROOM ENSUITE RESIDENCE | THREE STOREY APARTMENT"
+      }
+    ]
+  },
+  {
+    "slug": "prampram-residence",
+    "title": "PRAMPRAM RESIDENCE",
+    "category": "Residential",
+    "year": "2025",
+    "location": "PRAMPRAM-ACCRA, GREATER ACCRA REGION",
+    "projectDetail": "THREE BEDROOM ENSUITE RESIDENCE",
+    "intro": "THREE BEDROOM ENSUITE RESIDENCE",
+    "summary": "THREE BEDROOM ENSUITE RESIDENCE",
+    "heroImage": "/projects/prampram/IRR.1A.jpg",
+    "images": [
+      {
+        "src": "/projects/prampram/IRR.1A.jpg",
+        "alt": "Prampram Residence render, view 1 of 3",
+        "caption": "THREE BEDROOM ENSUITE RESIDENCE"
+      },
+      {
+        "src": "/projects/prampram/IRR.2.jpg",
+        "alt": "Prampram Residence render, view 2 of 3",
+        "caption": "THREE BEDROOM ENSUITE RESIDENCE"
+      },
+      {
+        "src": "/projects/prampram/IRR.1.jpg",
+        "alt": "Prampram Residence render, view 3 of 3",
+        "caption": "THREE BEDROOM ENSUITE RESIDENCE"
+      }
+    ]
+  }
+]

@@ -2,17 +2,40 @@
 
 :root {
   --white: #ffffff;
-  --primary-black: #000000;
+  --primary-black: #0a0a0a;
   --primary-green: #8eff71;
   --primary-blue: #43a1ff;
-  /* The site is dark-only, so these apply regardless of the OS colour scheme. */
-  --background: #000000;
+
+  /* Colour roles. Green is for actions and highlights, blue for secondary
+     information and links. The site is mostly dark; --paper is for the
+     occasional light section. */
+  --ink: #0a0a0a;
+  --surface: #141414;
+  --paper: #f4f4f2;
+  --background: var(--ink);
   --foreground: #ededed;
+  --muted: rgba(255, 255, 255, 0.64);
+  --line: rgba(255, 255, 255, 0.1);
 }
 
 @theme {
   /* Adds a max-w-8xl / min-w-8xl size above Tailwind's built-in 7xl (80rem). */
   --container-8xl: 90rem;
+
+  /* Soften pure black site-wide so bg-black, text-black and overlays all
+     match the page background. */
+  --color-black: #0a0a0a;
+
+  /* Fluid display sizes: text-display-xl, text-display, text-display-sm. */
+  --text-display-xl: clamp(3rem, 7.2vw, 7rem);
+  --text-display-xl--line-height: 0.95;
+  --text-display-xl--letter-spacing: -0.035em;
+  --text-display: clamp(2.25rem, 5vw, 4.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-display-sm: clamp(1.75rem, 3.2vw, 3rem);
+  --text-display-sm--line-height: 1.05;
+  --text-display-sm--letter-spacing: -0.02em;
 }
 
 @theme inline {
@@ -22,7 +45,14 @@
   --white: var(--white);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Trebuchet MS", "Segoe UI", sans-serif;
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-paper: var(--paper);
+  --color-green: var(--primary-green);
+  --color-blue: var(--primary-blue);
+  --font-sans: var(--font-geist-sans), "Segoe UI", sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
@@ -35,8 +65,65 @@ html {
   scroll-behavior: smooth;
 }
 
-.hand-drawn-circle ellipse,
-.hand-drawn-wiggle path {
+::selection {
+  background: var(--primary-green);
+  color: var(--ink);
+}
+
+/* One visible focus style for keyboard users across the site. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* Small spaced label above headings, e.g. "ABOUT US". */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  /* The serif italic accent used for one word or phrase inside a heading. */
+  .accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Home hero: slow zoom on the active slide, and the slide progress line. */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.hand-drawn-circle ellipse {
   stroke: var(--primary-green);
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -49,63 +136,102 @@ html {
   transform-origin: center;
 }
 
-.hand-drawn-wiggle path {
-  stroke-width: 4;
-}
-
-.partner-grid::before {
-  animation: partner-grid-drift 18s linear infinite;
-  background-image:
-    linear-gradient(rgba(67, 161, 255, 0.18) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(142, 255, 113, 0.12) 1px, transparent 1px);
-  background-size: 72px 72px;
-  content: "";
-  inset: -72px;
-  mask-image: radial-gradient(circle at 50% 35%, black, transparent 72%);
-  opacity: 0.72;
-  pointer-events: none;
-  position: absolute;
-  z-index: -1;
-}
-
-.partner-grid::after {
-  animation: partner-grid-pulse 6s ease-in-out infinite;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 18px 18px;
-  content: "";
+/* Intro: the words play once per visit, then the screen lifts away. */
+.intro {
+  align-items: center;
+  animation: intro-lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.25s forwards;
+  background: var(--color-ink, #0a0a0a);
+  color: #fff;
+  display: flex;
   inset: 0;
-  opacity: 0.18;
-  pointer-events: none;
+  justify-content: center;
+  position: fixed;
+  z-index: 1000;
+}
+
+.intro-words {
+  display: grid;
+}
+
+.intro-word {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  text-align: center;
+}
+
+.intro-word > span {
+  animation: intro-word 0.8s cubic-bezier(0.65, 0, 0.35, 1) calc(0.15s + var(--i) * 0.7s) both;
+  display: block;
+  transform: translateY(110%);
+}
+
+.intro-word:last-child > span {
+  animation-name: intro-word-stay;
+  color: var(--color-green, #8eff71);
+}
+
+.intro-meta {
+  bottom: 2.5rem;
+  color: rgb(255 255 255 / 0.55);
+  display: flex;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  justify-content: space-between;
+  left: 1.5rem;
+  letter-spacing: 0.14em;
   position: absolute;
-  z-index: -1;
+  right: 1.5rem;
+  text-transform: uppercase;
 }
 
-@keyframes partner-grid-drift {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
+.intro-bar {
+  animation: intro-bar 2.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  background: var(--color-green, #8eff71);
+  bottom: 0;
+  height: 2px;
+  left: 0;
+  position: absolute;
+  transform: scaleX(0);
+  transform-origin: left;
+  width: 100%;
+}
 
+@media (min-width: 768px) {
+  .intro-meta {
+    left: 4rem;
+    right: 4rem;
+  }
+}
+
+@keyframes intro-word {
+  0% { transform: translateY(110%); }
+  30%, 75% { transform: translateY(0); }
+  100% { transform: translateY(-110%); }
+}
+
+@keyframes intro-word-stay {
+  0% { transform: translateY(110%); }
+  30%, 100% { transform: translateY(0); }
+}
+
+@keyframes intro-bar {
+  to { transform: scaleX(1); }
+}
+
+@keyframes intro-lift {
   to {
-    transform: translate3d(72px, 72px, 0);
+    transform: translateY(-100%);
+    visibility: hidden;
   }
 }
 
-@keyframes partner-grid-pulse {
-  0%,
-  100% {
-    opacity: 0.1;
-  }
-
-  50% {
-    opacity: 0.24;
-  }
+[data-intro="seen"] .intro {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .partner-grid::before,
-  .partner-grid::after {
-    animation: none;
+  .intro {
+    display: none;
   }
 }

@@ -10,10 +10,21 @@ export type ProjectDivision = {
   images: ProjectImage[];
 };
 
+/** What was designed. Drives the filter tabs on the projects page. */
+export type ProjectType = "residence" | "apartment" | "housing";
+
+/** `label` is for the filter tabs, `name` for describing a single project. */
+export const projectTypes: { id: ProjectType; label: string; name: string }[] = [
+  { id: "residence", label: "Residences", name: "Residence" },
+  { id: "apartment", label: "Apartments", name: "Apartments" },
+  { id: "housing", label: "Housing", name: "Housing" },
+];
+
 export type Project = {
   slug: string;
   title: string;
   category: string;
+  types: ProjectType[];
   year: string;
   location: string;
   projectDetail: string;
@@ -22,6 +33,14 @@ export type Project = {
   heroImage: string;
   images: ProjectImage[];
   divisions?: ProjectDivision[];
+  /* Optional details. The project page only shows the ones that are filled in. */
+  /** Floor area, e.g. "420 sqm". */
+  surface?: string;
+  status?: "Concept" | "In progress" | "Built";
+  services?: string[];
+  team?: string[];
+  /** A short paragraph on the idea behind the design. */
+  concept?: string;
 };
 
 const detailCaption = (detail: string) => detail;
@@ -31,6 +50,7 @@ export const projects: Project[] = [
     slug: "herman-residence",
     title: "HERMAN RESIDENCE",
     category: "Residential",
+    types: ["residence"],
     year: "2025",
     location: "HERMAN-ATWIMA KWANWOMA, ASHANTI REGION",
     projectDetail: "ONE STOREY RESIDENCE | FIVE BEDROOMS ENSUITE RESIDENCE",
@@ -93,6 +113,7 @@ export const projects: Project[] = [
     slug: "capecoast-housing",
     title: "CAPE COAST HOSPITAL HOUSING UNIT",
     category: "Residential",
+    types: ["housing"],
     year: "2025",
     location: "CAPE COAST, CENTRAL REGION",
     projectDetail:
@@ -174,6 +195,7 @@ export const projects: Project[] = [
     slug: "ama-moma-residence",
     title: "AMA MOMA RESIDENCE AND APARTMENT",
     category: "Residential",
+    types: ["residence", "apartment"],
     year: "2025",
     location: "AMA MOMA-CAPE COAST, CENTRAL REGION",
     projectDetail: "TWO STOREY RESIDENCE AND APARTMENT",
@@ -197,6 +219,7 @@ export const projects: Project[] = [
     slug: "atobiase-residence",
     title: "ATOBIASE RESIDENCE AND APARTMENT",
     category: "Residential",
+    types: ["residence", "apartment"],
     year: "2025",
     location: "ATOBIASE-BOSOMTWE, ASHANTI REGION",
     projectDetail: "THREE STOREY RESIDENCE AND APARTMENT",
@@ -252,6 +275,7 @@ export const projects: Project[] = [
     slug: "ngleshie-residence",
     title: "NGLESHIE-AMANFRO RESIDENCE AND APARTMENT",
     category: "Residential",
+    types: ["residence", "apartment"],
     year: "2025",
     location: "NGLESHIE-AMANFRO, ACCRA, GREATER ACCRA REGION",
     projectDetail:
@@ -276,6 +300,7 @@ export const projects: Project[] = [
     slug: "prampram-residence",
     title: "PRAMPRAM RESIDENCE",
     category: "Residential",
+    types: ["residence"],
     year: "2025",
     location: "PRAMPRAM-ACCRA, GREATER ACCRA REGION",
     projectDetail: "THREE BEDROOM ENSUITE RESIDENCE",
@@ -297,4 +322,22 @@ export const projects: Project[] = [
 
 export function getProjectBySlug(slug: string) {
   return projects.find((project) => project.slug === slug);
+}
+
+/** The project after this one, wrapping back to the first. */
+export function getNextProject(slug: string) {
+  const index = projects.findIndex((project) => project.slug === slug);
+  return projects[(index + 1) % projects.length];
+}
+
+/** Other projects, those sharing the most building types first. Leaves out the next project. */
+export function getSimilarProjects(project: Project, count = 3) {
+  const next = getNextProject(project.slug);
+  const shared = (other: Project) =>
+    other.types.filter((type) => project.types.includes(type)).length;
+
+  return projects
+    .filter((other) => other.slug !== project.slug && other.slug !== next.slug)
+    .sort((a, b) => shared(b) - shared(a))
+    .slice(0, count);
 }
