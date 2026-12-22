@@ -26,7 +26,7 @@ const instrumentSerif = localFont({
   variable: "--font-instrument-serif",
 });
 
-const defaultTitle = "ROVEB | Building & Interior Design";
+const defaultTitle = "ROVEB - Design | Drafting | Visualization";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

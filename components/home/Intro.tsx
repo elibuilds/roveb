@@ -63,7 +63,7 @@ export default function Intro() {
 
           <ScrollReveal delay={0.1} className="flex flex-col justify-center">
             <p className="text-2xl leading-snug text-white md:text-3xl md:leading-snug">
-              At ROVEB, we share a singular goal: creating buildings that transform
+              At ROVEB, we share a singular goal: creating designs that transform
               communities and enhance the lives of the people who use them every day.
             </p>
             <p className="mt-8 max-w-xl text-base leading-relaxed text-white/60">
