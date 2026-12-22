@@ -122,7 +122,7 @@ export default function Hero() {
             </button>
           </div>
           <p className="text-sm text-white/70">
-            {current.project} <span className="text-white/40">· {current.place}</span>
+            {current.project} <span className="text-white/60">· {current.place}</span>
           </p>
         </div>
       </div>

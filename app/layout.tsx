@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import IntroLoader, { introScript } from "../components/IntroLoader";
 import { defaultShareImage, siteDescription, siteName, siteUrl } from "../lib/site";
 
 // Font files live in app/fonts (see the README there), so builds never need
@@ -67,8 +68,14 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      // The intro script below sets data-intro on <html> before React loads.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
+        <IntroLoader />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

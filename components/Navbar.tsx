@@ -101,7 +101,7 @@ export default function Navbar() {
           className="mx-auto flex h-16 max-w-8xl items-center justify-between rounded-full border border-white/10 bg-ink/65 pl-5 pr-2 text-sm text-white/72 shadow-[0_10px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl md:pl-7"
         >
           <Link href="/" className="shrink-0" onClick={closeMenus} aria-label="ROVEB home">
-            <Image src="/roveb.svg" alt="ROVEB" width={116} height={37} loading="eager" />
+            <Image src="/roveb-logo.png" alt="ROVEB" width={116} height={37} loading="eager" />
           </Link>
 
           <ul className="hidden items-center gap-1 lg:flex">
@@ -240,7 +240,7 @@ export default function Navbar() {
                           active ? "text-green" : "text-white hover:text-green"
                         }`}
                       >
-                        <span className="font-mono text-xs text-white/40">
+                        <span className="font-mono text-xs text-white/55">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         {link.label}
@@ -256,7 +256,7 @@ export default function Navbar() {
                 transition={{ duration: 0.4, delay: 0.35 }}
                 className="mt-8"
               >
-                <p className="eyebrow text-white/45">Partners</p>
+                <p className="eyebrow text-white/55">Partners</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {partnerLinks.map((link) => (
                     <li key={link.href}>

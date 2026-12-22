@@ -9,12 +9,15 @@ type ProjectCardProps = {
   /** Sizing for the image frame, e.g. "aspect-3/2". */
   frameClassName?: string;
   headingLevel?: "h2" | "h3";
+  /** How wide the card is on screen, so the browser fetches a fitting image size. */
+  sizes?: string;
 };
 
 export default function ProjectCard({
   project,
   frameClassName = "aspect-3/2",
   headingLevel: Heading = "h2",
+  sizes = "(min-width: 768px) 33vw, 100vw",
 }: ProjectCardProps) {
   return (
     <Link href={`/projects/${project.slug}`} className="group block">
@@ -23,6 +26,7 @@ export default function ProjectCard({
           src={project.heroImage}
           alt=""
           fill
+          sizes={sizes}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
         />
         {project.status ? (

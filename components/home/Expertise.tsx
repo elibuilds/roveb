@@ -48,7 +48,7 @@ export default function Expertise() {
             <li key={area.title} className="border-b border-white/10">
               <ScrollReveal delay={index * 0.05} y={16}>
                 <div className="group grid gap-3 py-8 md:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1fr)] md:items-start md:gap-8 md:py-10">
-                  <span className="font-mono text-sm text-white/40 md:pt-3 transition-colors group-hover:text-green">
+                  <span className="font-mono text-sm text-white/55 md:pt-3 transition-colors group-hover:text-green">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-display-sm font-medium transition-colors group-hover:text-green">

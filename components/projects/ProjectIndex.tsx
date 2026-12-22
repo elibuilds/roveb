@@ -19,10 +19,11 @@ const tabs: { id: Filter; label: string; count: number }[] = [
  * Cards run in pairs of a wide and a narrow one, swapping sides each row. A card
  * left alone on the last row takes the full width.
  */
+/** The card's grid span, and its share of the screen width on desktop (for `sizes`). */
 function cardSpan(index: number, total: number) {
-  if (index === total - 1 && total % 2 === 1) return "md:col-span-12";
+  if (index === total - 1 && total % 2 === 1) return { className: "md:col-span-12", vw: 100 };
   const wide = index % 4 === 0 || index % 4 === 3;
-  return wide ? "md:col-span-7" : "md:col-span-5";
+  return wide ? { className: "md:col-span-7", vw: 60 } : { className: "md:col-span-5", vw: 42 };
 }
 
 export default function ProjectIndex() {
@@ -67,16 +68,20 @@ export default function ProjectIndex() {
 
       <div className="px-6 py-12 md:px-16 md:pb-32 md:pt-16">
         <ul className="mx-auto grid max-w-8xl gap-x-6 gap-y-14 md:grid-cols-12 md:gap-y-20">
-          {visible.map((project, index) => (
-            <li key={project.slug} className={cardSpan(index, visible.length)}>
-              <ScrollReveal amount={0.1}>
-                <ProjectCard
-                  project={project}
-                  frameClassName="aspect-3/2 md:aspect-auto md:h-[clamp(18rem,34vw,32rem)]"
-                />
-              </ScrollReveal>
-            </li>
-          ))}
+          {visible.map((project, index) => {
+            const span = cardSpan(index, visible.length);
+            return (
+              <li key={project.slug} className={span.className}>
+                <ScrollReveal amount={0.1}>
+                  <ProjectCard
+                    project={project}
+                    frameClassName="aspect-3/2 md:aspect-auto md:h-[clamp(18rem,34vw,32rem)]"
+                    sizes={`(min-width: 768px) ${span.vw}vw, 100vw`}
+                  />
+                </ScrollReveal>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </>

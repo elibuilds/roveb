@@ -123,8 +123,7 @@ html {
   }
 }
 
-.hand-drawn-circle ellipse,
-.hand-drawn-wiggle path {
+.hand-drawn-circle ellipse {
   stroke: var(--primary-green);
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -137,6 +136,102 @@ html {
   transform-origin: center;
 }
 
-.hand-drawn-wiggle path {
-  stroke-width: 4;
+/* Intro: the words play once per visit, then the screen lifts away. */
+.intro {
+  align-items: center;
+  animation: intro-lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.25s forwards;
+  background: var(--color-ink, #0a0a0a);
+  color: #fff;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: fixed;
+  z-index: 1000;
+}
+
+.intro-words {
+  display: grid;
+}
+
+.intro-word {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  text-align: center;
+}
+
+.intro-word > span {
+  animation: intro-word 0.8s cubic-bezier(0.65, 0, 0.35, 1) calc(0.15s + var(--i) * 0.7s) both;
+  display: block;
+  transform: translateY(110%);
+}
+
+.intro-word:last-child > span {
+  animation-name: intro-word-stay;
+  color: var(--color-green, #8eff71);
+}
+
+.intro-meta {
+  bottom: 2.5rem;
+  color: rgb(255 255 255 / 0.55);
+  display: flex;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  justify-content: space-between;
+  left: 1.5rem;
+  letter-spacing: 0.14em;
+  position: absolute;
+  right: 1.5rem;
+  text-transform: uppercase;
+}
+
+.intro-bar {
+  animation: intro-bar 2.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  background: var(--color-green, #8eff71);
+  bottom: 0;
+  height: 2px;
+  left: 0;
+  position: absolute;
+  transform: scaleX(0);
+  transform-origin: left;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .intro-meta {
+    left: 4rem;
+    right: 4rem;
+  }
+}
+
+@keyframes intro-word {
+  0% { transform: translateY(110%); }
+  30%, 75% { transform: translateY(0); }
+  100% { transform: translateY(-110%); }
+}
+
+@keyframes intro-word-stay {
+  0% { transform: translateY(110%); }
+  30%, 100% { transform: translateY(0); }
+}
+
+@keyframes intro-bar {
+  to { transform: scaleX(1); }
+}
+
+@keyframes intro-lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+[data-intro="seen"] .intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
 }

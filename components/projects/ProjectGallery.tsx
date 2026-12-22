@@ -77,6 +77,7 @@ export default function ProjectGallery({ groups }: { groups: GalleryGroup[] }) {
                           src={image.src}
                           alt=""
                           fill
+                          sizes={full ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
                           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
                         />
                       </button>
@@ -136,6 +137,8 @@ export default function ProjectGallery({ groups }: { groups: GalleryGroup[] }) {
                 alt={current.alt}
                 fill
                 loading="eager"
+                // Full screen shows the original file at full resolution.
+                unoptimized
                 className="object-contain"
               />
             </div>

@@ -73,6 +73,7 @@ export default async function PartnerPage({ params }: PartnerPageProps) {
               alt={`${partner.name} logo`}
               fill
               preload
+              sizes="(min-width: 1024px) 28vw, 10rem"
               className="scale-[1.35] object-cover"
             />
           </div>
@@ -82,7 +83,13 @@ export default async function PartnerPage({ params }: PartnerPageProps) {
       <section aria-labelledby="approach-title" className="bg-paper px-6 py-20 text-ink md:px-16 md:py-28">
         <div className="mx-auto grid max-w-8xl gap-12 md:grid-cols-2 md:gap-20">
           <div className="relative aspect-3/2 overflow-hidden bg-ink/10 md:aspect-auto md:min-h-[28rem]">
-            <Image src={partner.heroImage} alt={`Render for ${partner.name}`} fill className="object-cover" />
+            <Image
+              src={partner.heroImage}
+              alt={`Render for ${partner.name}`}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
           <div className="md:py-6">
             <p className="text-base text-ink/65">{partner.advantageTitle}</p>

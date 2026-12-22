@@ -15,7 +15,7 @@ export default function Footer() {
           <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div className="max-w-sm">
               <Link href="/" aria-label="ROVEB home" className="inline-block">
-                <Image src="/roveb.svg" alt="ROVEB" width={140} height={45} />
+                <Image src="/roveb-logo.png" alt="ROVEB" width={140} height={45} />
               </Link>
               <p className="mt-6 text-lg leading-snug text-white/80">
                 Building and interior design that creates{" "}
@@ -59,7 +59,7 @@ export default function Footer() {
             </FooterColumn>
           </div>
 
-          <div className="mt-16 flex flex-col-reverse gap-6 border-t border-white/10 pt-6 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-16 flex flex-col-reverse gap-6 border-t border-white/10 pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {year} ROVEB. All rights reserved.</p>
             <a
               href="#"
@@ -82,7 +82,7 @@ export default function Footer() {
 function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="eyebrow text-white/40">{title}</p>
+      <p className="eyebrow text-white/55">{title}</p>
       <ul className="mt-5 space-y-3 text-sm text-white/70">{children}</ul>
     </div>
   );
